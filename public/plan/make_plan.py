@@ -50,7 +50,7 @@ for z in zones:
     if z['n'] == '관리실4':   # 관리실 4도 문을 체험 대기 쪽 벽 가운데 미닫이로
         z['doors'] = [{'side': 'N', 'at': 0.5, 'slide': True}]
     if z['n'] == '린넨·소독·재고창고':   # 깊이 1.5m(안쪽 1.4m), 길이 5.4m. 문은 가운데 쪽
-        z['y'], z['d'], z['w'], z['doors'] = TOP - 11.85, 11.85 - 9.995, 5.4, [{'side': 'N', 'at': 0.02}]   # 변환 후 깊이 1.5m   # 문은 받은 도면대로 서쪽 끝(x 0.1~1.0)
+        z['y'], z['d'], z['w'], z['doors'] = TOP - 11.85, 11.85 - 9.995, 5.4, [{'side': 'N', 'at': 5.0 / 5.4, 'w': 0.8}]   # 변환 후 깊이 1.5m   # 문은 동쪽 끝(x 4.6~5.4, 파우더룸 옆). 직원이 발마사지석과 TV 사이를 지나지 않는다
 def rect(z, extra=''):
     w = min(z['w'], XMAX - z['x'])
     t, b = Y(z["y"] + z["d"]), Y(z["y"])
@@ -96,7 +96,7 @@ a('<g id="proposed">')
 # 서쪽 끝과 창 사이 1.15m는 얇은 벽으로 막고, 동쪽 끝(x 10.2~)은 복도 입구로 열어 둔다
 a(f'<rect x="1.2" y="4.9" width="9.0" height="0.45" {DSP}/>')
 a('<rect x="0.05" y="4.9" width="1.15" height="0.1" fill="#2b2622"/>')
-# 창가 벤치: 서쪽 통유리를 따라 깊이 0.5m, 3석. 관리동 문(x 0.1~1.0)이 열리는 자리 앞에서 끝난다
+# 창가 벤치: 서쪽 통유리를 따라 깊이 0.5m, 3석
 # 벤치 0.8m 3칸 사이사이에 작은 원형 테이블(지름 0.4m) 2개. 커피잔을 옆에 놓는다. y 5.05~8.25
 for y0 in (5.05, 6.25, 7.45):
     a(f'<rect x="0.05" y="{y0}" width="0.5" height="0.8" rx="0.08" fill="#fff" {ADD}/>')
@@ -110,8 +110,9 @@ a(f'<rect x="4.55" y="4.9" width="1.2" height="0.6" fill="#d9c2a3" {ADD}/>')
 a('<rect x="4.65" y="4.98" width="0.35" height="0.45" fill="#2b2622"/>')
 a('<rect x="5.1" y="5.05" width="0.55" height="0.35" fill="#efe6d6" stroke="#8a7d70" stroke-width="0.03"/>')
 # 셀프 발마사지 4석: 관리동 벽(y 9.2)에 등을 대고 TV를 본다. 발마사지기 0.5 + 의자 0.85. 앞은 비워 둔다(소파는 뺐다)
+# 린넨 문(x 4.6~5.4)을 비우려고 간격 1.0m로 창 쪽에 붙인다(x 0.75~4.6)
 for i in range(4):
-    x = 1.1 + 1.12 * i
+    x = 0.75 + 1.0 * i
     a(f'<rect x="{x:.2f}" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" {ADD}/>')
     a(f'<rect x="{x + 0.2:.2f}" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" {ADD}/>')
 # 체험 대기 (2026-11-27): 동쪽 벽 TV를 보고 앉는다. 3인 소파가 서쪽에 등을 두고 TV를 정면으로 보고(거리 2.9m),
@@ -236,8 +237,8 @@ for z in zones:
         s, t = dr['side'], dr['at']
         if s in ('N', 'S'):
             cx = z['x'] + t * z['w']; yy = Y(z['y'] + z['d']) if s == 'N' else Y(z['y'])
-            dw = 1.0 if dr.get('slide') else 0.9   # 관리실 미닫이 문은 폭 1.0m (실측)
-            x1 = max(z['x'] + 0.1, min(cx - dw / 2, z['x'] + z['w'] - 1.0)); x2 = x1 + dw
+            dw = dr.get('w') or (1.0 if dr.get('slide') else 0.9)   # 관리실 미닫이 문은 폭 1.0m (실측)
+            x1 = max(z['x'] + 0.1, min(cx - dw / 2, z['x'] + z['w'] - dw)); x2 = x1 + dw
             a(f'<line x1="{x1:.2f}" y1="{yy}" x2="{x2:.2f}" y2="{yy}" stroke="#f6f1ea" stroke-width="0.2"/>')
             inward = 1 if s == 'N' else -1      # 방 안쪽으로 열리는 방향(SVG y)
             if dr.get('slide'):   # 미닫이: 문짝이 방 바깥쪽 벽면에 달려 동쪽으로 밀린다
@@ -245,7 +246,7 @@ for z in zones:
                 a(f'<line x1="{x1 + 0.45:.2f}" y1="{ly:.2f}" x2="{x2 + 0.45:.2f}" y2="{ly:.2f}" stroke="#2b2622" stroke-width="0.07"/>')
                 a(f'<path d="M{x1 + 0.1:.2f} {ly - inward * 0.18:.2f} h0.5 l-0.12 -0.08 m0.12 0.08 l-0.12 0.08" fill="none" stroke="#2b2622" stroke-width="0.03"/>')
                 continue
-            a(f'<path d="M{x2:.2f} {yy} L{x2:.2f} {yy + inward * 0.9:.2f} A0.9 0.9 0 0 {1 if inward < 0 else 0} {x1:.2f} {yy}" fill="none" stroke="#2b2622" stroke-width="0.04"/>')
+            a(f'<path d="M{x2:.2f} {yy} L{x2:.2f} {yy + inward * dw:.2f} A{dw} {dw} 0 0 {1 if inward < 0 else 0} {x1:.2f} {yy}" fill="none" stroke="#2b2622" stroke-width="0.04"/>')
         else:
             cy = z['y'] + t * z['d']; xx = z['x'] + z['w'] if s == 'E' else z['x']
             y1 = Y(cy + 0.45); y2 = y1 + 0.9
