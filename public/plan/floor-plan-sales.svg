@@ -38,14 +38,14 @@
 <rect x="4.55" y="4.9" width="1.2" height="0.6" fill="#d9c2a3" stroke="#2f6b4f" stroke-width="0.05"/>
 <rect x="4.65" y="4.98" width="0.35" height="0.45" fill="#2b2622"/>
 <rect x="5.1" y="5.05" width="0.55" height="0.35" fill="#efe6d6" stroke="#8a7d70" stroke-width="0.03"/>
-<rect x="1.10" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="1.30" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="2.22" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="2.42" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="3.34" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="3.54" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="4.46" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
-<rect x="4.66" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="0.75" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="0.95" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="1.75" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="1.95" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="2.75" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="2.95" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="3.75" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
+<rect x="3.95" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" stroke="#2f6b4f" stroke-width="0.05"/>
 <rect x="12.6" y="6.1" width="0.85" height="2.0" rx="0.22" fill="#fff" stroke="#2f6b4f" stroke-width="0.05"/>
 <line x1="12.7" y1="6.77" x2="13.2" y2="6.77" stroke="#2f6b4f" stroke-width="0.03"/>
 <line x1="12.7" y1="7.43" x2="13.2" y2="7.43" stroke="#2f6b4f" stroke-width="0.03"/>
@@ -191,8 +191,8 @@
 <line x1="13.29" y1="10.037" x2="14.29" y2="10.037" stroke="#f6f1ea" stroke-width="0.2"/>
 <line x1="13.74" y1="9.92" x2="14.74" y2="9.92" stroke="#2b2622" stroke-width="0.07"/>
 <path d="M13.39 9.74 h0.5 l-0.12 -0.08 m0.12 0.08 l-0.12 0.08" fill="none" stroke="#2b2622" stroke-width="0.03"/>
-<line x1="0.10" y1="9.199" x2="1.00" y2="9.199" stroke="#f6f1ea" stroke-width="0.2"/>
-<path d="M1.00 9.199 L1.00 10.10 A0.9 0.9 0 0 0 0.10 9.199" fill="none" stroke="#2b2622" stroke-width="0.04"/>
+<line x1="4.60" y1="9.199" x2="5.40" y2="9.199" stroke="#f6f1ea" stroke-width="0.2"/>
+<path d="M5.40 9.199 L5.40 10.00 A0.8 0.8 0 0 0 4.60 9.199" fill="none" stroke="#2b2622" stroke-width="0.04"/>
 </g>
 <g font-size="0.42" font-weight="700" fill="#2b2622" text-anchor="middle">
 <text x="2.87" y="3.092">관리실 1</text>
