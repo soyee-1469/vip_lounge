@@ -339,9 +339,9 @@ renderer.domElement.addEventListener('pointerup',e=>{
   if(hit) select(hit.object.userData.zone);
 });
 
-/* 창고 문 위치: 동쪽(파우더룸 옆)으로 고정 */
-let doorMode='east';
-variantObjs.forEach(o=>o.objs.forEach(ob=>ob.visible=o.v==='east'));
+/* 창고 문 위치: 서쪽(창가)으로 고정 */
+let doorMode='west';
+variantObjs.forEach(o=>o.objs.forEach(ob=>ob.visible=o.v==='west'));
 
 /* 리사이즈·루프 */
 function resize(){
