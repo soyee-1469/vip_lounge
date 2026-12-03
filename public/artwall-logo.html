@@ -44,7 +44,8 @@
     <button data-v="day">낮 (밝게)</button><button data-v="eve">저녁 (어둡게)</button>
   </fieldset>
   <fieldset><legend>글자 크기</legend>
-    <input id="size" type="range" min="45" max="100" value="67"><span id="sizeLabel"></span>
+    <input id="size" type="range" min="45" max="100" value="83"><span id="sizeLabel"></span>
+    <label style="margin-left:12px"><input id="dimsOn" type="checkbox" checked> 붙일 위치 치수(mm)</label>
   </fieldset>
 </div>
 <div class="stage">
@@ -66,16 +67,16 @@
     <!-- 양옆 화장품 진열 칸 -->
     <g id="bays"></g>
     <!-- 가운데 벽 -->
-    <rect x="1700" y="600" width="2200" height="2100" fill="url(#plaster)"/>
+    <rect x="1900" y="500" width="1800" height="2200" fill="url(#plaster)"/>
     <!-- 기둥과 상인방 -->
-    <rect x="1600" y="600" width="150" height="2100" fill="#c9b79a"/><rect x="3850" y="600" width="150" height="2100" fill="#c9b79a"/>
-    <rect x="1570" y="400" width="210" height="200" fill="#bfab8c"/><rect x="3820" y="400" width="210" height="200" fill="#bfab8c"/>
-    <rect x="150" y="450" width="1420" height="150" fill="#c9b79a"/><rect x="4030" y="450" width="1420" height="150" fill="#c9b79a"/>
-    <path d="M1780 600 L1780 450 Q2800 150 3820 450 L3820 600 Q2800 320 1780 600 Z" fill="#c9b79a"/>
-    <path d="M1750 600 Q2800 320 3850 600 L3850 600 L1750 600 Z" fill="url(#plaster)"/>
+    <rect x="1900" y="550" width="150" height="2150" fill="#c9b79a"/><rect x="3550" y="550" width="150" height="2150" fill="#c9b79a"/>
+    <rect x="1870" y="400" width="210" height="150" fill="#bfab8c"/><rect x="3520" y="400" width="210" height="150" fill="#bfab8c"/>
+    <rect x="675" y="450" width="1195" height="150" fill="#c9b79a"/><rect x="3730" y="450" width="1195" height="150" fill="#c9b79a"/>
+    <path d="M2050 500 L2050 350 Q2800 50 3550 350 L3550 500 Q2800 200 2050 500 Z" fill="#c9b79a"/>
+    <path d="M2050 500 Q2800 200 3550 500 Z" fill="#cfa189"/>
     <!-- 투명 플랜터와 그린잎 조화 -->
     <g id="plants"></g>
-    <rect x="150" y="2500" width="5300" height="200" fill="#dfeee6" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="6"/>
+    <rect x="675" y="2500" width="4250" height="200" fill="#dfeee6" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="6"/>
   </g>
   <rect id="dark" x="0" y="0" width="5600" height="2900" fill="#0b0806" opacity="0"/>
   <g id="lit" transform="translate(2800 1450)">
@@ -90,15 +91,25 @@
     <g id="bloom"><use href="#logo" fill="var(--lamp)" filter="url(#blurS)" opacity="0.8"/></g>
     <use id="faceTop" href="#logo"/>
   </g>
+  <!-- 키 165cm 사람(실제 비율). 머리 지름 21cm, 어깨 폭 40cm -->
+  <g id="person" fill="#2b2622" opacity="0.92">
+    <circle cx="4330" cy="1155" r="105"/>
+    <rect x="4295" y="1245" width="70" height="60"/>
+    <path d="M4130 1330 Q4130 1290 4190 1290 L4470 1290 Q4530 1290 4530 1330 L4545 1900 L4490 1900 L4475 1420 L4465 1960 L4195 1960 L4185 1420 L4170 1900 L4115 1900 Z"/>
+    <path d="M4195 1950 L4465 1950 L4440 2700 L4350 2700 L4330 2050 L4310 2700 L4220 2700 Z"/>
+    <text x="4330" y="1010" text-anchor="middle" font-family="system-ui,sans-serif" font-size="78" fill="#fff">사람 1650</text>
+  </g>
+  <!-- 붙일 위치 치수: 아트월 꼭대기(2.5m)와 양옆 끝에서 글자까지 -->
+  <g id="dims" font-family="system-ui,sans-serif" font-size="78" fill="#fff" stroke="#fff" stroke-width="5"></g>
 </svg>
 </div>
 <p class="note">
-  가운데 벽은 폭 2.2m × 높이 2.1m(아치 꼭대기 약 2.35m), 아래 0.2m는 바닥에 놓는 투명 플랜터(조화와 조명)입니다. 글자 크기 100%는 시안 원본(VIP 폭 약 1.09m)입니다.<br>
+  아트월은 기둥과 아치를 포함해 폭 1.8m × 높이 2.5m(양옆 진열 칸은 폭 1.225m, 높이 2.1m), 아래 0.2m는 바닥에 놓는 투명 플랜터(조화와 조명)입니다. 글자 크기 기본값 83%는 VIP 폭 0.9m, 100%는 시안 원본(VIP 폭 약 1.09m)입니다.<br>
   느낌을 보기 위한 그림입니다. 실제 밝기와 번짐은 글자 두께, 벽에서 띄우는 간격, 벽 마감에 따라 달라집니다. 글꼴은 Playfair Display와 Cormorant SC를 불러오며, 인터넷이 안 되면 비슷한 세리프로 보입니다.
 </p>
 <script>
 const NS='http://www.w3.org/2000/svg';
-const state={variant:'2',mode:'face',temp:'5000',room:'eve',size:67};
+const state={variant:'2',mode:'face',temp:'5000',room:'eve',size:83,dims:true};
 const LAMP={5000:'#f4f7ff',2700:'#ffc98a',3000:'#ffd9a6',4000:'#fff0d8'};
 const DISP="'Playfair Display','Didot','Bodoni 72',Georgia,serif", SC="'Cormorant SC','Cormorant Garamond',Garamond,'Times New Roman',serif";
 
@@ -118,15 +129,15 @@ function logoMarkup(v){
 // 양옆 진열 칸: 선반 3단, 제품, 액자
 (function(){
   const g=document.getElementById('bays'); let h='';
-  for(const x0 of [150,4050]){
-    h+=`<rect x="${x0}" y="600" width="1400" height="2100" fill="#e4d8c4"/>`;
-    h+=`<rect x="${x0+300}" y="700" width="800" height="550" fill="#6b4e2e"/><rect x="${x0+340}" y="740" width="720" height="470" fill="#8a6a45"/>`;
-    for(const z of [1250,900,550]){ const y=2700-z; h+=`<rect x="${x0}" y="${y}" width="1400" height="40" fill="#f4eee2"/>`;
-      for(let k=0;k<4;k++) h+=`<rect x="${x0+200+k*320}" y="${y-((k%2)?120:160)}" width="90" height="${(k%2)?120:160}" fill="#a8744f"/>`; }
+  for(const x0 of [675,3700]){
+    h+=`<rect x="${x0}" y="600" width="1225" height="2100" fill="#e4d8c4"/>`;
+    h+=`<rect x="${x0+212}" y="700" width="800" height="550" fill="#6b4e2e"/><rect x="${x0+252}" y="740" width="720" height="470" fill="#8a6a45"/>`;
+    for(const z of [1250,900,550]){ const y=2700-z; h+=`<rect x="${x0}" y="${y}" width="1225" height="40" fill="#f4eee2"/>`;
+      for(let k=0;k<4;k++) h+=`<rect x="${x0+180+k*260}" y="${y-((k%2)?120:160)}" width="90" height="${(k%2)?120:160}" fill="#a8744f"/>`; }
   }
   g.innerHTML=h;
   const p=document.getElementById('plants'); let q='';
-  for(let i=0;i<70;i++){ const x=180+i*75+((i*37)%40), y=2660-((i*53)%110), r=40+((i*29)%30);
+  for(let i=0;i<56;i++){ const x=705+i*75+((i*37)%40), y=2660-((i*53)%110), r=40+((i*29)%30);
     q+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*0.62}" fill="${['#5f8f55','#6f9a62','#4f7a4a','#86ad75'][i%4]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`; }
   p.innerHTML=q;
 })();
@@ -136,8 +147,18 @@ function render(){
   const s=state.size/100;
   document.getElementById('sizeLabel').textContent=`${state.size}% · VIP 폭 약 ${(1.09*s).toFixed(2)}m`;
   document.getElementById('logo').innerHTML=logoMarkup(state.variant);
-  // 글자 묶음(위 TOMATOK ~ 아래 LOUNGE)의 가운데가 벽 높이 1.4m에 오도록 올린다
-  document.getElementById('lit').setAttribute('transform',`translate(2800 ${1300+ (2700-1300-1400) + 250*s}) scale(${s})`);
+  // 글자 묶음(위 TOMATOK ~ 아래 LOUNGE)의 가운데가 벽 높이 1.5m에 오도록 올린다
+  document.getElementById('lit').setAttribute('transform',`translate(2800 ${1200 + 250*s}) scale(${s})`);
+  // 붙일 위치: 글자 묶음은 위 0.79m ~ 아래 0.262m(원본 기준), VIP 폭 1.09m
+  const cyv=1200+250*s, top=cyv-790*s, bot=cyv+262*s, half=545*s, mm=v=>Math.round(v/10)*10;
+  const dim=(x1,y1,x2,y2,label,tx,ty,anchor)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(y1===y2?0:30)}" y1="${y1-(y1===y2?30:0)}" x2="${x1+(y1===y2?0:30)}" y2="${y1+(y1===y2?30:0)}"/><line x1="${x2-(y1===y2?0:30)}" y1="${y2-(y1===y2?30:0)}" x2="${x2+(y1===y2?0:30)}" y2="${y2+(y1===y2?30:0)}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}" stroke="none">${label}</text>`;
+  document.getElementById('dims').innerHTML=
+    dim(3420,200,3420,top,`위에서 ${mm(top-200)}`,3400,(200+top)/2+28,'end')+
+    dim(3420,bot,3420,2700,`바닥에서 ${mm(2700-bot)}`,3400,(bot+2700)/2+28,'end')+
+    dim(1900,bot+110,2800-half,bot+110,`${mm(900-half)}`,(1900+2800-half)/2,bot+220,'middle')+
+    dim(2800+half,bot+110,3700,bot+110,`${mm(900-half)}`,(3700+2800+half)/2,bot+220,'middle')+
+    dim(2800-half,bot+110,2800+half,bot+110,`글자 폭 ${mm(2*half)}`,2800,bot+220,'middle');
+  document.getElementById('dims').style.display=state.dims?'':'none';
   document.getElementById('scene').style.setProperty('--lamp',LAMP[state.temp]);
   const m=state.mode, eve=state.room==='eve', on=m!=='off';
   document.getElementById('dark').setAttribute('opacity', eve?0.62:0.08);
@@ -152,6 +173,7 @@ function render(){
   for(const id of ['face','faceTop']) document.getElementById(id).setAttribute('fill', faceLit?(state.temp==='5000'?'#ffffff':'#fffaf0'):(m==='off'?(eve?'#2a211b':'#2b211a'):metal));
 }
 for(const id of ['variant','mode','temp','room']) document.getElementById(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ state[id]=b.dataset.v; render(); }});
+document.getElementById('dimsOn').addEventListener('change',e=>{ state.dims=e.target.checked; render(); });
 document.getElementById('size').addEventListener('input',e=>{ state.size=+e.target.value; render(); });
 render(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
 </script>
