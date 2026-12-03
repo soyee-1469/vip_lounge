@@ -40,7 +40,7 @@ if VARIANT == 'sales':   # 판매 라운지: 받은 도면의 아일랜드 매�
     REMOVE = {'윈도 진열대', '결제 카운터', '대기 소파'}
 # 2026-11-27 손 스케치 반영: 관리동(린넨·소독·재고)은 왼쪽 아래 그대로, 서쪽 끝에 세탁실. 파우더룸은 같은 자리에서 1.6 × 2.4m.
 # 발마사지를 빼고 결제·상담 데스크를 둔다. 자동문은 1.0m로 줄이고 나머지는 벽. 관리실 4는 그대로, 문만 동쪽 끝으로.
-REMOVE |= {'파우더룸', '벽면 진열장'}   # 벽면 진열장(D450) 대신 얇은 가벽(70mm)을 세운다
+REMOVE |= {'파우더룸', '벽면 진열장'}   # 받은 도면의 벽면 진열장(D450) 대신 아래에서 복도 벽을 새로 그린다
 zones = [z for z in D['zones'] if z['x'] < XMAX and z['n'] not in REMOVE]
 # 관리실 1~3: 문을 복도 쪽 벽 가운데로 옮기고 미닫이로 한다. 방 안 가구는 아래에서 새로 그린다(손 스케치)
 zones = [z for z in zones if not re.match(r'(베드|미용기기|매니저 의자)[1-4]-|(세면대|커튼)[1-4]$', z['n'])]
@@ -92,41 +92,52 @@ for z in zones:
 # ── 추가 제안: 실제 도면에 없던 것. 좌표는 SVG 기준(y 아래쪽) ──
 ADD = 'stroke="#2f6b4f" stroke-width="0.05"'
 a('<g id="proposed">')
-# 벽면 진열장 W9000 · D450 · H2100 (받은 도면 그대로, x 1.2~10.2, y 4.9~5.35): 복도와 라운지를 나눈다.
-# 서쪽 끝과 창 사이 1.15m는 얇은 벽으로 막고, 동쪽 끝(x 10.2~)은 복도 입구로 열어 둔다
-a(f'<rect x="1.2" y="4.9" width="9.0" height="0.45" {DSP}/>')
-a('<rect x="0.05" y="4.9" width="1.15" height="0.1" fill="#2b2622"/>')
-# 창가 벤치: 서쪽 통유리를 따라 깊이 0.5m, 3석. 관리동 문(x 0.1~1.0)이 열리는 자리 앞에서 끝난다
-# 벤치 0.8m 3칸 사이사이에 작은 원형 테이블(지름 0.4m) 2개. 커피잔을 옆에 놓는다. y 5.05~8.25
-for y0 in (5.05, 6.25, 7.45):
-    a(f'<rect x="0.05" y="{y0}" width="0.5" height="0.8" rx="0.08" fill="#fff" {ADD}/>')
-for cy in (6.05, 7.25):
-    a(f'<circle cx="0.3" cy="{cy}" r="0.2" fill="#e9e1d6" {ADD}/>')
-# TV 85인치: 진열장 앞면에 건다. 발마사지 의자에서 약 2.5m
-a('<rect x="2.25" y="5.35" width="1.9" height="0.08" fill="#2b2622"/>')
-# 커피머신: 가벽 앞으로 0.6m 튀어나온 카운터. 소파 동쪽 끝 옆이라 소파 앞 통로를 막지 않는다
-# 진열장의 커피 칸 1.2m를 비우고 하부장(깊이 0.6, 진열장보다 0.15m 나옴)을 넣는다. 위에 전자동 머신 0.35 × 0.45, 오른쪽에 잔 트레이
-a(f'<rect x="4.55" y="4.9" width="1.2" height="0.6" fill="#d9c2a3" {ADD}/>')
-a('<rect x="4.65" y="4.98" width="0.35" height="0.45" fill="#2b2622"/>')
-a('<rect x="5.1" y="5.05" width="0.55" height="0.35" fill="#efe6d6" stroke="#8a7d70" stroke-width="0.03"/>')
-# 셀프 발마사지 4석: 관리동 벽(y 9.2)에 등을 대고 TV를 본다. 발마사지기 0.5 + 의자 0.85. 앞은 비워 둔다(소파는 뺐다)
+# 복도 벽(2026-12-03): 두께를 0.45m에서 절반인 0.225m로 줄인다. 복도 쪽 면(y 4.9)은 그대로 두고 라운지가 0.225m 넓어진다.
+# x 1.2~10.2, y 4.9~5.125. 서쪽 끝과 창 사이 1.15m를 막던 가림막은 없애 복도 서쪽 끝이 라운지로 열린다. 동쪽 끝(x 10.2~)도 복도 입구로 열려 있다
+# 창가 벤치와 커피머신은 뺐다. 커피 칸이던 자리는 벽으로 잇는다
+WALL_F = 5.125   # 복도 벽의 라운지 쪽 면
+a(f'<rect x="1.2" y="4.9" width="9.0" height="0.225" {DSP}/>')
+# TV 85인치: 복도 벽 앞면에 건다
+a(f'<rect x="2.25" y="{WALL_F}" width="1.9" height="0.08" fill="#2b2622"/>')
+# 셀프 발마사지 4석: 관리동 벽(y 9.2)에 등을 대고 TV를 본다. 발마사지기 0.5 + 얇은 의자 0.5. 앞은 비워 둔다(소파는 뺐다)
 for i in range(4):
     x = 1.1 + 1.12 * i
-    a(f'<rect x="{x:.2f}" y="8.35" width="0.85" height="0.85" rx="0.2" fill="#fff" {ADD}/>')
+    # 2026-12-03: 발마사지기는 발밑에만 두는 기계. 의자는 팔걸이 있는 얇은 의자(폭 0.69 × 깊이 0.65, 등받이는 벽 쪽)
+    a(f'<rect x="{x + 0.08:.2f}" y="8.3" width="0.69" height="0.65" rx="0.1" fill="#fff" {ADD}/>')
+    a(f'<rect x="{x + 0.15:.2f}" y="8.3" width="0.55" height="0.55" rx="0.05" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
     a(f'<rect x="{x + 0.2:.2f}" y="7.85" width="0.45" height="0.5" rx="0.08" fill="#cfdcc4" {ADD}/>')
 # 체험 대기 (2026-11-27): 동쪽 벽 TV를 보고 앉는다. 3인 소파가 서쪽에 등을 두고 TV를 정면으로 보고(거리 2.9m),
 # 낮은 테이블 양옆에 1인 암체어 2개가 마주 앉아 TV 쪽으로 열린 ㄷ자가 된다. 5석.
 # 관리실 4 벽 앞(y 8.6~10.04)은 1.4m 비워 문까지 가는 길로 쓴다
 a(f'<rect x="12.6" y="6.1" width="0.85" height="2.0" rx="0.22" fill="#fff" {ADD}/>')
+a(f'<rect x="12.6" y="6.1" width="0.2" height="2.0" rx="0.08" fill="#e9e1d6" {ADD}/>')   # 등받이(서쪽)
+for ay in (6.1, 7.95):
+    a(f'<rect x="12.6" y="{ay}" width="0.85" height="0.15" rx="0.06" fill="#e9e1d6" {ADD}/>')   # 팔걸이
 for k in (1, 2):
     a(f'<line x1="12.7" y1="{6.1 + 2.0 * k / 3:.2f}" x2="13.2" y2="{6.1 + 2.0 * k / 3:.2f}" stroke="#2f6b4f" stroke-width="0.03"/>')
-a(f'<rect x="13.85" y="6.75" width="0.8" height="0.7" rx="0.15" fill="#e9e1d6" {ADD}/>')
-a(f'<rect x="13.85" y="5.8" width="0.8" height="0.8" rx="0.3" fill="#fff" {ADD}/><rect x="13.85" y="7.6" width="0.8" height="0.8" rx="0.3" fill="#fff" {ADD}/>')
-# 브랜드 월: 벽면 진열장 가운데 x 7.2~9.4(2.2m). 유리 자동문(x 7.6~9.0)의 중심 8.3과 한 줄이다
-a(f'<rect x="6.4" y="4.95" width="2.2" height="0.38" fill="#8d4b32" {ADD}/>')   # 브랜드 월: 진열장 가운데 2.2m 칸
-a(f'<rect x="8.65" y="4.95" width="1.5" height="0.38" fill="#f6e2b8" {ADD}/>')   # 화장품 진열: 브랜드 월 오른쪽 칸 1.6m
-a(f'<rect x="6.6" y="5.35" width="1.8" height="0.42" rx="0.08" fill="#fff" {ADD}/>')   # 브랜드 월 앞 낮은 벤치(높이 0.45). 위는 벽을 비추는 간접조명
-a('<line x1="7.5" y1="5.4" x2="7.5" y2="10.1" stroke="#8d4b32" stroke-width="0.04" stroke-dasharray="0.12 0.16"/>')
+# 2026-12-03: 소파를 늘린다. 쉬는 공간은 3인 + 2인 2개가 TV 쪽으로 열린 ㄷ자(7석), 라운지 가운데(입구 정면)에는 소파를 두지 않는다
+def psofa(x, y, w, d, face, seats):   # y: 윗변(SVG). face: 앉아서 보는 쪽 E/W/N/S(N은 화면 위)
+    a(f'<rect x="{x}" y="{y}" width="{w}" height="{d}" rx="0.12" fill="#fff" {ADD}/>')
+    bx, by, bw, bh = {'E': (x, y, 0.2, d), 'W': (x + w - 0.2, y, 0.2, d), 'S': (x, y, w, 0.2), 'N': (x, y + d - 0.2, w, 0.2)}[face]
+    a(f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bw}" height="{bh}" rx="0.08" fill="#e9e1d6" {ADD}/>')
+    for k in range(1, seats):
+        if face in 'EW': a(f'<line x1="{x + 0.25:.2f}" y1="{y + d * k / seats:.2f}" x2="{x + w - 0.25:.2f}" y2="{y + d * k / seats:.2f}" stroke="#2f6b4f" stroke-width="0.03"/>')
+        else: a(f'<line x1="{x + w * k / seats:.2f}" y1="{y + 0.25:.2f}" x2="{x + w * k / seats:.2f}" y2="{y + d - 0.25:.2f}" stroke="#2f6b4f" stroke-width="0.03"/>')
+a(f'<rect x="13.9" y="6.8" width="0.9" height="0.6" rx="0.15" fill="#e9e1d6" {ADD}/>')   # 낮은 테이블
+psofa(13.6, 5.45, 1.5, 0.85, 'S', 2)   # 북쪽 2인: 남쪽(테이블)을 본다
+psofa(13.6, 7.73, 1.5, 0.85, 'N', 2)   # 남쪽 2인: 북쪽(테이블)을 본다
+# 브랜드 월(아트월): 복도 벽 x 6.4~8.6(2.2m). 유리 자동문(x 7.0~8.0)의 중심 7.5와 한 줄이다. 앞의 낮은 벤치는 뺐다
+a(f'<rect x="6.4" y="4.93" width="2.2" height="0.17" fill="#8d4b32" {ADD}/>')
+# 화장품 진열대: 브랜드 월 양옆에 1.5m씩
+for dx in (4.85, 8.65):
+    a(f'<rect x="{dx}" y="4.93" width="1.5" height="0.17" fill="#f6e2b8" {ADD}/>')
+# 아트월 스케치(2026-12-03 받음) 가안: 기둥 2개로 나눈 3칸. 치수는 스케치에 150(상인방)만 있어 나머지는 우리가 잡았다
+# 맨 아래는 전폭 투명 플랜터(깊이 0.3, 높이 0.35). 안에 그린잎 조화를 넣는다. 양옆 칸은 둘 다 진열 선반 3단뿐이다
+a(f'<rect x="4.9" y="{WALL_F + 0.04}" width="5.2" height="0.22" rx="0.08" fill="#9db88f" stroke="#4f7a4a" stroke-width="0.03"/>')
+a(f'<rect x="4.85" y="{WALL_F}" width="5.3" height="0.3" fill="#bcd6e6" fill-opacity="0.35" stroke="#5f7f8c" stroke-width="0.04"/>')
+for px in (6.3, 8.55):
+    a(f'<rect x="{px}" y="{WALL_F}" width="0.15" height="0.15" fill="#6b4e2e"/>')
+a('<line x1="7.5" y1="5.5" x2="7.5" y2="10.1" stroke="#8d4b32" stroke-width="0.04" stroke-dasharray="0.12 0.16"/>')
 # 결제·상담 카운터: 자동문 오른쪽, EV 홀 벽에서 북쪽으로 짧게 뺀다(0.65 × 1.52m). 둥글게 길게 빼지 않는다
 # 손님은 자동문 쪽(서쪽)에서, 직원은 동쪽에서 선다
 # 결제·상담 프론트: 관리실 4 서쪽 벽 선(x 11.0)을 따라 EV 홀 벽에서 북쪽으로 1.4m 뒷벽을 세우고,
@@ -135,8 +146,10 @@ a('<line x1="7.5" y1="5.4" x2="7.5" y2="10.1" stroke="#8d4b32" stroke-width="0.0
 a('<rect x="11.0" y="9.3" width="0.1" height="1.4" fill="#2b2622"/>')
 a(f'<rect x="9.6" y="9.4" width="0.6" height="1.2" rx="0.06" {DSP}/>')
 # 데스크 서쪽 변은 x 10.2~10.8로 0.6m 들여서 끝을 관리실 4의 모서리에 붙인다. 직원은 오른쪽 끝으로 드나든다
-# 파우더룸 1.6 × 2.4m (같은 자리, 크기 확정): 자동문 왼쪽. 동쪽 창살 벽에 화장대, 라운지 쪽(북)으로 열린다
-a('<g stroke="#2f6b4f" stroke-width="0.12" stroke-linecap="butt" stroke-dasharray="0.06 0.08"><line x1="7.0" y1="8.3" x2="7.0" y2="10.7"/></g>')
+# 파우더룸 1.6 × 2.4m (같은 자리, 크기 확정): 자동문 왼쪽. 동쪽은 창살 대신 벽으로 가리고(2026-12-03),
+# 벽이 ㄱ자로 꺾여 라운지 쪽 입구(폭 1.6m)의 20%(0.32m)까지 이어진다. 벽에 화장대를 붙인다
+a('<rect x="6.95" y="8.3" width="0.1" height="2.4" fill="#2b2622"/>')
+a('<rect x="6.68" y="8.3" width="0.27" height="0.1" fill="#2b2622"/>')
 a(f'<rect x="6.45" y="8.5" width="0.5" height="2.1" fill="#fff" stroke="#a06f78" stroke-width="0.045"/>')
 for cy in (8.9, 9.55, 10.2):
     a(f'<circle cx="6.15" cy="{cy}" r="0.2" fill="#fff" stroke="#a06f78" stroke-width="0.035"/>')
@@ -147,7 +160,7 @@ a('<circle cx="1.2" cy="9.6" r="0.28" fill="#fff" stroke="#8a7d70" stroke-width=
 # 관리실 1~3 (손 스케치 2026-11-27): 문은 복도 쪽 벽 가운데 미닫이. 들어서면 두 베드 사이 통로이고,
 # 가운데 커튼으로 베드를 나눈다. 세면대는 북쪽 벽 가운데, 북쪽 두 모서리는 곡선 커튼 탈의 칸, 문 양옆 구석에 옷장과 수납
 # 관리실 4는 문이 북쪽이라 같은 배치를 위아래로 뒤집는다(머리는 남쪽 벽)
-def room(x0, w, top, depth, flip, lo=0.0, ro=0.0):   # lo/ro: 칸막이 띠(옷장·기둥) 때문에 탈의 커튼을 안쪽으로 미는 폭
+def room(x0, w, top, depth, flip, lo=0.0, ro=0.0, booth='LR'):   # booth: 탈의 칸 자리. 'R1' 관리실 1(오른쪽 모서리 하나, 옷장 문까지 감싼다), 'L' 관리실 2·3·4(왼쪽 모서리 하나), 'LR' 양쪽   # lo/ro: 칸막이 띠(옷장·기둥) 때문에 탈의 커튼을 안쪽으로 미는 폭
     def yy(v, h=0):   # 북쪽 벽에서 v 떨어진 높이 h짜리 물건의 윗변
         return round(top + depth - v - h, 2) if flip else round(top + v, 2)
     m = x0 + w / 2
@@ -155,54 +168,100 @@ def room(x0, w, top, depth, flip, lo=0.0, ro=0.0):   # lo/ro: 칸막이 띠(옷�
         a(f'<rect x="{bx:.2f}" y="{yy(0.6, 1.9)}" width="0.7" height="1.9" rx="0.06" {FUR}/>')
         a(f'<circle cx="{bx + 0.35:.2f}" cy="{yy(0.32)}" r="0.2" {FUR}/>')
         a(f'<rect x="{cx:.2f}" y="{yy(1.1, 0.5)}" width="0.5" height="0.5" rx="0.05" {FUR}/>')
-    a(f'<rect x="{m - 0.22:.2f}" y="{yy(0.08, 0.6)}" width="0.45" height="0.6" fill="#d6e4ea" stroke="#5f7f8c" stroke-width="0.04"/>')   # 세면대
-    a(f'<line x1="{m:.2f}" y1="{yy(0.8)}" x2="{m:.2f}" y2="{yy(2.5)}" {CUR}/>')                                                       # 가운데 커튼
+    wall = -1 if flip else 1; wy = round(top + depth - 0.06, 2) if flip else round(top + 0.06, 2)   # 세면대: 벽에 붙은 반원(폭 0.6, 내밀기 0.45), 안에 타원 볼, 벽 쪽에 수전
+    a(f'<path d="M{m - 0.3:.2f} {wy} A0.3 0.45 0 0 {1 if flip else 0} {m + 0.3:.2f} {wy} Z" fill="#d6e4ea" stroke="#5f7f8c" stroke-width="0.04"/>')
+    a(f'<ellipse cx="{m:.2f}" cy="{wy + wall * 0.22:.2f}" rx="0.18" ry="0.14" fill="#fff" stroke="#5f7f8c" stroke-width="0.03"/>')
+    a(f'<circle cx="{m:.2f}" cy="{wy + wall * 0.22:.2f}" r="0.025" fill="#5f7f8c"/>')
+    a(f'<rect x="{m - 0.02:.2f}" y="{wy + (0.0 if not flip else -0.1):.2f}" width="0.04" height="0.1" fill="#5f7f8c"/>')
+    cy0 = min(yy(0.8), yy(2.5))   # 가운데 커튼: 베드 사이 주름 커튼(벽이 아니다)
+    a(f'<path d="M{m:.2f} {cy0}' + ' q0.09 0.085 0 0.17 q-0.09 0.085 0 0.17' * 5 + '" fill="none" stroke="#b08d57" stroke-width="0.05"/>')
     # 탈의 커튼: 머리맡 쪽 두 모서리에 반지름 0.95m 곡선 레일 커튼(손 스케치)
     sw = 1 if flip else 0
     L0, R0 = x0 + lo, x0 + w - ro
-    a(f'<path d="M{L0 + 0.06:.2f} {yy(0.95)} A0.95 0.95 0 0 {sw} {L0 + 0.95:.2f} {yy(0.06)}" {CUR}/>')
-    a(f'<path d="M{R0 - 0.95:.2f} {yy(0.06)} A0.95 0.95 0 0 {sw} {R0 - 0.06:.2f} {yy(0.95)}" {CUR}/>')
-    for tx in (L0 + 0.4, R0 - 0.4):
+    if 'L' in booth:
+        a(f'<path d="M{L0 + 0.06:.2f} {yy(0.95)} A0.95 0.95 0 0 {sw} {L0 + 0.95:.2f} {yy(0.06)}" {CUR}/>')
+    if 'R' in booth:
+        a(f'<path d="M{R0 - 0.95:.2f} {yy(0.06)} A0.95 0.95 0 0 {sw} {R0 - 0.06:.2f} {yy(0.95)}" {CUR}/>')
+    for tx in ([L0 + 0.4] if 'L' in booth else []) + ([R0 - 0.4] if 'R' in booth else []):
         a(f'<text x="{tx:.2f}" y="{yy(0.42) if not flip else yy(0.42) + 0.07}" font-size="0.2" fill="#5a4f45" text-anchor="middle">탈의</text>')
     if not flip: return   # 관리실 1~3의 옷장·수납은 방 사이 칸막이(기둥 양옆)에 짜 넣는다. 아래 BAND 참고
-    sy = yy(depth - 0.65, 0.55)   # 관리실 4: 문 쪽 벽에서 0.1m
-    a(f'<rect x="{x0 + 0.1:.2f}" y="{sy}" width="0.9" height="0.55" fill="#d9d2c4" {ADD}/>')        # 옷장
-    a(f'<rect x="{x0 + w - 1.3:.2f}" y="{sy}" width="1.2" height="0.55" fill="#d9d2c4" {ADD}/>')    # 수납
-    a(f'<text x="{x0 + 0.55:.2f}" y="{sy + 0.35:.2f}" font-size="0.2" fill="#5a4f45" text-anchor="middle">옷장</text>')
-    a(f'<text x="{x0 + w - 0.7:.2f}" y="{sy + 0.35:.2f}" font-size="0.2" fill="#5a4f45" text-anchor="middle">수납</text>')
-for x0, w, lo, ro in ((0.05, 5.64, 0.0, 0.3), (5.69, 5.4, 0.3, 0.3), (11.09, 5.4, 0.3, 0.0)):
-    room(x0, w, 0.0, 3.7, False, lo, ro)
-room(11.09, 5.4, F(11.03), F(14.61) - F(11.03), True)
+    # 관리실 4 (2026-12-03): 왼쪽(서쪽) 벽에 안쪽(남)부터 옷장, 문 쪽(북)에 수건 넣는 진열장. 탈의 칸은 옷장 앞 모서리 하나
+    # 옷장·수건 진열장은 아래에서 서쪽 벽 속에 넣어 그린다
+for x0, w, lo, ro in ((0.05, 5.64, 0.0, 0.35), (5.69, 5.4, 0.35, 0.35), (11.09, 5.4, 0.35, 0.0)):
+    room(x0, w, 0.0, 3.7, False, lo, ro, booth={0.05: 'R'}.get(x0, 'LR'))   # 2026-12-03: 관리실 1은 오른쪽 모서리 하나(옷장 앞까지), 관리실 2·3은 양쪽 모서리
+room(11.09, 5.4, F(11.03), F(14.61) - F(11.03), True, lo=0.55, booth='L')
+# 관리실 1 정면(북쪽) 벽: 흰 벽돌 마감. 왼쪽 끝에서 오른쪽 1/4 지점(x 4.02)까지 이어서 시공한다 (2026-12-03 현장)
+a('<rect x="0.11" y="0.06" width="3.91" height="0.07" fill="#fff" stroke="#8a7d70" stroke-width="0.02"/>')
+for k in range(1, 20):
+    a(f'<line x1="{0.11 + 0.2 * k:.2f}" y1="0.06" x2="{0.11 + 0.2 * k:.2f}" y2="0.13" stroke="#8a7d70" stroke-width="0.015"/>')
+a('<text x="1.0" y="0.36" font-size="0.17" fill="#5a4f45" text-anchor="middle">흰 벽돌 벽</text>')
 # 관리실 사이 칸막이(손 스케치 11/27): 폭 0.6m 띠 하나에 북쪽부터 오른쪽 방 옷장, 왼쪽 방 옷장, 기둥, 수납, 수납(복도 끝)
 BAND = lambda c: [('옷장', c - 0.3, 0.13, 0.6, 0.65, 1), ('옷장', c - 0.3, 0.95, 0.6, 0.62, -1), ('기둥', c - 0.35, 1.65, 0.7, 0.78, 0),
                   ('수납', c - 0.3, 2.57, 0.6, 0.47, 1), ('수납', c - 0.3, 3.13, 0.6, 0.52, 0)]
+# 2026-12-03: 장은 칸막이 벽 속에 매립이라 방으로 튀어나오지 않는다. 쓰는 방 쪽 벽면에 문짝만 보인다
+def door_leaf(face, by, bd, side, t):   # face: 문짝이 붙는 벽면 x, side: 문이 열리는 방 쪽(+1 동, -1 서)
+    a(f'<rect x="{face - (0.07 if side > 0 else 0):.2f}" y="{by}" width="0.07" height="{bd}" fill="#c8a47e" stroke="#2f6b4f" stroke-width="0.03"/>')
+    a(f'<text x="{face - side * 0.17:.2f}" y="{by + bd / 2 + 0.05:.2f}" font-size="0.13" fill="#5a4f45" text-anchor="middle">{t}</text>')
+    a(f'<path d="M{face:.2f} {by:.2f} l{side * 0.4:.2f} 0" stroke="#2b2622" stroke-width="0.03"/>')
+    a(f'<path d="M{face + side * 0.4:.2f} {by:.2f} A0.4 0.4 0 0 {1 if side > 0 else 0} {face:.2f} {by + 0.4:.2f}" fill="none" stroke="#2b2622" stroke-width="0.025"/>')
+def niche(face, by, side, bd=1.15):   # 벽을 0.3m 파낸 진열장. 위 칸은 가운데 가림막 없이 통으로 뚫려 있다
+    x = min(face, face - side * 0.3)
+    a(f'<rect x="{x:.2f}" y="{by:.2f}" width="0.3" height="{bd}" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
+    a(f'<text x="{x + 0.15:.2f}" y="{by + bd / 4 + 0.05:.2f}" font-size="0.13" fill="#5a4f45" text-anchor="middle">수건</text>')
 for c in (5.69, 11.09):
-    for t, bx, by, bw, bd, side in BAND(c):
+    a(f'<rect x="{c - 0.35:.2f}" y="0.06" width="0.7" height="3.64" fill="#e3dccf" stroke="#2b2622" stroke-width="0.04"/>')
+    for k, (t, bx, by, bw, bd, side) in enumerate(BAND(c)):
         if t == '기둥':
             a(f'<rect x="{bx:.2f}" y="{by}" width="{bw}" height="{bd}" fill="#2b2622"/>'); continue
-        a(f'<rect x="{bx:.2f}" y="{by}" width="{bw}" height="{bd}" fill="#d9d2c4" {ADD}/>')
-        a(f'<text x="{bx + bw / 2:.2f}" y="{by + bd / 2 + 0.06:.2f}" font-size="0.15" fill="#5a4f45" text-anchor="middle">{t}</text>')
-        if side:   # 문짝이 열리는 쪽(어느 방이 쓰는지)
-            fx = bx + bw if side > 0 else bx
-            a(f'<path d="M{fx:.2f} {by:.2f} l{side * 0.4:.2f} 0" stroke="#2b2622" stroke-width="0.03"/>')
-            a(f'<path d="M{fx + side * 0.4:.2f} {by:.2f} A0.4 0.4 0 0 {1 if side > 0 else 0} {fx:.2f} {by + 0.4:.2f}" fill="none" stroke="#2b2622" stroke-width="0.025"/>')
-# 관리실 1 북서쪽 모서리 수납(탈의 커튼 안)
-a(f'<rect x="0.1" y="0.08" width="0.75" height="0.5" fill="#d9d2c4" {ADD}/>')
+        if k >= 3: t = '수건'   # 문 쪽 칸은 수건 넣는 진열장(위는 열린 니치, 아래는 문짝)
+        if k == 4: side = -1
+        face = c + side * 0.35   # 벽 두께 = 기둥 두께(0.7m). 장과 진열장은 벽 속에 완전히 들어간다
+        if k >= 3:   # 수건 진열장: 기둥에서 복도 벽까지 폭 1.15m. 위는 뚫린 선반, 아래는 보관함(문 2짝). 양쪽 방에 하나씩 등을 맞댄다
+            if k == 3:
+                for sd in (1, -1): niche(c + sd * 0.35, 2.5, sd)
+            continue
+        door_leaf(face, by, bd, side, t)
+# 관리실 3 오른쪽(동쪽) 벽: 안쪽(북)에 옷장만 있다
+door_leaf(16.49, 0.13, 0.65, -1, '옷장')
+# 관리실 4 서쪽 벽(2026-12-03): 벽을 0.55m로 두껍게 해서 안쪽(남)에 옷장, 문 쪽(북)에 수건 진열장 니치를 벽 속에 넣는다
+T4, D4 = F(11.03), F(14.61) - F(11.03)
+a(f'<rect x="11.09" y="{T4:.2f}" width="0.55" height="{D4:.2f}" fill="#e3dccf" stroke="#2b2622" stroke-width="0.04"/>')
+door_leaf(11.64, round(T4 + D4 - 0.8, 2), 0.65, 1, '옷장')
+niche(11.64, T4 + 0.1, 1)
+# 관리실 1은 왼쪽(서쪽)에 장이 없다
 # 소파 뒤 낮은 플랜터(0.35 × 2.0): 라운지 쪽에서 소파 등을 가린다. 서쪽에 복도 가는 길 1.0m가 남는다
-a('<rect x="12.15" y="6.1" width="0.35" height="2.0" rx="0.1" fill="#9db88f" stroke="#4f7a4a" stroke-width="0.05"/>')
-# 뒤 소파 3인(0.85 × 2.0): 플랜터에 등을 대고 서쪽(라운지·결제 카운터 쪽)을 본다. 체험 대기 8석
-a(f'<rect x="11.3" y="6.1" width="0.85" height="2.0" rx="0.22" fill="#fff" {ADD}/>')
-for k in (1, 2):
-    a(f'<line x1="11.65" y1="{6.1 + 2.0 * k / 3:.2f}" x2="12.05" y2="{6.1 + 2.0 * k / 3:.2f}" stroke="#2f6b4f" stroke-width="0.03"/>')
+# 2026-12-03: 소파 뒤는 장 없이 플랜터만(0.4 × 2.0m, 상자 0.75m = 소파 등받이 높이, 그린잎 조화 포함 1.35m)
+a('<rect x="12.15" y="6.1" width="0.4" height="2.0" rx="0.04" fill="#9db88f" stroke="#4f7a4a" stroke-width="0.05"/>')
+for k in range(5):
+    a(f'<circle cx="12.35" cy="{6.3 + 0.4 * k:.2f}" r="0.16" fill="#6f9a62" stroke="#4f7a4a" stroke-width="0.03"/>')
+# 2026-12-03: 플랜트 박스 서쪽(입구·데크 쪽)의 뒤 소파는 뺐다
 # 결제·상담 카운터 아일랜드 스툴 2개: 카운터 서쪽에 붙여 손님이 앉아 상담·결제한다. 직원은 카운터 동쪽에 선다.
 # 자동문 길(x 7~8)에서 1.3m 떨어져 입구를 막지 않는다
 
-# 화분: 체험 대기 모서리, TV 옆, 진열장 앞 커피·브랜드 월 사이와 그 동쪽
+# 화분: 체험 대기 모서리
 for px, py in ((16.15, 5.3), (16.15, 8.3)):
     a(f'<circle cx="{px}" cy="{py}" r="0.25" fill="#9db88f" stroke="#4f7a4a" stroke-width="0.05"/>')
 # 대기 소파 위 TV: 체험 대기의 동쪽 벽(안내데스크와 관리실 3 사이). 보른 소파와 테스터 스툴에서 본다
 a('<rect x="16.36" y="6.35" width="0.1" height="1.5" fill="#2b2622"/>')   # TV 75인치: 동쪽 벽, 소파 정면
 a('<text x="16.15" y="7.1" font-size="0.26" fill="#5a4f45" text-anchor="middle" transform="rotate(-90 16.15 7.1)">TV 75"</text>')
+# 데크 (2026-12-03): 화장실 쪽까지 길게 깔지 않는다. 신발장 앞에서 자동문 앞까지만, 서쪽 끝은 둥글게(반지름 1.3m) 돌린다. 높이 한 뼘(0.2m)
+# 데크는 신발장 밑과 앞 전체(승강기 옆까지, ㄱ자)로 이어져 맨바닥을 밟지 않고 신발장에 닿는다
+# 승강기에서 내려 오른쪽 신발장에서 신발을 벗고 데크에 올라 슬리퍼로 자동문에 들어간다
+a('<path d="M11.09 10.75 L11.09 13.24 L9.75 13.24 L9.75 12.45 A0.4 0.4 0 0 0 9.35 12.05 L7.6 12.05 A1.3 1.3 0 0 1 6.3 10.75 Z" fill="#e2c9a4" stroke="#8a6a3f" stroke-width="0.04"/>')
+a('<text x="9.2" y="11.75" font-size="0.22" fill="#5a4f45" text-anchor="middle">데크 +0.2m (슬리퍼)</text>')
+# 슬리퍼 (2026-12-03): 화장실 앞(홀 서쪽 끝)에 화장실 슬리퍼, 승강기 앞 데크 위(자동문 오른쪽 벽)에 일반 슬리퍼
+a('<rect x="2.87" y="11.45" width="0.3" height="0.8" fill="#c8a47e" stroke="#2f6b4f" stroke-width="0.04"/>')
+a('<text x="4.0" y="11.92" font-size="0.18" fill="#5a4f45" text-anchor="middle">화장실 슬리퍼</text>')
+a('<rect x="8.3" y="10.75" width="1.0" height="0.3" fill="#c8a47e" stroke="#2f6b4f" stroke-width="0.04"/>')
+a('<text x="8.8" y="11.3" font-size="0.18" fill="#5a4f45" text-anchor="middle">일반 슬리퍼</text>')
+# EV 홀 벽 (2026-12-03 손 표시): 화장실 쪽은 뻥 뚫려 있지 않다. x 5.4에 홀을 가로지르는 벽(가운데 문 0.9m), 승강기 양옆 남쪽도 벽
+for wx, wy, ww, wh in ((5.4, 10.75, 0.1, 0.8), (5.4, 12.45, 0.1, 0.79), (5.4, 13.24, 1.63, 0.1), (9.55, 13.24, 1.54, 0.1)):
+    a(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="#2b2622"/>')
+a('<path d="M5.45 12.45 L4.55 12.45 A0.9 0.9 0 0 1 5.45 11.55" fill="none" stroke="#2b2622" stroke-width="0.03"/>')
+# 신발장 (2026-12-03): 승강기에서 내려 오른쪽(동쪽) 끝 벽. 깊이 0.35 × 길이 2.4m, 2열 선반
+a('<rect x="10.74" y="10.79" width="0.35" height="2.4" fill="#c8a47e" stroke="#2f6b4f" stroke-width="0.04"/>')
+a('<line x1="10.74" y1="11.99" x2="11.09" y2="11.99" stroke="#2f6b4f" stroke-width="0.03"/>')
+a('<text x="10.5" y="12.0" font-size="0.24" fill="#5a4f45" text-anchor="middle" transform="rotate(-90 10.5 12.0)">신발장</text>')
 # 호출 안내 화면: 체험 대기에서 보이는 복도 쪽
 
 a('</g>')
@@ -268,9 +327,8 @@ for x, y, t in (
                 (7.5, 4.95, '유리 자동문 1.0m'), (9.15, 4.1, '고객 출입'), (18.4, 9.45, '(별도 구역)'),
                 (2.87, 16.5, '세면대')):
     a(f'<text x="{x}" y="{Y(y)}">{t}</text>')
-a(f'<text x="0.85" y="6.6" transform="rotate(-90 0.85 6.6)">창가 벤치</text>')
-for x, y, t in ((3.2, 5.75, 'TV 85"'), (3.0, 7.7, '셀프 발마사지 4석'), (5.15, 5.85, '커피머신'),
-                (7.5, 6.05, '브랜드 월 · 벤치'), (9.4, 5.7, '화장품 진열'), (10.3, 9.15, '결제·상담 프론트'), (14.25, 9.45, '관리실 4 가는 길'), (13.03, 8.45, '3인 소파'), (11.72, 8.45, '3인 소파'),  (6.2, 8.1, '파우더룸 1.6 × 2.4m')):   # 실측 좌표(SVG)
+for x, y, t in ((3.2, 5.6, 'TV 85"'), (3.0, 7.7, '셀프 발마사지 4석'),
+                (5.6, 5.78, '화장품 진열'), (7.5, 5.78, '아트월'), (9.4, 5.78, '화장품 진열'), (10.3, 9.15, '결제·상담 프론트'), (14.25, 9.45, '관리실 4 가는 길'), (14.6, 8.8, '쉬는 공간 7석'),  (6.2, 8.1, '파우더룸 1.6 × 2.4m')):   # 실측 좌표(SVG)
     a(f'<text x="{x}" y="{y}">{t}</text>')
 a('<text x="14.0" y="5.35" font-size="0.42" font-weight="700" fill="#2b2622" text-anchor="middle">체험 대기</text>')
 a('<text x="1.2" y="10.5" font-size="0.36" font-weight="700" fill="#2b2622" text-anchor="middle">세탁</text>')

@@ -6,8 +6,6 @@ import {
   cameras,
   concepts,
   flows,
-  openIssues,
-  principles,
   zones,
   type Camera,
   type ConceptId,
@@ -87,9 +85,6 @@ export function Viewer({ planMarkup, views }: Props) {
             <h1 className="text-2xl leading-tight font-medium text-balance md:text-3xl">
               TOMATOK VIP LOUNGE 배치안
             </h1>
-            <p className="mt-1 text-sm text-muted">
-              도면을 누르면 오른쪽 사진이 열립니다. 컨셉 1안과 2안은 제목 옆 버튼으로 바꿉니다.
-            </p>
           </div>
                 <div className="flex w-fit overflow-hidden rounded-md border border-ink text-sm" role="group" aria-label="컨셉">
                   {concepts.map((item, index) => (
@@ -219,16 +214,8 @@ export function Viewer({ planMarkup, views }: Props) {
                     </li>
                   ))}
                 </ol>
-                <p className="mt-1 text-muted">{flow.note}</p>
               </div>
-            ) : (
-              <p className="mt-3 text-sm leading-6 text-muted">
-                2026-11-26에 받은 실제 도면입니다. 2층의 왼쪽 16.5m가 고객
-                구역(VIP 라운지 101.5㎡와 관리실 4개)이고, 오른쪽은 사무
-                구역입니다. 번호는 이미지를 찍을 카메라 위치이고, 흐린 번호는
-                아직 이미지가 없는 시점입니다.
-              </p>
-            )}
+            ) : null}
           </section>
 
           <section
@@ -277,155 +264,11 @@ export function Viewer({ planMarkup, views }: Props) {
                     />
                   ))}
                 </div>
-                {camera && camera.zoneId !== zone.id ? (
-                  <p className="mt-2 text-sm text-muted">
-                    이 구역만 찍은 이미지는 아직 없어, 이 구역이 함께 보이는 「
-                    {camera.label}」 시점을 보여 줍니다.
-                  </p>
-                ) : null}
-              </div>
-              <div className="min-w-0 lg:-mt-7">
-                <Block title="왜 여기에 두었나">
-                  <ul className="space-y-2">
-                    {zone.why.map((line) => (
-                      <li key={line} className="flex gap-2.5">
-                        <span className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-copper" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Block>
-
-                <Block title="크기를 이렇게 잡은 근거">
-                  <ul className="space-y-1.5">
-                    {zone.dims.map((line) => (
-                      <li key={line} className="flex gap-2.5">
-                        <span className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-muted" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Block>
-
-                <Block title="여기에 들어가는 물품과 이유">
-                  <dl className="divide-y divide-line border-y border-line">
-                    {zone.items.map((item) => (
-                      <div
-                        key={item.name}
-                        className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-                      >
-                        <dt className="font-medium">
-                          {item.name}
-                          {item.proposed ? (
-                            <span className="ml-2 rounded-sm border border-line px-1.5 py-0.5 text-xs font-normal text-muted">
-                              제안
-                            </span>
-                          ) : null}
-                        </dt>
-                        <dd className="text-muted">{item.why}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  {zone.items.some((item) => item.proposed) ? (
-                    <p className="mt-2 text-xs text-muted">
-                      「제안」은 실제 도면에는 없고 우리가 제안하는 항목입니다.
-                      아직 확정하지 않았습니다.
-                    </p>
-                  ) : null}
-                </Block>
-
-                <Block title="동선">
-                  <ul className="space-y-2">
-                    {zone.flow.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </Block>
-
-                <Block title="확인할 것">
-                  <ul className="space-y-2 text-muted">
-                    {zone.check.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </Block>
               </div>
             </div>
           </section>
         </div>
-
-        <section
-          className="mt-12 border-t border-line pt-8"
-          aria-label="전체 배치 원칙"
-        >
-          <h2 className="text-xl font-medium">전체를 이렇게 배치한 이유</h2>
-          <ol className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {principles.map((item, index) => (
-              <li key={item.title}>
-                <p className="font-medium">
-                  <span className="mr-2 text-copper">{index + 1}</span>
-                  {item.title}
-                </p>
-                <p className="mt-1 text-sm leading-6 text-muted">{item.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-2">
-          <div>
-            <h2 className="text-xl font-medium">아직 정해지지 않은 것</h2>
-            <ul className="mt-3 space-y-2 text-sm leading-6">
-              {openIssues.map((line) => (
-                <li key={line} className="flex gap-2.5">
-                  <span className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-muted" />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-xl font-medium">컨셉</h2>
-            <div className="mt-3 grid gap-5 sm:grid-cols-2">
-              {concepts.map((item) => (
-                <div key={item.id}>
-                  <p className="font-medium">{item.label}</p>
-                  <div className="mt-2 flex gap-1" aria-hidden="true">
-                    {item.palette.map((color) => (
-                      <span
-                        key={color}
-                        className="h-5 flex-1 rounded-sm border border-line"
-                        style={{ background: color }}
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-2 text-sm leading-6">{item.summary}</p>
-                  <ul className="mt-2 space-y-1 text-sm text-muted">
-                    {item.materials.map((material) => (
-                      <li key={material}>{material}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
-    </div>
-  );
-}
-
-function Block({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="mt-7">
-      <h3 className="mb-2.5 text-sm tracking-wide text-copper">{title}</h3>
-      <div className="text-[15px] leading-7">{children}</div>
     </div>
   );
 }
