@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아트월 로고 조명 미리보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #14110f; color: #efe7dc; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  header { padding: 16px 24px 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+  h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  header a { color: #c9b79a; font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 10px 24px 14px; font-size: 13px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
+  legend { float: left; padding: 0 6px 0 0; color: #a99c8c; }
+  button { font: inherit; color: inherit; background: #26211d; border: 1px solid #4a4038; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #efe7dc; color: #14110f; border-color: #efe7dc; }
+  input[type=range] { width: 150px; accent-color: #d9b98a; }
+  .stage { padding: 0 24px 8px; }
+  svg { display: block; width: 100%; max-height: calc(100vh - 190px); border-radius: 8px; background: #000; }
+  .note { padding: 4px 24px 20px; font-size: 12px; color: #a99c8c; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>아트월 로고 조명 미리보기 · 최종 2안</h1>
+  <a href="/">배치안으로 돌아가기</a>
+</header>
+<div class="controls">
+  <fieldset id="variant"><legend>시안</legend>
+    <button data-v="2">Arc (TOMATOK 아치)</button><button data-v="5">Straight (TOMATOK 일자)</button>
+  </fieldset>
+  <fieldset id="mode"><legend>조명 방식</legend>
+    <button data-v="face">전면 발광 (글자 안)</button><button data-v="halo">후광 (글자 뒤)</button><button data-v="both">전면 + 후광</button><button data-v="off">조명 끔</button>
+  </fieldset>
+  <fieldset id="temp"><legend>빛 색</legend>
+    <button data-v="5000">흰색 5000K</button><button data-v="2700">전구색 2700K</button><button data-v="3000">3000K</button><button data-v="4000">주백색 4000K</button>
+  </fieldset>
+  <fieldset id="room"><legend>실내</legend>
+    <button data-v="day">낮 (밝게)</button><button data-v="eve">저녁 (어둡게)</button>
+  </fieldset>
+  <fieldset><legend>글자 크기</legend>
+    <input id="size" type="range" min="45" max="100" value="64"><span id="sizeLabel"></span>
+    <label style="margin-left:12px"><input id="dimsOn" type="checkbox" checked> 붙일 위치 치수(mm)</label>
+  </fieldset>
+</div>
+<div class="stage">
+<svg id="scene" viewBox="0 0 5600 2900" role="img" aria-label="아트월 정면 미리보기">
+  <defs>
+    <linearGradient id="plaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ad95"/><stop offset="1" stop-color="#c99a82"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c8cc"/><stop offset="0.5" stop-color="#9ea4a9"/><stop offset="1" stop-color="#868c91"/></linearGradient>
+    <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a384"/><stop offset="1" stop-color="#8f7c63"/></linearGradient>
+    <linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity="0.75"/><stop offset="0.35" stop-color="var(--lamp)" stop-opacity="0.28"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shelfGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
+    <radialGradient id="wash" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="var(--lamp)" stop-opacity="0.42"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>
+    <filter id="blurL" filterUnits="userSpaceOnUse" x="-400" y="-400" width="6400" height="3700"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="blurM" filterUnits="userSpaceOnUse" x="-400" y="-400" width="6400" height="3700"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="blurS" filterUnits="userSpaceOnUse" x="-400" y="-400" width="6400" height="3700"><feGaussianBlur stdDeviation="8"/></filter>
+    <g id="logo"></g>
+  </defs>
+
+  <!-- 좌표: 가로는 벽 x 4.7~10.3m(1m = 1000), 세로는 바닥이 y 2700, 위로 1m = 1000 -->
+  <g id="room">
+    <rect x="0" y="0" width="5600" height="2700" fill="#ece3d4"/>
+    <rect x="0" y="2700" width="5600" height="200" fill="url(#floorG)"/>
+    <!-- 양옆 화장품 진열 칸 -->
+    <g id="bays"></g>
+    <!-- 가운데 벽 -->
+    <rect x="1900" y="500" width="1800" height="2200" fill="url(#plaster)"/>
+    <!-- 기둥과 상인방 -->
+    <rect x="1900" y="550" width="150" height="2150" fill="#c9b79a"/><rect x="3550" y="550" width="150" height="2150" fill="#c9b79a"/>
+    <rect x="1870" y="400" width="210" height="150" fill="#bfab8c"/><rect x="3520" y="400" width="210" height="150" fill="#bfab8c"/>
+    <rect x="675" y="450" width="1195" height="150" fill="#c9b79a"/><rect x="3730" y="450" width="1195" height="150" fill="#c9b79a"/>
+    <path d="M2050 500 L2050 350 Q2800 50 3550 350 L3550 500 Q2800 200 2050 500 Z" fill="#c9b79a"/>
+    <path d="M2050 500 Q2800 200 3550 500 Z" fill="#cfa189"/>
+    <path d="M2050 500 Q2800 200 3550 500 L3550 545 Q2800 245 2050 545 Z" fill="#000" opacity="0.18"/>
+    <!-- 스틸 플랜터와 그 위로 올라오는 그린잎 조화 -->
+    <g id="plants"></g>
+    <rect x="675" y="2500" width="4250" height="200" fill="url(#steel)"/><rect x="675" y="2500" width="4250" height="8" fill="#e3e6e8"/>
+  </g>
+  <rect id="dark" x="0" y="0" width="5600" height="2900" fill="#0b0806" opacity="0"/>
+  <!-- 아치 지붕(기둥보다 약 0.2m 앞으로 나온다) 아래에서 벽을 내리비추는 조명 -->
+  <g id="canopy">
+    <path d="M2050 500 Q2800 200 3550 500 L3550 1750 L2050 1750 Z" fill="url(#down)"/>
+    <path d="M2050 500 Q2800 200 3550 500" fill="none" stroke="var(--lamp)" stroke-width="14" filter="url(#blurS)"/>
+    <path d="M2050 500 Q2800 200 3550 500" fill="none" stroke="#fff" stroke-width="5" opacity="0.9"/>
+  </g>
+  <g id="lit" transform="translate(2800 1450)">
+    <ellipse id="washEl" cx="0" cy="-120" rx="1150" ry="900" fill="url(#wash)"/>
+    <g id="halo">
+      <use href="#logo" fill="var(--lamp)" filter="url(#blurL)" opacity="0.9"/>
+      <use href="#logo" fill="var(--lamp)" filter="url(#blurM)" opacity="0.95"/>
+      <use href="#logo" fill="#fff" filter="url(#blurS)" opacity="0.7"/>
+    </g>
+    <use id="depth" href="#logo" fill="#000" opacity="0.35" transform="translate(7 9)"/>
+    <use id="face" href="#logo"/>
+    <g id="bloom"><use href="#logo" fill="var(--lamp)" filter="url(#blurS)" opacity="0.8"/></g>
+    <use id="faceTop" href="#logo"/>
+  </g>
+  <!-- 키 165cm 사람(실제 비율). 머리 지름 21cm, 어깨 폭 40cm -->
+  <g id="person" fill="#2b2622" opacity="0.92">
+    <circle cx="4330" cy="1155" r="105"/>
+    <rect x="4295" y="1245" width="70" height="60"/>
+    <path d="M4130 1330 Q4130 1290 4190 1290 L4470 1290 Q4530 1290 4530 1330 L4545 1900 L4490 1900 L4475 1420 L4465 1960 L4195 1960 L4185 1420 L4170 1900 L4115 1900 Z"/>
+    <path d="M4195 1950 L4465 1950 L4440 2700 L4350 2700 L4330 2050 L4310 2700 L4220 2700 Z"/>
+    <text x="4330" y="1010" text-anchor="middle" font-family="system-ui,sans-serif" font-size="78" fill="#fff">사람 1650</text>
+  </g>
+  <!-- 붙일 위치 치수: 아트월 꼭대기(2.5m)와 양옆 끝에서 글자까지 -->
+  <g id="dims" font-family="system-ui,sans-serif" font-size="78" fill="#fff" stroke="#fff" stroke-width="5"></g>
+</svg>
+</div>
+<p class="note">
+  아트월은 기둥과 아치를 포함해 폭 1.8m × 높이 2.5m(양옆 진열 칸은 폭 1.225m, 높이 2.1m), 가운데 아치는 지붕처럼 약 0.2m 앞으로 나와 그 아래에서 조명이 벽을 내리비춥니다. 아래 0.2m는 바닥에 놓는 스틸 플랜터이고, 조화 잎과 조명은 그 윗면 위로 올라옵니다. 글자 크기 기본값 64%는 VIP 폭 0.7m, 100%는 시안 원본(VIP 폭 약 1.09m)입니다.<br>
+  느낌을 보기 위한 그림입니다. 실제 밝기와 번짐은 글자 두께, 벽에서 띄우는 간격, 벽 마감에 따라 달라집니다. 글꼴은 Playfair Display와 Cormorant SC를 불러오며, 인터넷이 안 되면 비슷한 세리프로 보입니다.
+</p>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const state={variant:'2',mode:'face',temp:'5000',room:'eve',size:64,dims:true};
+const LAMP={5000:'#f4f7ff',2700:'#ffc98a',3000:'#ffd9a6',4000:'#fff0d8'};
+const DISP="'Playfair Display','Didot','Bodoni 72',Georgia,serif", SC="'Cormorant SC','Cormorant Garamond',Garamond,'Times New Roman',serif";
+
+// 로고: 원점은 VIP 밑줄 가운데, 단위 mm(원본 크기)
+function logoMarkup(v){
+  const W=1090, t=(s,y,size,len,fam,wt)=>`<text x="0" y="${y}" text-anchor="middle" font-family="${fam}" font-weight="${wt}" font-size="${size}" textLength="${len}" lengthAdjust="spacing">${s}</text>`;
+  let out=t('VIP',0,650,W,DISP,700)+t('LOUNGE',262,200,W,SC,500);
+  const arc=(R,half,top,size,len)=>{ const cy=top+R, a=half*Math.PI/180, x=R*Math.sin(a), y=cy-R*Math.cos(a);
+    return `<path id="arcp" d="M${-x} ${y} A${R} ${R} 0 0 1 ${x} ${y}" fill="none" stroke="none"/><text font-family="${SC}" font-weight="500" font-size="${size}" textLength="${len}" lengthAdjust="spacing"><textPath href="#arcp" startOffset="0">TOMATOK</textPath></text>`; };
+  if(v==='1') out+=arc(1220,31,-720,200,1300);
+  if(v==='2') out+=arc(800,28,-690,135,770);
+  if(v==='4') out+=t('TOMATOK',-640,200,W,SC,500);
+  if(v==='5') out+=t('TOMATOK',-640,135,600,SC,500);
+  return out;
+}
+
+// 양옆 진열 칸: 선반 4단, 인증서 액자, 화장품
+(function(){
+  const g=document.getElementById('bays'); let h='';
+  for(const x0 of [675,3700]){
+    h+=`<rect x="${x0}" y="600" width="1225" height="2100" fill="#f1ede4"/>`;
+    // 2026-12-04 참고 사진: 흰 선반 4단 + 선반 아래 간접 조명. 맨 윗단 인증서 액자, 아래로 튜브·크림, 갈색 앰플, 흰 펌프 용기
+    for(const z of [550,920,1290,1650]){ const y=2700-z-45; h+=`<rect x="${x0}" y="${y}" width="1225" height="45" fill="#faf8f3"/><rect x="${x0+30}" y="${y+45}" width="1165" height="60" fill="url(#shelfGlow)"/>`; }
+    for(let k=0;k<3;k++){ const fx=x0+100+k*365, fy=2700-1695-400; h+=`<rect x="${fx}" y="${fy}" width="300" height="400" fill="#cfcfcb"/><rect x="${fx+25}" y="${fy+25}" width="250" height="350" fill="#fbf8ec"/><rect x="${fx+60}" y="${fy+70}" width="180" height="10" fill="#b9b3a6"/><rect x="${fx+60}" y="${fy+110}" width="180" height="6" fill="#d2ccbf"/><rect x="${fx+60}" y="${fy+135}" width="180" height="6" fill="#d2ccbf"/><circle cx="${fx+125}" cy="${fy+300}" r="26" fill="#c8a75a"/>`; }
+    { const b=2700-1335; h+=`<rect x="${x0+80}" y="${b-260}" width="130" height="260" fill="#e9f1ee" stroke="#c9d6d1" stroke-width="4"/>`;
+      [[270,50,200,'#bfe3c8'],[360,70,150,'#bfe0d6'],[470,50,100,'#bfe0d6'],[560,160,60,'#ffffff'],[760,60,170,'#ffffff'],[850,60,200,'#ffffff'],[970,70,120,'#f4c7cf'],[1070,70,120,'#f4c7cf']].forEach(([dx,w,hh,c])=>{ h+=`<rect x="${x0+dx}" y="${b-hh}" width="${w}" height="${hh}" rx="6" fill="${c}" stroke="#d9d4ca" stroke-width="3"/>`; }); }
+    { const b=2700-965; for(let k=0;k<9;k++){ const bx=x0+100+k*122; h+=`<rect x="${bx}" y="${b-90}" width="40" height="90" rx="5" fill="#8a5a2b"/><rect x="${bx+10}" y="${b-125}" width="20" height="35" fill="${k%3?'#c8a75a':'#1c1c1c'}"/><rect x="${bx+8}" y="${b-62}" width="24" height="38" fill="#f3ede2"/>`; } }
+    { const b=2700-595; for(let k=0;k<4;k++){ const bx=x0+(x0<1000?620:200)+k*100, hh=150+(k%2)*30; h+=`<rect x="${bx}" y="${b-hh}" width="75" height="${hh}" rx="8" fill="#ffffff" stroke="#d9d4ca" stroke-width="3"/><rect x="${bx+25}" y="${b-hh-35}" width="25" height="35" fill="#ffffff" stroke="#d9d4ca" stroke-width="3"/>`; } }
+  }
+  g.innerHTML=h;
+  const p=document.getElementById('plants'); let q='';
+  for(let i=0;i<56;i++){ const x=705+i*75+((i*37)%40), y=2500-((i*53)%170), r=40+((i*29)%30);   // 잎은 스틸 플랜터 윗면(y 2500) 위로 최대 약 0.2m
+    q+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*0.62}" fill="${['#5f8f55','#6f9a62','#4f7a4a','#86ad75'][i%4]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`; }
+  p.innerHTML=q;
+})();
+
+function render(){
+  for(const id of ['variant','mode','temp','room']) for(const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', String(b.dataset.v===state[id]));
+  const s=state.size/100;
+  document.getElementById('sizeLabel').textContent=`${state.size}% · VIP 폭 약 ${(1.09*s).toFixed(2)}m`;
+  document.getElementById('logo').innerHTML=logoMarkup(state.variant);
+  // VIP 글자의 가운데가 사람 얼굴 높이(바닥에서 1.6m)에 오도록 올린다. VIP 글자 높이는 원본 기준 460
+  document.getElementById('lit').setAttribute('transform',`translate(2800 ${1100 + 230*s}) scale(${s})`);
+  // 붙일 위치: 글자 묶음은 위 0.79m ~ 아래 0.262m(원본 기준), VIP 폭 1.09m
+  const cyv=1100+230*s, top=cyv-790*s, bot=cyv+262*s, half=545*s, mm=v=>Math.round(v/10)*10;
+  const dim=(x1,y1,x2,y2,label,tx,ty,anchor)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(y1===y2?0:30)}" y1="${y1-(y1===y2?30:0)}" x2="${x1+(y1===y2?0:30)}" y2="${y1+(y1===y2?30:0)}"/><line x1="${x2-(y1===y2?0:30)}" y1="${y2-(y1===y2?30:0)}" x2="${x2+(y1===y2?0:30)}" y2="${y2+(y1===y2?30:0)}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}" stroke="none">${label}</text>`;
+  document.getElementById('dims').innerHTML=
+    dim(3420,200,3420,top,`위에서 ${mm(top-200)}`,3400,(200+top)/2+28,'end')+
+    dim(3420,bot,3420,2700,`바닥에서 ${mm(2700-bot)}`,3400,(bot+2700)/2+28,'end')+
+    dim(1900,bot+110,2800-half,bot+110,`${mm(900-half)}`,(1900+2800-half)/2,bot+220,'middle')+
+    dim(2800+half,bot+110,3700,bot+110,`${mm(900-half)}`,(3700+2800+half)/2,bot+220,'middle')+
+    dim(2800-half,bot+110,2800+half,bot+110,`글자 폭 ${mm(2*half)}`,2800,bot+220,'middle');
+  document.getElementById('dims').style.display=state.dims?'':'none';
+  document.getElementById('scene').style.setProperty('--lamp',LAMP[state.temp]);
+  const m=state.mode, eve=state.room==='eve', on=m!=='off';
+  document.getElementById('dark').setAttribute('opacity', eve?0.62:0.08);
+  document.getElementById('halo').style.display=(m==='halo'||m==='both')?'':'none';
+  document.getElementById('canopy').style.display=on?'':'none';
+  document.getElementById('canopy').setAttribute('opacity', eve?1:0.6);
+  document.getElementById('washEl').style.display=on?'':'none';
+  document.getElementById('washEl').setAttribute('opacity', (m==='face'?0.45:1)*(eve?1:0.55));
+  document.getElementById('halo').setAttribute('opacity', eve?1:0.7);
+  const faceLit=(m==='face'||m==='both');
+  document.getElementById('bloom').style.display=faceLit?'':'none';
+  document.getElementById('depth').style.display=on&&!faceLit?'none':'';
+  const metal=eve?'#17110d':'#221a14';
+  for(const id of ['face','faceTop']) document.getElementById(id).setAttribute('fill', faceLit?(state.temp==='5000'?'#ffffff':'#fffaf0'):(m==='off'?(eve?'#2a211b':'#2b211a'):metal));
+}
+for(const id of ['variant','mode','temp','room']) document.getElementById(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ state[id]=b.dataset.v; render(); }});
+document.getElementById('dimsOn').addEventListener('change',e=>{ state.dims=e.target.checked; render(); });
+document.getElementById('size').addEventListener('input',e=>{ state.size=+e.target.value; render(); });
+render(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
+</script>
+</body>
+</html>
