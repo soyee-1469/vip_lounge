@@ -82,11 +82,12 @@ def text(x, y, s, size=0.24, fill='#2b2622', anchor='middle', weight='400'):
 def glass(x, y, w, h, inside, skip=None):
     """관리실 유리벽: 투명 유리 아래 1.3m에 그라데이션 화이트 시트지, 안쪽(inside: N/S/E/W)에 블라인드(2026-12-04, 대전과 같게).
     skip: 문 자리 (시작, 끝). 2026-12-03: 문 위에는 유리를 두지 않는다.
-    2026-12-04: 유리문은 떼고 문 자리에 커튼을 쳐서 문으로 쓴다(커튼 문). 벽 커튼보다 한 톤 짙게 그려 구분한다."""
+    2026-12-04: 유리문은 떼고 문 자리에 커튼 문 또는 목재 슬라이딩 문을 단다. 두 안을 다 그려 두고 화면의 '관리실 문' 버튼으로 골라 본다."""
     rect(x, y, w, h, GLASS)
     horizontal = w >= h
     off = 0.14
-    runs = [(x, x + w)] if horizontal else [(y, y + h)]
+    full = (x, x + w) if horizontal else (y, y + h)
+    runs = [full]
     # 2026-12-04 대전지사와 같게: 유리 아래 1.3m는 그라데이션 화이트 시트지, 안쪽은 벽 커튼 대신 블라인드(샌드 베이지, 바닥까지 내림)
     if skip:
         runs = [(runs[0][0], skip[0]), (skip[1], runs[0][1])]
@@ -104,24 +105,49 @@ def glass(x, y, w, h, inside, skip=None):
             BOX3.append(blind(0.15 + 0.1 * k, 0.012, 0.04))        # 가로 살
         BOX3.append(blind(0.06, 0.03, 0.05))                       # 하단 바
         BOX3.append(blind(WALL_H - 0.17, 0.07, 0.06))              # 위 상자
-    if skip:   # 커튼 문 봉
-        if horizontal:
-            BOX3.append(dict(x=skip[0], y=pos - 0.02, w=skip[1] - skip[0], d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
-        else:
-            BOX3.append(dict(x=pos - 0.02, y=skip[0], w=0.04, d=skip[1] - skip[0], h=0.04, z=WALL_H - 0.08, c='#8a8178'))
-    if skip:   # 커튼 문: 문 자리 폭만큼 같은 봉에 따로 거는 커튼
+    if skip:   # 문 자리(2026-12-04): 커튼 문과 목재 슬라이딩 문을, 닫힌 모습과 열린 모습으로 다 만들어 두고 화면에서 골라 본다(door·st 꼬리표)
         p1, p2 = skip
-        n = max(8, int((p2 - p1) / 0.02))
-        wave = lambda k: 0.07 * math.sin((p2 - p1) * k / n / 0.18 * 2 * math.pi)
+        sd = -1 if p1 - full[0] >= full[1] - p2 else 1               # 여는 방향: 유리벽이 긴 쪽
+        # ① 커튼 문: 문 자리 폭만큼 봉을 걸고 커튼을 친다. 열면 한쪽에 약 0.25m로 뭉쳐서 지나는 폭이 약 0.65m로 줄어든다
+        g1, g2 = (p1, p1 + 0.25) if sd < 0 else (p2 - 0.25, p2)
         if horizontal:
-            cy = y - off if inside == 'N' else y + h + off
-            pts = ' '.join(f'{p1 + (p2 - p1) * k / n:.3f},{cy + wave(k):.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=p1, y=cy - 0.02, w=p2 - p1, d=0.04, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82'))
+            BOX3.append(dict(x=p1, y=pos - 0.02, w=p2 - p1, d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178', door='curtain'))
         else:
-            cx = x - off if inside == 'W' else x + w + off
-            pts = ' '.join(f'{cx + wave(k):.3f},{p1 + (p2 - p1) * k / n:.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=cx - 0.02, y=p1, w=0.04, d=p2 - p1, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82'))
-        a(f'<polyline points="{pts}" fill="none" stroke="#8a5a2b" stroke-width="0.045"/>')
+            BOX3.append(dict(x=pos - 0.02, y=p1, w=0.04, d=p2 - p1, h=0.04, z=WALL_H - 0.08, c='#8a8178', door='curtain'))
+        for st, c1, c2, wl in (('closed', p1, p2, 0.18), ('open', g1, g2, 0.07)):
+            n = max(8, int((c2 - c1) / 0.01))
+            wave = lambda k: 0.07 * math.sin((c2 - c1) * k / n / wl * 2 * math.pi)
+            if horizontal:
+                pts = ' '.join(f'{c1 + (c2 - c1) * k / n:.3f},{pos + wave(k):.3f}' for k in range(n + 1))
+                BOX3.append(dict(x=c1, y=pos - 0.02, w=c2 - c1, d=0.04, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82', wl=wl + 0.1 if st == 'closed' else wl, door='curtain', st=st))
+            else:
+                pts = ' '.join(f'{pos + wave(k):.3f},{c1 + (c2 - c1) * k / n:.3f}' for k in range(n + 1))
+                BOX3.append(dict(x=pos - 0.02, y=c1, w=0.04, d=c2 - c1, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82', wl=wl + 0.1 if st == 'closed' else wl, door='curtain', st=st))
+            a(f'<polyline class="door-curtain st-{st}" points="{pts}" fill="none" stroke="#8a5a2b" stroke-width="{0.045 if st == "closed" else 0.03}"/>')
+        # ② 목재 슬라이딩 문(대전과 같은 어두운 우드): 문짝 폭 1.0m, 방 바깥쪽 벽면에 달고 유리벽 앞으로 민다. 열면 문 자리 0.9m가 다 비고, 여닫이처럼 휘두르는 자리가 필요 없다
+        l1, l2 = p1 - 0.05, p2 + 0.05                                 # 문짝(문 자리보다 양쪽 5cm 넓게)
+        r1, r2 = (l1 - 1.0, l2) if sd < 0 else (l1, l2 + 1.0)         # 레일
+        if horizontal:
+            s_out = 1 if inside == 'N' else -1                        # 방 바깥쪽 방향
+            lc = (y + h if inside == 'N' else y) + s_out * 0.03
+            ln = lambda u1, u2, st, sty: f'<line class="door-slide {st}" x1="{u1:.3f}" y1="{lc:.3f}" x2="{u2:.3f}" y2="{lc:.3f}" {sty}/>'
+            bx3 = lambda u1, u2, t, hh, z, c, **kw: dict(x=u1, y=lc - t / 2, w=u2 - u1, d=t, h=hh, z=z, c=c, door='slide', **kw)
+            knob = lambda u, **kw: dict(x=u, y=lc + (0.02 if s_out > 0 else -0.05), w=0.03, d=0.03, h=0.3, z=0.9, c='#2b2622', door='slide', **kw)
+        else:
+            s_out = 1 if inside == 'W' else -1
+            lc = (x + w if inside == 'W' else x) + s_out * 0.03
+            ln = lambda u1, u2, st, sty: f'<line class="door-slide {st}" x1="{lc:.3f}" y1="{u1:.3f}" x2="{lc:.3f}" y2="{u2:.3f}" {sty}/>'
+            bx3 = lambda u1, u2, t, hh, z, c, **kw: dict(x=lc - t / 2, y=u1, w=t, d=u2 - u1, h=hh, z=z, c=c, door='slide', **kw)
+            knob = lambda u, **kw: dict(x=lc + (0.02 if s_out > 0 else -0.05), y=u, w=0.03, d=0.03, h=0.3, z=0.9, c='#2b2622', door='slide', **kw)
+        hk = l2 - 0.12 if sd < 0 else l1 + 0.09                       # 손잡이: 닫히는 쪽 끝
+        SOLID, DASH = 'stroke="#5c4030" stroke-width="0.09"', 'stroke="#5c4030" stroke-width="0.04" stroke-dasharray="0.1 0.07"'
+        a(ln(l1, l2, 'st-closed', SOLID))
+        a(ln(l1 + sd, l2 + sd, 'st-closed', DASH))                    # 닫힌 모습: 점선은 문짝이 밀려 갈 자리
+        a(ln(l1 + sd, l2 + sd, 'st-open', SOLID))                     # 열린 모습: 문 자리가 다 빈다
+        for st, sh in (('closed', 0), ('open', sd)):
+            BOX3.append(bx3(l1 + sh, l2 + sh, 0.04, 2.1, 0, '#5c4030', st=st))   # 문짝
+            BOX3.append(knob(hk + sh, st=st))
+        BOX3.append(bx3(r1, r2, 0.06, 0.06, 2.1, '#3a3632'))         # 위 레일
 
 
 def bed_curtain(cx, y1, y2):
@@ -297,12 +323,12 @@ text(CORE_X + 3.0, 6.1, '화장실', 0.3, weight='600')
 door(CORE_X - W, 3.55, 0.9, 'WS')                                            # 전실에서 복도로
 
 # ── 문 ────────────────────────────────────────────────────────
-# 관리 1~4(2026-12-04): 유리문을 떼고 문 자리에 커튼을 쳐서 문으로 쓴다. 여닫이 문짝은 그리지 않는다(glass()의 커튼 문)
+# 관리 1~4(2026-12-04): 유리문을 떼고 커튼 문 또는 목재 슬라이딩 문으로 한다(비교 중, glass()에서 두 안을 다 그린다). 여닫이 문짝은 그리지 않는다
 door(BX[0][1] + BX[0][2] / 2 + 0.45, Y3, 0.9, 'WS')                               # 상담실
 
 # ── 1차 배치(제안) ────────────────────────────────────────────
 # 2026-12-03: 방마다 세면대는 베드와 베드 사이 머리맡 벽에, 베드 머리는 세면대 쪽(대전과 같은 방식)
-# 2026-12-04: 관리실을 대전지사와 같게 — 베드마다 ㄱ자 커튼과 기기, 유리는 그라데이션 시트지 + 블라인드. 문만 서울 결정대로 커튼 문
+# 2026-12-04: 관리실을 대전지사와 같게 — 베드마다 ㄱ자 커튼과 기기, 유리는 그라데이션 시트지 + 블라인드. 문은 커튼 문과 목재 슬라이딩 문을 골라 본다
 # 관리 1: 베드 2대(머리 북쪽), 사이 0.9m
 bed(0.45, Y1 + 0.5)
 bed(0.45 + 0.75 + 0.9, Y1 + 0.5)
@@ -484,17 +510,37 @@ svg{{width:100%;height:auto;background:#fff;border:1px solid #d8d0c4;border-radi
 .legend span{{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:13px}}
 .legend i{{width:22px;height:8px;display:inline-block}}
 li{{font-size:14px;line-height:1.7;color:#5a4f45}}
-.menu{{display:inline-flex;gap:4px;background:#e6e0d6;border-radius:8px;padding:3px;margin:0 0 10px;font-size:13px}}.menu a,.menu b{{padding:6px 14px;border-radius:6px;text-decoration:none;color:#2b2622;font-weight:500}}.menu b{{background:#fff;font-weight:700;box-shadow:0 0 0 1px #cfc6b8}}
+.menu{{display:inline-flex;gap:4px;background:#e6e0d6;border-radius:8px;padding:3px;margin:0 0 10px;font-size:13px}}.menu a,.menu b{{padding:6px 14px;border-radius:6px;text-decoration:none;color:#2b2622;font-weight:500}}.menu b,.menu a.cur{{background:#fff;font-weight:700;box-shadow:0 0 0 1px #cfc6b8}}
+.pick{{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#2b2622;margin:10px 0 0}}.pick .menu{{margin:0}}
+main.slide .door-curtain,main:not(.slide) .door-slide,main.open .st-closed,main:not(.open) .st-open{{display:none}}
+.pick{{flex-wrap:wrap}}.pick .menu+span{{margin-left:14px}}
+table.cmp{{border-collapse:collapse;font-size:13.5px;line-height:1.55;margin:6px 0 16px;width:100%;background:#fff}}.cmp th,.cmp td{{border:1px solid #d8d0c4;padding:7px 10px;text-align:left;vertical-align:top;color:#3a3632}}.cmp thead th{{background:#ece6dc}}.cmp tbody th{{width:9.5em;background:#f7f3ec;font-weight:600}}.cmp td.same{{text-align:center;background:#fbf9f5}}
 </style></head><body><main>
 <nav class="menu" aria-label="지사 선택"><a href="/" data-file="tomatok-3d.html">대전지사</a><b aria-current="page">서울지사</b></nav>
 <script>location.protocol==="file:"&&document.querySelectorAll("a[data-file]").forEach(a=>a.href=a.dataset.file)</script>
 <h1>서울사무소 배치 도면 (1차)</h1>
-<p><a href="seoul-3d.html">3D로 보기</a></p>
+<p><a id="to3d" href="seoul-3d.html">3D로 보기</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
-<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(아래 그라데이션 화이트 시트지) + 안쪽 블라인드(점선)</span><span><i style="background:#c9ab82;outline:1px solid #8a5a2b"></i>커튼 문(유리문 없음)</span><span><i style="background:#9ccf6a"></i>창</span></p>
+<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(아래 그라데이션 화이트 시트지) + 안쪽 블라인드(점선)</span><span class="door-curtain"><i style="background:#c9ab82;outline:1px solid #8a5a2b"></i>커튼 문(유리문 없음)</span><span class="door-slide"><i style="background:#5c4030"></i>목재 슬라이딩 문(점선: 문짝이 밀려 가는 자리)</span><span><i style="background:#9ccf6a"></i>창</span></p>
+<div class="pick">관리실 문 <nav class="menu" id="doorsel" aria-label="관리실 문 선택"><a href="?door=curtain" data-door="curtain">커튼</a><a href="?door=slide" data-door="slide">목재 슬라이딩</a></nav><span>문 상태</span> <nav class="menu" id="stsel" aria-label="문 상태 선택"><a href="?st=closed" data-st="closed">닫힘</a><a href="?st=open" data-st="open">열림</a></nav></div>
 <svg viewBox="-1.2 -0.9 13.6 15.9" role="img" aria-label="서울사무소 배치 도면">
 {svg}
 </svg>
+<p><b>관리실 문: 커튼과 목재 슬라이딩 비교</b></p>
+<table class="cmp">
+<thead><tr><th></th><th>커튼 문</th><th>목재 슬라이딩 문</th></tr></thead>
+<tbody>
+<tr><th>닫았을 때 가려지는 면</th><td class="same" colspan="2">같습니다. 둘 다 문 자리 0.9m가 바닥부터 위까지 불투명하게 가려집니다. 커튼이라고 덜 막히지 않습니다.</td></tr>
+<tr><th>방이 트여 보이는 정도</th><td class="same" colspan="2">문이 아니라 유리벽이 정합니다. 관리 3은 홀 쪽 벽 2.68m 중 문이 0.9m이고 나머지 1.78m가 유리입니다(관리 4는 2.8m 중 1.9m). 블라인드를 올리면 어느 문이든 똑같이 트입니다.</td></tr>
+<tr><th>열었을 때 지나는 폭</th><td>커튼이 한쪽에 뭉쳐 약 0.25m를 차지합니다. 남는 폭 약 0.65m</td><td>문짝이 유리벽 앞으로 비켜서 0.9m가 전부 열립니다</td></tr>
+<tr><th>방 안 자리</th><td>차지하지 않습니다</td><td>차지하지 않습니다. 여닫이와 달리 문이 도는 자리가 필요 없고, 문짝은 방 바깥 벽면에 붙습니다(두께 4cm)</td></tr>
+<tr><th>소리</th><td>거의 막지 못합니다. 홀의 말소리와 옆 상담실 소리가 들어옵니다</td><td>천보다 훨씬 잘 막습니다(완전 방음은 아닙니다)</td></tr>
+<tr><th>닫힌 느낌</th><td>지나가는 사람이나 에어컨 바람에 벌어질 수 있습니다</td><td>닫으면 닫힌 채로 있습니다. 손님이 옷을 갈아입는 방에 맞습니다</td></tr>
+<tr><th>관리</th><td>손이 닿는 자리라 때가 타고 세탁해야 합니다</td><td>닦으면 됩니다</td></tr>
+<tr><th>대전지사와</th><td>다릅니다</td><td>같습니다(어두운 우드 미닫이)</td></tr>
+<tr><th>비용·공사</th><td>적게 듭니다. 봉과 천</td><td>더 듭니다. 문짝 4개와 상부 레일, 유리벽 프레임에 레일을 달 수 있는지 현장 확인 필요</td></tr>
+</tbody></table>
+<p>열었을 때 커튼이 뭉치는 폭 0.25m는 주름 커튼의 일반적인 값으로 잡은 것입니다. 위의 "문 상태" 버튼을 "열림"으로 바꾸면 도면에서 차이를 볼 수 있습니다.</p>
 <p><b>스케치에 없어서 사진 비율로 잡은 곳</b></p>
 <ul>
 <li>계단·승강기·전실·화장실의 세로 위치와 내부 모양</li>
@@ -503,6 +549,15 @@ li{{font-size:14px;line-height:1.7;color:#5a4f45}}
 <li>가구 배치는 전부 1차 제안입니다</li>
 <li>유리벽은 관리실이 홀·복도와 맞닿는 면에만 넣었습니다. 방과 방 사이, 상담실 벽은 막힌 벽으로 뒀습니다</li>
 </ul>
+<script>
+// 관리실 문 선택과 문 상태: 주소의 ?door=, ?st= 값으로 기억하고 3D 화면에도 넘긴다
+const q=new URLSearchParams(location.search), S={{door:q.get('door')==='slide'?'slide':'curtain',st:q.get('st')==='open'?'open':'closed'}};
+const apply=()=>{{ const m=document.querySelector('main'); m.classList.toggle('slide',S.door==='slide'); m.classList.toggle('open',S.st==='open');
+  document.querySelectorAll('#doorsel a,#stsel a').forEach(a=>{{ const on=(a.dataset.door||a.dataset.st)===(a.dataset.door?S.door:S.st); a.classList.toggle('cur',on); on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'); }});
+  const qs='?door='+S.door+'&st='+S.st; document.getElementById('to3d').href='seoul-3d.html'+qs; history.replaceState(null,'',qs); }};
+document.querySelectorAll('#doorsel a,#stsel a').forEach(a=>a.onclick=e=>{{ e.preventDefault(); if(a.dataset.door) S.door=a.dataset.door; else S.st=a.dataset.st; apply(); }});
+apply();
+</script>
 </main></body></html>'''
 dst = Path(__file__).resolve().parent.parent / 'seoul-plan.html'
 dst.write_text(html, encoding='utf-8')
@@ -554,20 +609,25 @@ h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
 .optseg{display:flex;gap:4px;background:var(--chip);border-radius:8px;padding:3px;margin-bottom:14px}
 .optseg a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-size:13px;padding:7px 2px;border-radius:6px}
 .optseg a.cur{background:var(--panel);color:var(--navy);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+.optlab{font-size:12px;color:var(--muted);margin:12px 0 4px}
 .toggle{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 6px}
 .hint{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
 .back{position:fixed;top:16px;right:16px;z-index:5;background:var(--panel);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}
 @media (max-width:640px){aside{top:auto;bottom:8px;left:8px;right:8px;width:auto}.back{top:8px;right:8px}}
 </style></head><body>
-<a class="back" href="seoul-plan.html">도면으로 돌아가기</a>
+<a class="back" id="back" href="seoul-plan.html">도면으로 돌아가기</a>
 <div id="labels"></div>
 <aside>
   <nav class="optseg" aria-label="지사 선택"><a href="tomatok-3d.html">대전지사</a><a class="cur" aria-current="page">서울지사</a></nav>
   <h1>토마톡 서울지사 공간 모델</h1>
   <p class="ver">2026.12.03 손 스케치 기준 · 1차 배치</p>
   <label class="toggle"><input id="lab" type="checkbox" checked> 공간 이름 표시</label>
-  <label class="toggle"><input id="low" type="checkbox" checked> 벽 낮게 보기(1.2m에서 자름)</label>
-  <p class="hint">드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
+  <label class="toggle"><input id="low" type="checkbox"> 벽 낮게 보기(1.2m에서 자름)</label>
+  <p class="optlab">관리실 문</p>
+  <nav class="optseg" id="doorsel" aria-label="관리실 문 선택" style="margin-bottom:0"><a href="?door=curtain" data-door="curtain">커튼</a><a href="?door=slide" data-door="slide">목재 슬라이딩</a></nav>
+  <p class="optlab">문 상태</p>
+  <nav class="optseg" id="stsel" aria-label="문 상태 선택" style="margin-bottom:0"><a href="?st=closed" data-st="closed">닫힘</a><a href="?st=open" data-st="open">열림</a></nav>
+  <p class="hint">관리실 문은 두 안을 비교 중입니다. 닫으면 둘 다 문 자리 0.9m가 똑같이 가려집니다. 열면 목재 슬라이딩(어두운 우드, 폭 1.0m)은 유리벽 앞으로 비켜서 0.9m가 다 열리고, 커튼은 한쪽에 뭉쳐 약 0.65m가 남습니다. 방 안이 벽에 가려 안 보이면 '벽 낮게 보기'를 켜세요.<br>드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -591,7 +651,7 @@ const dotTex=len=>{ const cv=document.createElement('canvas'); cv.width=8; cv.he
   c.fillStyle=g; c.fillRect(0,0,8,512); return new THREE.CanvasTexture(cv); };
 const curtain=(b,h)=>{ // 주름 커튼: 벽을 따라 물결치는 천 + 위 레일
   const alongX=b.w>=b.d, len=alongX?b.w:b.d, n=Math.max(16,Math.round(len/0.02)), g=new THREE.PlaneGeometry(len,h-0.12,n,1), pos=g.attributes.position;
-  for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2; pos.setZ(i,0.06*Math.sin(u/0.28*2*Math.PI)); }
+  for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2; pos.setZ(i,0.06*Math.sin(u/(b.wl||0.28)*2*Math.PI)); }
   g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:b.cc?new THREE.Color(b.cc):0xE9DFC9,emissive:0x2e2a24,side:THREE.DoubleSide})); if(!alongX) m.rotation.y=Math.PI/2;
   m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(h-0.12)/2)); scene.add(m);
@@ -604,10 +664,17 @@ const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62
 const box=(b,h)=>{ if(b.ball){ const m=new THREE.Mesh(new THREE.SphereGeometry(b.r,20,14),new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x,b.y,b.z)); scene.add(m); return m; }
   if(b.plant) return plant(b); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const len=Math.max(b.w,b.d), g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex(len),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
   const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m);
-  if(b.o==null&&h>0.03){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),lineMat); e.position.copy(m.position); scene.add(e); }   // 윤곽선
+  if(b.o==null&&h>0.03){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),lineMat); e.position.copy(m.position); scene.add(e); m.userData.edge=e; }   // 윤곽선
   return m; };
 D.zones.forEach(z=>box({x:z.x,y:z.y,w:z.w,d:z.d,c:z.c,z:0},0.02));
-const walls=[]; D.boxes.forEach(b=>{ const m=box(b,b.h); if(b.h>=2.39||b.z>=2) walls.push({m,b}); });
+const walls=[], doors=[]; D.boxes.forEach(b=>{ const m=box(b,b.h); if(b.door) doors.push({m,k:b.door,st:b.st}); if(b.h>=2.39||b.z>=2) walls.push({m,b}); });
+// 관리실 문 선택(커튼 / 목재 슬라이딩)과 문 상태(닫힘 / 열림): 주소의 ?door=, ?st= 값으로 기억하고 도면 화면에도 넘긴다
+const q=new URLSearchParams(location.search), S={door:q.get('door')==='slide'?'slide':'curtain',st:q.get('st')==='open'?'open':'closed'};
+const apply=()=>{ doors.forEach(d=>{ const on=d.k===S.door&&(!d.st||d.st===S.st); d.m.visible=on; if(d.m.userData.edge) d.m.userData.edge.visible=on; });
+  document.querySelectorAll('#doorsel a,#stsel a').forEach(a=>{ const on=(a.dataset.door||a.dataset.st)===(a.dataset.door?S.door:S.st); a.classList.toggle('cur',on); on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'); });
+  const qs='?door='+S.door+'&st='+S.st; document.getElementById('back').href='seoul-plan.html'+qs; history.replaceState(null,'',qs); };
+document.querySelectorAll('#doorsel a,#stsel a').forEach(a=>a.onclick=e=>{ e.preventDefault(); if(a.dataset.door) S.door=a.dataset.door; else S.st=a.dataset.st; apply(); });
+apply();
 // 방 이름: 흐릿한 그림 대신 화면 글자(HTML)로 올려 또렷하게 보인다
 const labelsEl=document.getElementById('labels'), labels=D.labels.map(l=>{ const el=document.createElement('div'); el.className='lbl'; el.textContent=l.s; labelsEl.appendChild(el); return {el,pos:P(l.x,l.y,0.85)}; });
 // 부착 로고(조명 없음): 동쪽(복도)을 보는 면에 붙인다
@@ -619,7 +686,7 @@ document.getElementById('lab').onchange=e=>{ labelsEl.style.display=e.target.che
 // 벽 낮게: 벽만 줄이면 키 큰 가구가 벽 위로 튀어나오므로, 1.2m 높이에서 전부 같이 잘라 보여 준다
 const cut=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2);
 const setLow=on=>{ renderer.clippingPlanes=on?[cut]:[]; };
-document.getElementById('low').onchange=e=>setLow(e.target.checked); setLow(true);
+document.getElementById('low').onchange=e=>setLow(e.target.checked); setLow(false);   // 처음에는 자르지 않는다(2026-12-04): 1.2m에서 자르면 TV와 문이 잘려 천장이 낮아 보인다
 addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 const v3=new THREE.Vector3();
 (function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene,camera);
