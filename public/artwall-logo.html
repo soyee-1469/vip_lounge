@@ -52,7 +52,10 @@
 <svg id="scene" viewBox="0 0 5600 2900" role="img" aria-label="아트월 정면 미리보기">
   <defs>
     <linearGradient id="plaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ad95"/><stop offset="1" stop-color="#c99a82"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c8cc"/><stop offset="0.5" stop-color="#9ea4a9"/><stop offset="1" stop-color="#868c91"/></linearGradient>
     <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a384"/><stop offset="1" stop-color="#8f7c63"/></linearGradient>
+    <linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity="0.75"/><stop offset="0.35" stop-color="var(--lamp)" stop-opacity="0.28"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shelfGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
     <radialGradient id="wash" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="var(--lamp)" stop-opacity="0.42"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>
     <filter id="blurL" filterUnits="userSpaceOnUse" x="-400" y="-400" width="6400" height="3700"><feGaussianBlur stdDeviation="70"/></filter>
     <filter id="blurM" filterUnits="userSpaceOnUse" x="-400" y="-400" width="6400" height="3700"><feGaussianBlur stdDeviation="26"/></filter>
@@ -74,11 +77,18 @@
     <rect x="675" y="450" width="1195" height="150" fill="#c9b79a"/><rect x="3730" y="450" width="1195" height="150" fill="#c9b79a"/>
     <path d="M2050 500 L2050 350 Q2800 50 3550 350 L3550 500 Q2800 200 2050 500 Z" fill="#c9b79a"/>
     <path d="M2050 500 Q2800 200 3550 500 Z" fill="#cfa189"/>
-    <!-- 투명 플랜터와 그린잎 조화 -->
+    <path d="M2050 500 Q2800 200 3550 500 L3550 545 Q2800 245 2050 545 Z" fill="#000" opacity="0.18"/>
+    <!-- 스틸 플랜터와 그 위로 올라오는 그린잎 조화 -->
     <g id="plants"></g>
-    <rect x="675" y="2500" width="4250" height="200" fill="#dfeee6" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="6"/>
+    <rect x="675" y="2500" width="4250" height="200" fill="url(#steel)"/><rect x="675" y="2500" width="4250" height="8" fill="#e3e6e8"/>
   </g>
   <rect id="dark" x="0" y="0" width="5600" height="2900" fill="#0b0806" opacity="0"/>
+  <!-- 아치 지붕(기둥보다 약 0.2m 앞으로 나온다) 아래에서 벽을 내리비추는 조명 -->
+  <g id="canopy">
+    <path d="M2050 500 Q2800 200 3550 500 L3550 1750 L2050 1750 Z" fill="url(#down)"/>
+    <path d="M2050 500 Q2800 200 3550 500" fill="none" stroke="var(--lamp)" stroke-width="14" filter="url(#blurS)"/>
+    <path d="M2050 500 Q2800 200 3550 500" fill="none" stroke="#fff" stroke-width="5" opacity="0.9"/>
+  </g>
   <g id="lit" transform="translate(2800 1450)">
     <ellipse id="washEl" cx="0" cy="-120" rx="1150" ry="900" fill="url(#wash)"/>
     <g id="halo">
@@ -104,7 +114,7 @@
 </svg>
 </div>
 <p class="note">
-  아트월은 기둥과 아치를 포함해 폭 1.8m × 높이 2.5m(양옆 진열 칸은 폭 1.225m, 높이 2.1m), 아래 0.2m는 바닥에 놓는 투명 플랜터(조화와 조명)입니다. 글자 크기 기본값 64%는 VIP 폭 0.7m, 100%는 시안 원본(VIP 폭 약 1.09m)입니다.<br>
+  아트월은 기둥과 아치를 포함해 폭 1.8m × 높이 2.5m(양옆 진열 칸은 폭 1.225m, 높이 2.1m), 가운데 아치는 지붕처럼 약 0.2m 앞으로 나와 그 아래에서 조명이 벽을 내리비춥니다. 아래 0.2m는 바닥에 놓는 스틸 플랜터이고, 조화 잎과 조명은 그 윗면 위로 올라옵니다. 글자 크기 기본값 64%는 VIP 폭 0.7m, 100%는 시안 원본(VIP 폭 약 1.09m)입니다.<br>
   느낌을 보기 위한 그림입니다. 실제 밝기와 번짐은 글자 두께, 벽에서 띄우는 간격, 벽 마감에 따라 달라집니다. 글꼴은 Playfair Display와 Cormorant SC를 불러오며, 인터넷이 안 되면 비슷한 세리프로 보입니다.
 </p>
 <script>
@@ -126,18 +136,22 @@ function logoMarkup(v){
   return out;
 }
 
-// 양옆 진열 칸: 선반 3단, 제품, 액자
+// 양옆 진열 칸: 선반 4단, 인증서 액자, 화장품
 (function(){
   const g=document.getElementById('bays'); let h='';
   for(const x0 of [675,3700]){
-    h+=`<rect x="${x0}" y="600" width="1225" height="2100" fill="#e4d8c4"/>`;
-    h+=`<rect x="${x0+212}" y="700" width="800" height="550" fill="#6b4e2e"/><rect x="${x0+252}" y="740" width="720" height="470" fill="#8a6a45"/>`;
-    for(const z of [1250,900,550]){ const y=2700-z; h+=`<rect x="${x0}" y="${y}" width="1225" height="40" fill="#f4eee2"/>`;
-      for(let k=0;k<4;k++) h+=`<rect x="${x0+180+k*260}" y="${y-((k%2)?120:160)}" width="90" height="${(k%2)?120:160}" fill="#a8744f"/>`; }
+    h+=`<rect x="${x0}" y="600" width="1225" height="2100" fill="#f1ede4"/>`;
+    // 2026-12-04 참고 사진: 흰 선반 4단 + 선반 아래 간접 조명. 맨 윗단 인증서 액자, 아래로 튜브·크림, 갈색 앰플, 흰 펌프 용기
+    for(const z of [550,920,1290,1650]){ const y=2700-z-45; h+=`<rect x="${x0}" y="${y}" width="1225" height="45" fill="#faf8f3"/><rect x="${x0+30}" y="${y+45}" width="1165" height="60" fill="url(#shelfGlow)"/>`; }
+    for(let k=0;k<3;k++){ const fx=x0+100+k*365, fy=2700-1695-400; h+=`<rect x="${fx}" y="${fy}" width="300" height="400" fill="#cfcfcb"/><rect x="${fx+25}" y="${fy+25}" width="250" height="350" fill="#fbf8ec"/><rect x="${fx+60}" y="${fy+70}" width="180" height="10" fill="#b9b3a6"/><rect x="${fx+60}" y="${fy+110}" width="180" height="6" fill="#d2ccbf"/><rect x="${fx+60}" y="${fy+135}" width="180" height="6" fill="#d2ccbf"/><circle cx="${fx+125}" cy="${fy+300}" r="26" fill="#c8a75a"/>`; }
+    { const b=2700-1335; h+=`<rect x="${x0+80}" y="${b-260}" width="130" height="260" fill="#e9f1ee" stroke="#c9d6d1" stroke-width="4"/>`;
+      [[270,50,200,'#bfe3c8'],[360,70,150,'#bfe0d6'],[470,50,100,'#bfe0d6'],[560,160,60,'#ffffff'],[760,60,170,'#ffffff'],[850,60,200,'#ffffff'],[970,70,120,'#f4c7cf'],[1070,70,120,'#f4c7cf']].forEach(([dx,w,hh,c])=>{ h+=`<rect x="${x0+dx}" y="${b-hh}" width="${w}" height="${hh}" rx="6" fill="${c}" stroke="#d9d4ca" stroke-width="3"/>`; }); }
+    { const b=2700-965; for(let k=0;k<9;k++){ const bx=x0+100+k*122; h+=`<rect x="${bx}" y="${b-90}" width="40" height="90" rx="5" fill="#8a5a2b"/><rect x="${bx+10}" y="${b-125}" width="20" height="35" fill="${k%3?'#c8a75a':'#1c1c1c'}"/><rect x="${bx+8}" y="${b-62}" width="24" height="38" fill="#f3ede2"/>`; } }
+    { const b=2700-595; for(let k=0;k<4;k++){ const bx=x0+(x0<1000?620:200)+k*100, hh=150+(k%2)*30; h+=`<rect x="${bx}" y="${b-hh}" width="75" height="${hh}" rx="8" fill="#ffffff" stroke="#d9d4ca" stroke-width="3"/><rect x="${bx+25}" y="${b-hh-35}" width="25" height="35" fill="#ffffff" stroke="#d9d4ca" stroke-width="3"/>`; } }
   }
   g.innerHTML=h;
   const p=document.getElementById('plants'); let q='';
-  for(let i=0;i<56;i++){ const x=705+i*75+((i*37)%40), y=2660-((i*53)%110), r=40+((i*29)%30);
+  for(let i=0;i<56;i++){ const x=705+i*75+((i*37)%40), y=2500-((i*53)%170), r=40+((i*29)%30);   // 잎은 스틸 플랜터 윗면(y 2500) 위로 최대 약 0.2m
     q+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*0.62}" fill="${['#5f8f55','#6f9a62','#4f7a4a','#86ad75'][i%4]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`; }
   p.innerHTML=q;
 })();
@@ -163,6 +177,8 @@ function render(){
   const m=state.mode, eve=state.room==='eve', on=m!=='off';
   document.getElementById('dark').setAttribute('opacity', eve?0.62:0.08);
   document.getElementById('halo').style.display=(m==='halo'||m==='both')?'':'none';
+  document.getElementById('canopy').style.display=on?'':'none';
+  document.getElementById('canopy').setAttribute('opacity', eve?1:0.6);
   document.getElementById('washEl').style.display=on?'':'none';
   document.getElementById('washEl').setAttribute('opacity', (m==='face'?0.45:1)*(eve?1:0.55));
   document.getElementById('halo').setAttribute('opacity', eve?1:0.7);

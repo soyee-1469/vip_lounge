@@ -82,6 +82,14 @@ export function Viewer({ planMarkup, views }: Props) {
             <p className="text-xs tracking-[0.22em] text-muted uppercase">
               VIP Interior
             </p>
+            <nav className="mt-2 mb-2 flex w-fit overflow-hidden rounded-md border border-ink text-sm" aria-label="지사 선택">
+              <span aria-current="page" className="bg-ink px-4 py-1.5 text-paper">
+                대전지사
+              </span>
+              <a href="/seoul-plan.html" className="bg-panel px-4 py-1.5">
+                서울지사
+              </a>
+            </nav>
             <h1 className="text-2xl leading-tight font-medium text-balance md:text-3xl">
               TOMATOK VIP LOUNGE 배치안
             </h1>
