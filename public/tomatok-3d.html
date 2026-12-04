@@ -93,7 +93,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
   </div>
 
   <p class="optttl">확정 사항 (2026-12-04)</p>
-  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 샌드 베이지 블라인드 · 문: 어두운 우드 미닫이. 커튼과 블라인드는 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
+  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 아래 1.3m 그라데이션 화이트 시트지 + 샌드 베이지 블라인드(바닥까지 내림) · 문: 어두운 우드 미닫이. 커튼과 블라인드는 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
   <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="lblToggle" checked> 공간 이름 표시</label>
@@ -208,11 +208,15 @@ const dotWallTile=(()=>{ const cv=document.createElement('canvas'); cv.width=96;
   for(let row=0, y=cv.height-STEP/2; y>0; y-=STEP, row++){ const t=(cv.height-y)/320/1.43, r=7.4*(1-t); if(r<=0.4) break;
     for(let x=(row%2?STEP/2:0); x<=cv.width; x+=STEP){ c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); } }
   return cv; })();
+// 그라데이션 화이트 시트지: 바닥은 불투명한 흰색, 1.3m에서 완전히 투명(안개처럼 번진다)
+const frostTile=(()=>{ const cv=document.createElement('canvas'); cv.width=8; cv.height=512; const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,512,0,0); g.addColorStop(0,'rgba(255,255,255,0.97)'); g.addColorStop(0.55,'rgba(255,255,255,0.93)'); g.addColorStop(0.8,'rgba(255,255,255,0.5)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=g; c.fillRect(0,0,8,512); return cv; })();
 function addDotWall(group,z,level){
   const alongX=z.w>=z.d, len=alongX?z.w:z.d, H=z.h;
-  const tex=new THREE.CanvasTexture(dotWallTile); tex.wrapS=THREE.RepeatWrapping; tex.repeat.set(len/0.3,1); tex.anisotropy=8;
+  const tex=new THREE.CanvasTexture(z.frost?frostTile:dotWallTile); tex.wrapS=THREE.RepeatWrapping; tex.repeat.set(z.frost?1:len/0.3,1); tex.anisotropy=8;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(len,H),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
-  m.position.copy(P(z.x+z.w/2,z.y+z.d/2,level+0.22+H/2)); if(!alongX) m.rotation.y=Math.PI/2; m.userData.zone=z; group.add(m);
+  m.position.copy(P(z.x+z.w/2,z.y+z.d/2,level+0.22+H/2)); if(!alongX) m.rotation.y=Math.PI/2; m.userData.zone=z; m.renderOrder=2; group.add(m);
   return m;
 }
 const woodDoorMat=new THREE.MeshLambertMaterial({color:0x5C4030});   // 관리실 미닫이문은 어두운 우드(월넛 톤, 2026-12-04)
@@ -501,10 +505,14 @@ const WALLC_NOTE={blind:'블라인드로 확정(샌드 베이지, 무광). 관�
 const wallCovered=(room,seg)=> room===1 || ((room===2||room===4) && seg===0);   // 유리 한 장(문 양옆)마다 가렸는지
 GLASS_WALLS.forEach(W=>W.segs.forEach(([x1,x2],k)=>{
   const Zs=FLOORS[0].zones, base={g:'skin',st:'draft',s:'',nolabel:true,room:W.r,seg:k};
-  Zs.push(Object.assign({},base,{n:'유리벽',glass:true,c:0xBFE3F0,x:x1,y:W.y-0.03,w:x2-x1,d:0.06,h:2.6,t:`관리실 ${W.r} 문 쪽 유리벽. 문은 나무 미닫이. 안쪽에 커튼을 친다.`}));
+  Zs.push(Object.assign({},base,{n:'유리벽',glass:true,c:0xBFE3F0,x:x1,y:W.y-0.03,w:x2-x1,d:0.06,h:2.6,t:`관리실 ${W.r} 문 쪽 유리벽. 문은 나무 미닫이. 아래 1.3m는 그라데이션 화이트 시트지, 안쪽에 블라인드.`}));
+  // 유리 복도 쪽 면에 붙이는 시트지: 베드와 누운 사람(약 0.9m)은 늘 가리고 눈높이부터 투명하다
+  Zs.push(Object.assign({},base,{n:'그라데이션 시트지',dotwall:true,frost:true,x:x1,y:W.y-W.inn*0.034,w:x2-x1,d:0,h:1.3,t:'유리 아래쪽 그라데이션 화이트 시트지(높이 1.3m). 빈 방을 정돈해 보이게 하는 용도다. 서서 유리 가까이에서 내려다보면 시트지 위로 안이 보이므로, 관리 중에는 블라인드를 내리고 베드 커튼을 친다.'}));
   // 블라인드: 유리 바로 안쪽에 가로 살(10cm 간격). 올리면 위쪽 상자 안으로 모인다
   const by=W.y+W.inn*0.07, bl={g:'furn',c:0xD9CCB6,x:x1+0.03,w:x2-x1-0.06,t:'유리벽 안쪽 블라인드(가로 살).'};
-  for(let zz=0.25;zz<2.3;zz+=0.1) Zs.push(Object.assign({},base,bl,{n:'블라인드 살',wc:'blind',y:by-0.02,d:0.04,h:0.012,z0:Math.round(zz*100)/100}));
+  // 블라인드는 바닥까지 내린다(2026-12-04 확정). 시트지만으로는 서서 내려다보는 시선과 틈을 못 막고, 방 안에서 볼 때도 한 면으로 정리된다
+  for(let zz=0.15;zz<2.3;zz+=0.1) Zs.push(Object.assign({},base,bl,{n:'블라인드 살',wc:'blind',y:by-0.02,d:0.04,h:0.012,z0:Math.round(zz*100)/100}));
+  Zs.push(Object.assign({},base,bl,{n:'블라인드 하단 바',wc:'blind',y:by-0.025,d:0.05,h:0.03,z0:0.06,t:'블라인드 하단 바. 바닥 바로 위까지 내린다.'}));
   for(const st of ['blind','blindup']) Zs.push(Object.assign({},base,bl,{n:'블라인드 상자',wc:st,y:by-0.03,d:0.06,h:0.07,z0:2.33}));
   Zs.push(Object.assign({},base,bl,{n:'블라인드 살',wc:'blindup',y:by-0.025,d:0.05,h:0.13,z0:2.2,t:'올려서 모은 블라인드.'}));
 }));

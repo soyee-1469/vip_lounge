@@ -14,7 +14,7 @@ a = out.append
 WALL = 'fill="#3a3632"'                 # 기존 벽
 NEW = 'fill="#c8553d"'                  # 스케치에 붉게 칠한 벽(새로 세우거나 확인할 벽)
 PART = 'fill="#3d5a99"'                 # 스케치에 파란 펜으로 그린 칸막이
-GLASS = 'fill="#dff1f7" stroke="#7fb2c4" stroke-width="0.02"'   # 투명 유리 + 흰색 그라데이션 도트 필름
+GLASS = 'fill="#dff1f7" stroke="#7fb2c4" stroke-width="0.02"'   # 투명 유리 + 아래 1.3m 그라데이션 화이트 시트지
 FUR = 'fill="#fff" stroke="#2f6b4f" stroke-width="0.04"'
 T = 'font-family="system-ui,sans-serif"'
 
@@ -80,37 +80,48 @@ def text(x, y, s, size=0.24, fill='#2b2622', anchor='middle', weight='400'):
 
 
 def glass(x, y, w, h, inside, skip=None):
-    """관리실 유리벽(2026-12-03): 투명 유리에 흰색 그라데이션 도트 필름. 안쪽(inside: N/S/E/W)으로 커튼을 친다.
-    skip: 문 자리 (시작, 끝). 2026-12-03: 문 위에는 유리를 두지 않는다. 문 자리는 커튼을 열어 두고 봉만 지나간다."""
+    """관리실 유리벽: 투명 유리 아래 1.3m에 그라데이션 화이트 시트지, 안쪽(inside: N/S/E/W)에 블라인드(2026-12-04, 대전과 같게).
+    skip: 문 자리 (시작, 끝). 2026-12-03: 문 위에는 유리를 두지 않는다.
+    2026-12-04: 유리문은 떼고 문 자리에 커튼을 쳐서 문으로 쓴다(커튼 문). 벽 커튼보다 한 톤 짙게 그려 구분한다."""
     rect(x, y, w, h, GLASS)
     horizontal = w >= h
     off = 0.14
     runs = [(x, x + w)] if horizontal else [(y, y + h)]
-    # 커튼 봉은 끝에서 끝까지, 천은 문 자리를 열어 둔다
-    if horizontal:
-        ry = y - off if inside == 'N' else y + h + off
-        a(f'<line x1="{x:.3f}" y1="{ry:.3f}" x2="{x + w:.3f}" y2="{ry:.3f}" stroke="#8a8178" stroke-width="0.025"/>')
-        BOX3.append(dict(x=x, y=ry - 0.02, w=w, d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
-    else:
-        rx = x - off if inside == 'W' else x + w + off
-        a(f'<line x1="{rx:.3f}" y1="{y:.3f}" x2="{rx:.3f}" y2="{y + h:.3f}" stroke="#8a8178" stroke-width="0.025"/>')
-        BOX3.append(dict(x=rx - 0.02, y=y, w=0.04, d=h, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+    # 2026-12-04 대전지사와 같게: 유리 아래 1.3m는 그라데이션 화이트 시트지, 안쪽은 벽 커튼 대신 블라인드(샌드 베이지, 바닥까지 내림)
     if skip:
         runs = [(runs[0][0], skip[0]), (skip[1], runs[0][1])]
+    pos = (y - off if inside == 'N' else y + h + off) if horizontal else (x - off if inside == 'W' else x + w + off)
     for p1, p2 in runs:
         if p2 - p1 < 0.2:
             continue
+        if horizontal:
+            a(f'<line x1="{p1:.3f}" y1="{pos:.3f}" x2="{p2:.3f}" y2="{pos:.3f}" stroke="#a8946f" stroke-width="0.05" stroke-dasharray="0.09 0.05"/>')
+            blind = lambda z, hh, dd: dict(x=p1 + 0.02, y=pos - dd / 2, w=p2 - p1 - 0.04, d=dd, h=hh, z=z, c='#d9ccb6')
+        else:
+            a(f'<line x1="{pos:.3f}" y1="{p1:.3f}" x2="{pos:.3f}" y2="{p2:.3f}" stroke="#a8946f" stroke-width="0.05" stroke-dasharray="0.09 0.05"/>')
+            blind = lambda z, hh, dd: dict(x=pos - dd / 2, y=p1 + 0.02, w=dd, d=p2 - p1 - 0.04, h=hh, z=z, c='#d9ccb6')
+        for k in range(21):   # 바닥까지 내린다(2026-12-04 확정): 시트지만으로는 틈과 내려다보는 시선을 못 막고, 안에서 볼 때도 한 면으로 정리된다
+            BOX3.append(blind(0.15 + 0.1 * k, 0.012, 0.04))        # 가로 살
+        BOX3.append(blind(0.06, 0.03, 0.05))                       # 하단 바
+        BOX3.append(blind(WALL_H - 0.17, 0.07, 0.06))              # 위 상자
+    if skip:   # 커튼 문 봉
+        if horizontal:
+            BOX3.append(dict(x=skip[0], y=pos - 0.02, w=skip[1] - skip[0], d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+        else:
+            BOX3.append(dict(x=pos - 0.02, y=skip[0], w=0.04, d=skip[1] - skip[0], h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+    if skip:   # 커튼 문: 문 자리 폭만큼 같은 봉에 따로 거는 커튼
+        p1, p2 = skip
         n = max(8, int((p2 - p1) / 0.02))
-        wave = lambda k: 0.06 * math.sin((p2 - p1) * k / n / 0.28 * 2 * math.pi)   # 주름 간격 28cm, 깊이 ±6cm
+        wave = lambda k: 0.07 * math.sin((p2 - p1) * k / n / 0.18 * 2 * math.pi)
         if horizontal:
             cy = y - off if inside == 'N' else y + h + off
             pts = ' '.join(f'{p1 + (p2 - p1) * k / n:.3f},{cy + wave(k):.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=p1, y=cy - 0.02, w=p2 - p1, d=0.04, h=WALL_H, z=0, c='#efe6d6', curtain=1))
+            BOX3.append(dict(x=p1, y=cy - 0.02, w=p2 - p1, d=0.04, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82'))
         else:
             cx = x - off if inside == 'W' else x + w + off
             pts = ' '.join(f'{cx + wave(k):.3f},{p1 + (p2 - p1) * k / n:.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=cx - 0.02, y=p1, w=0.04, d=p2 - p1, h=WALL_H, z=0, c='#efe6d6', curtain=1))
-        a(f'<polyline points="{pts}" fill="none" stroke="#b08968" stroke-width="0.03"/>')
+            BOX3.append(dict(x=cx - 0.02, y=p1, w=0.04, d=p2 - p1, h=WALL_H, z=0, c='#efe6d6', curtain=1, cc='#c9ab82'))
+        a(f'<polyline points="{pts}" fill="none" stroke="#8a5a2b" stroke-width="0.045"/>')
 
 
 def bed_curtain(cx, y1, y2):
@@ -135,17 +146,73 @@ def sink(cx, wall_y, d, w=0.44):
     BOX3.append(dict(x=cx - 0.015, y=wall_y + (0.02 if d > 0 else -0.05), w=0.03, d=0.03, h=0.18, z=0.85, c='#8e979c'))
 
 
-def bed(x, y, vertical=True):
+def bed(x, y, vertical=True, head=-1):   # head: 머리(베개) 쪽. -1 북(위), +1 남(아래)
     global H3
     w, d = (0.75, 1.9) if vertical else (1.9, 0.75)
     H3 = 0.6
     rect(x, y, w, d, FUR, 'rx="0.08"')
     H3 = 0.68
     if vertical:
-        rect(x + 0.12, y + 0.08, w - 0.24, 0.32, 'fill="#e9e1d6" stroke="#2f6b4f" stroke-width="0.02"', 'rx="0.06"')
+        rect(x + 0.12, y + (0.08 if head < 0 else d - 0.4), w - 0.24, 0.32, 'fill="#e9e1d6" stroke="#2f6b4f" stroke-width="0.02"', 'rx="0.06"')
     else:
         rect(x + 0.08, y + 0.12, 0.32, d - 0.24, 'fill="#e9e1d6" stroke="#2f6b4f" stroke-width="0.02"', 'rx="0.06"')
     H3 = None
+
+
+def bed_set(bx, by, aisle, head, gap, busy=True, side_seat=False, ext=None):
+    """대전지사와 같은 관리실 구성(2026-12-04): 베드마다 ㄱ자 커튼(세로 변 + 발치), 미용기기 1대, 관리사 의자.
+    bx, by: 베드 왼쪽 위. aisle: 세로 커튼을 치는 쪽(+1 동, -1 서). 보통 옆 베드 쪽이지만, 문이 옆에 있으면 문 쪽에 친다. head: 머리 쪽(-1 북, +1 남). gap: 두 베드 사이 간격.
+    busy: 관리 중이면 커튼을 펼치고 손님·관리사를 둔다. 아니면 커튼을 레일 끝으로 젖히고 사람이 없다(대전과 같은 규칙).
+    side_seat: 머리맡이 좁은 방(관리 2)은 관리사가 베드 바깥쪽 옆, 머리 가까이에 앉는다."""
+    out = -aisle                                                     # 바깥쪽 방향
+    off = min(0.12, gap / 2 - 0.03)
+    ax = bx + 0.75 + off if aisle > 0 else bx - off                 # 통로 쪽 커튼
+    ext = ext or (0.62 if side_seat else 0.33)
+    ox = bx - ext if aisle > 0 else bx + 0.75 + ext                 # 발치 커튼의 바깥쪽 끝
+    hy = by + 0.05 if head < 0 else by + 1.85                        # 머리 쪽 시작(세면대를 비켜 간다)
+    fy = by + 1.9 + 0.18 if head < 0 else by - 0.18                  # 발치
+    y1, y2 = min(hy, fy), max(hy, fy)
+    x1, x2 = min(ax, ox), max(ax, ox)
+    a(f'<path d="M{ax:.3f} {hy:.3f} L{ax:.3f} {fy:.3f} L{ox:.3f} {fy:.3f}" fill="none" stroke="#8a8178" stroke-width="0.02"/>')   # 레일
+    BOX3.append(dict(x=ax - 0.02, y=y1, w=0.04, d=y2 - y1, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+    BOX3.append(dict(x=x1, y=fy - 0.02, w=x2 - x1, d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+    # 천: 관리 중이면 끝까지, 아니면 레일 끝 0.3m로 모은다(통로 쪽은 머리 쪽 끝, 발치는 바깥쪽 끝)
+    if busy:
+        cy1, cy2, cx1, cx2 = y1, y2, x1, x2
+    else:
+        cy1, cy2 = (hy, hy + 0.3) if head < 0 else (hy - 0.3, hy)
+        cx1, cx2 = (ox, ox + 0.3) if aisle > 0 else (ox - 0.3, ox)
+    wav = lambda n, L: [0.05 * math.sin(L * k / n / (0.24 if busy else 0.08) * 2 * math.pi) for k in range(n + 1)]
+    n = max(8, int((cy2 - cy1) / 0.02)); wv = wav(n, cy2 - cy1)
+    a('<polyline points="' + ' '.join(f'{ax + wv[k]:.3f},{cy1 + (cy2 - cy1) * k / n:.3f}' for k in range(n + 1)) + '" fill="none" stroke="#b08968" stroke-width="0.03"/>')
+    n = max(8, int((cx2 - cx1) / 0.02)); wv = wav(n, cx2 - cx1)
+    a('<polyline points="' + ' '.join(f'{cx1 + (cx2 - cx1) * k / n:.3f},{fy + wv[k]:.3f}' for k in range(n + 1)) + '" fill="none" stroke="#b08968" stroke-width="0.03"/>')
+    BOX3.append(dict(x=ax - 0.02, y=cy1, w=0.04, d=cy2 - cy1, h=WALL_H, z=0, c='#efe6d6', curtain=1))
+    BOX3.append(dict(x=cx1, y=fy - 0.02, w=cx2 - cx1, d=0.04, h=WALL_H, z=0, c='#efe6d6', curtain=1))
+    # 관리사 의자: 머리맡(벽과 베드 사이) 또는 바깥쪽 옆
+    edge = bx if aisle > 0 else bx + 0.75                            # 베드 바깥쪽 변
+    if side_seat:
+        sx, sy = edge + out * 0.28, (by + 0.3 if head < 0 else by + 1.6)
+        look = (-out, 0)                                             # 베드를 본다
+    else:
+        sx, sy = bx + 0.375, (by - 0.27 if head < 0 else by + 1.9 + 0.27)
+        look = (0, -head)
+    a(f'<circle cx="{sx:.3f}" cy="{sy:.3f}" r="0.16" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
+    BOX3.append(dict(x=sx - 0.16, y=sy - 0.16, w=0.32, d=0.32, h=0.45, z=0, c='#5f6b73'))
+    # 미용기기: 베드 바깥쪽. 받침 + 본체 + 화면
+    mx = edge + out * 0.05 - (0.3 if out < 0 else 0)
+    my = (by + (0.85 if side_seat else 0.2)) if head < 0 else (by + 1.9 - (0.85 if side_seat else 0.2) - 0.35)
+    a(f'<rect x="{mx:.3f}" y="{my:.3f}" width="0.3" height="0.35" rx="0.04" fill="#dfe3e6" stroke="#5f6b73" stroke-width="0.025"/>')
+    BOX3.append(dict(x=mx, y=my, w=0.3, d=0.35, h=0.06, z=0, c='#8e979c'))
+    BOX3.append(dict(x=mx + 0.03, y=my + 0.04, w=0.24, d=0.27, h=0.72, z=0.06, c='#e9edf0'))
+    BOX3.append(dict(x=mx + 0.05, y=my + 0.12, w=0.2, d=0.03, h=0.2, z=0.85, c='#3a3632'))
+    if busy:   # 손님(이불 + 머리)과 관리사(몸 + 머리). 3D에만 그린다
+        py = by + 0.24 if head < 0 else by + 1.9 - 0.24              # 베개 위 머리
+        BOX3.append(dict(x=bx + 0.09, y=(by + 0.42 if head < 0 else by + 0.1), w=0.57, d=1.38, h=0.13, z=0.6, c='#a9c4b8'))
+        BOX3.append(dict(ball=1, x=bx + 0.375, y=py, z=0.8, r=0.1, c='#f0cfa8', h=0))
+        BOX3.append(dict(x=sx - 0.18, y=sy - 0.12, w=0.36, d=0.24, h=0.5, z=0.45, c='#6f7b84'))
+        BOX3.append(dict(ball=1, x=sx + look[0] * 0.04, y=sy + look[1] * 0.04, z=1.07, r=0.1, c='#f0cfa8', h=0))
+        BOX3.append(dict(ball=1, x=sx - look[0] * 0.02, y=sy - look[1] * 0.02, z=1.1, r=0.1, c='#4a3526', h=0))
 
 
 def door(hx, hy, r, quad):
@@ -230,19 +297,18 @@ text(CORE_X + 3.0, 6.1, '화장실', 0.3, weight='600')
 door(CORE_X - W, 3.55, 0.9, 'WS')                                            # 전실에서 복도로
 
 # ── 문 ────────────────────────────────────────────────────────
-door(R1_W, Y2 - 0.05, 0.9, 'EN')                                             # 관리 1
-door(CORE_X + 0.3, WC_Y + R2_D, 0.9, 'ES')                                   # 관리 2
+# 관리 1~4(2026-12-04): 유리문을 떼고 문 자리에 커튼을 쳐서 문으로 쓴다. 여닫이 문짝은 그리지 않는다(glass()의 커튼 문)
 door(BX[0][1] + BX[0][2] / 2 + 0.45, Y3, 0.9, 'WS')                               # 상담실
-door(BX[1][1] + 0.1, Y3, 0.9, 'ES')                                          # 관리 3
-door(BX[2][1] + 0.1, Y3, 0.9, 'ES')                                          # 관리 4
 
 # ── 1차 배치(제안) ────────────────────────────────────────────
 # 2026-12-03: 방마다 세면대는 베드와 베드 사이 머리맡 벽에, 베드 머리는 세면대 쪽(대전과 같은 방식)
+# 2026-12-04: 관리실을 대전지사와 같게 — 베드마다 ㄱ자 커튼과 기기, 유리는 그라데이션 시트지 + 블라인드. 문만 서울 결정대로 커튼 문
 # 관리 1: 베드 2대(머리 북쪽), 사이 0.9m
 bed(0.45, Y1 + 0.5)
 bed(0.45 + 0.75 + 0.9, Y1 + 0.5)
 sink(0.45 + 0.75 + 0.45, Y1 + 0.08, 1)
-bed_curtain(0.45 + 0.75 + 0.45, Y1 + 0.5, Y1 + 2.6)
+bed_set(0.45, Y1 + 0.5, 1, -1, 0.9)                       # 관리 1: 두 베드 관리 중
+bed_set(0.45 + 0.75 + 0.9, Y1 + 0.5, -1, -1, 0.9)
 H3 = 0.85
 rect(0.2, Y2 - 0.75, 1.2, 0.5, FUR, 'rx="0.04"')
 H3 = None
@@ -251,18 +317,19 @@ text(0.8, Y2 - 0.42, '장', 0.17)
 for k in range(2):
     bed(CORE_X + 1.75 + 1.75 * k, WC_Y + 0.25)
 sink(CORE_X + 3.0, WC_Y + 0.08, 1)
-bed_curtain(CORE_X + 3.0, WC_Y + 0.5, WC_Y + 2.3)
+# 관리 2: 문이 서쪽 끝에 있어서, 서쪽 베드도 세로 커튼을 문 쪽(서)에 친다. 열린 쪽이 문을 보지 않는다. 베드 사이는 동쪽 베드의 커튼이 가른다
+bed_set(CORE_X + 1.75, WC_Y + 0.25, -1, -1, 1.0, True, True, 0.88)    # 한 베드만 관리 중. 머리맡이 0.25m라 관리사는 옆에 앉는다
+bed_set(CORE_X + 3.5, WC_Y + 0.25, -1, -1, 1.0, False, True)
 H3 = 1.8
 rect(EAST - 0.75, WC_Y + 0.3, 0.55, 1.4, FUR, 'rx="0.04"')
 H3 = None
 text(EAST - 0.47, WC_Y + 1.05, '장', 0.17)
-# 관리 3, 4: 베드 2대씩(머리 남쪽)
+# 관리 3, 4(2026-12-04): 베드 1대씩(머리 남쪽). 문이 북서쪽이라 베드는 동쪽으로 붙이고, 세로 커튼은 문 쪽(서)에 친다
 for name, x0, w in BX[1:]:
-    gap = (w - 1.5) / 3
-    bed(x0 + gap, Y4 - 2.15)
-    bed(x0 + gap * 2 + 0.75, Y4 - 2.15)
-    sink(x0 + gap * 1.5 + 0.75, Y4 - 0.02, -1, min(0.44, gap - 0.04))
-    bed_curtain(x0 + gap * 1.5 + 0.75, Y4 - 2.35, Y4 - 0.45)
+    bx = x0 + w - 0.75 - 0.6                                           # 동쪽 벽에서 0.6m(기기 자리)
+    bed(bx, Y4 - 2.45, True, 1)                                        # 머리맡 0.55m에 관리사가 앉는다
+    sink(x0 + (bx - x0) / 2, Y4 - 0.02, -1)                            # 세면대는 베드 서쪽 머리맡 벽
+    bed_set(bx, Y4 - 2.45, -1, 1, 1.0, name == '관리 4', False, 0.6)   # 관리 3은 비어 있고 관리 4는 관리 중
 # 상담실(2026-12-03): 책상 4개. 서쪽·동쪽 벽에 2개씩, 벽에서 1.2m 내밀고 가운데 통로 0.96m. 책상마다 의자 2(상담자·손님)
 sx, sw = BX[0][1], BX[0][2]
 for dx in (sx + 0.02, sx + sw - 1.22):
@@ -284,10 +351,7 @@ for k in range(3):
     for lx, ly in ((mx + 0.02, my + 0.1), (mx + CH - 0.06, my + 0.1), (mx + 0.02, my + CH - 0.06), (mx + CH - 0.06, my + CH - 0.06)):
         BOX3.append(dict(x=lx, y=ly, w=0.04, d=0.04, h=0.38, z=0, c='#8a8178'))                  # 다리
 text(0.85, Y2 + 0.82, '의자 3', 0.17)
-# 화분(2026-12-03): 의자와 기둥 사이
-a(f'<circle cx="1.87" cy="{Y2 + 0.35:.2f}" r="0.13" fill="#9db88f" stroke="#4f7a4a" stroke-width="0.03"/>')
-a(f'<circle cx="1.87" cy="{Y2 + 0.35:.2f}" r="0.07" fill="#6f9a62"/>')
-BOX3.append(dict(x=1.74, y=Y2 + 0.22, w=0.26, d=0.26, h=1.5, z=0, c='#e6dfd2', plant=1))
+# 화분은 뺐다(2026-12-04). 그 자리(의자와 기둥 사이 0.26m)는 커피존의 인출식 수납장이 된다
 # 커피 진열장(2026-12-03): 기둥 뒤(기둥과 관리 1 유리벽 사이 0.55m)를 막고, 기둥 오른쪽에 통로를 보는 붙박이 진열장을 넣는다
 # 진열장 폭 1.1m(기둥 앞면과 한 줄) × 깊이 0.6m, 아래는 수납장 + 머신 올리는 상판, 위는 선반 2단
 CF_X, CF_Y, CF_W, CF_D = COL[0] + COL[1], Y2 + 0.05, 0.6, COL_Y + COL[1] - Y2 - 0.05
@@ -298,7 +362,9 @@ rect(CF_X, CF_Y, CF_W, CF_D, FUR, 'rx="0.03"')
 H3 = None
 a(f'<rect x="{CF_X + 0.14:.2f}" y="{CF_Y + 0.15:.2f}" width="0.34" height="0.36" rx="0.04" fill="#3a3632"/>')
 BOX3.append(dict(x=CF_X + 0.14, y=CF_Y + 0.15, w=0.34, d=0.36, h=0.42, z=0.9, c='#2b2622'))        # 커피머신
-BOX3.append(dict(x=CF_X + 0.25, y=CF_Y + 0.7, w=0.2, d=0.14, h=0.12, z=0.9, c='#ffffff'))          # 컵
+BOX3.append(dict(x=CF_X + 0.16, y=CF_Y + 0.58, w=0.3, d=0.22, h=0.4, z=0.9, c='#f4f4f2'))         # 냉온정수기
+BOX3.append(dict(x=CF_X + 0.42, y=CF_Y + 0.66, w=0.05, d=0.06, h=0.05, z=1.0, c='#8e979c'))      # 출수구
+BOX3.append(dict(x=CF_X + 0.25, y=CF_Y + 0.88, w=0.2, d=0.14, h=0.12, z=0.9, c='#ffffff'))          # 컵
 BOX3.append(dict(x=CF_X, y=CF_Y, w=0.03, d=CF_D, h=2.1, z=0, c='#d9d0c2'))                         # 뒤판
 for yy in (CF_Y, CF_Y + CF_D - 0.03):
     BOX3.append(dict(x=CF_X, y=yy, w=CF_W, d=0.03, h=2.1, z=0, c='#d9d0c2'))                       # 옆판
@@ -307,6 +373,22 @@ for zz in (1.5, 1.8, 2.07):
 for k in range(3):
     BOX3.append(dict(x=CF_X + 0.1, y=CF_Y + 0.15 + 0.3 * k, w=0.12, d=0.12, h=0.16, z=1.53, c='#a8744f'))
 text(CF_X + CF_W + 0.42, CF_Y + 0.5, '커피 진열장', 0.17)
+# 커피존 확장(2026-12-04): 기둥·기둥 뒤 막음·화분 자리·진열장을 한 덩어리 붙박이(1.46 × 1.1m)로 묶는다
+#  - 화분 자리(폭 0.26 × 깊이 1.1m)는 깊숙해서 진열에는 맞지 않는다. 홀 쪽으로 당겨 꺼내는 인출식 키 큰 수납장(원두·컵·티백·물티슈 재고)으로 쓴다
+#  - 기둥 홀 쪽 면은 얕은 선반 2단(깊이 0.14m)으로 제품·잔을 진열한다. 진열은 얕게, 수납은 깊게
+PO_X, PO_W = 1.74, COL[0] - 1.74
+a(f'<rect x="{PO_X}" y="{CF_Y:.2f}" width="{PO_W:.2f}" height="{CF_D:.2f}" fill="#e2c9a4" stroke="#8a6a3f" stroke-width="0.03"/>')
+a(f'<path d="M{PO_X + PO_W / 2:.2f} {CF_Y + CF_D + 0.06:.2f} l0 0.3 m-0.07 -0.1 l0.07 0.1 l0.07 -0.1" fill="none" stroke="#8a6a3f" stroke-width="0.03"/>')   # 당겨 꺼내는 방향
+a(f'<text x="{PO_X + PO_W / 2 + 0.05:.2f}" y="{CF_Y + 0.55:.2f}" font-size="0.13" fill="#6b4e2e" text-anchor="middle" transform="rotate(-90 {PO_X + PO_W / 2 + 0.05:.2f} {CF_Y + 0.55:.2f})" {T}>인출 수납</text>')
+a(f'<rect x="{COL[0] + 0.02:.2f}" y="{COL_Y + COL[1]:.2f}" width="{COL[1] - 0.04:.2f}" height="0.14" fill="#fff" stroke="#8a6a3f" stroke-width="0.025"/>')        # 홀 쪽 얕은 선반
+BOX3.append(dict(x=PO_X, y=CF_Y, w=PO_W, d=CF_D - 0.02, h=2.1, z=0, c='#c8a47e'))                     # 인출장 몸통
+BOX3.append(dict(x=PO_X, y=CF_Y + CF_D - 0.02, w=PO_W, d=0.02, h=2.08, z=0.02, c='#d9bc8f'))          # 인출장 앞판(홀 쪽)
+BOX3.append(dict(x=PO_X + PO_W / 2 - 0.015, y=CF_Y + CF_D, w=0.03, d=0.03, h=0.5, z=0.9, c='#6b4e2e'))   # 세로 손잡이
+BOX3.append(dict(x=COL[0], y=COL_Y + COL[1], w=COL[1], d=0.015, h=WALL_H, z=0, c='#d9d0c2'))          # 기둥 홀 쪽 마감판
+for zz in (0.95, 1.4):
+    BOX3.append(dict(x=COL[0] + 0.02, y=COL_Y + COL[1] + 0.015, w=COL[1] - 0.04, d=0.14, h=0.03, z=zz, c='#d9d0c2'))   # 얕은 선반
+    for k in range(4):
+        BOX3.append(dict(x=COL[0] + 0.07 + 0.13 * k, y=COL_Y + COL[1] + 0.05, w=0.07, d=0.07, h=0.14 if k % 2 else 0.1, z=zz + 0.03, c='#a8744f' if zz < 1 else '#f4f1ea'))
 # 신발장(2026-12-03): 전실 문으로 들어와 오른쪽(북쪽) 복도 끝, 붉은 벽에 붙인다(사용자가 3D에 표시한 자리)
 SH_Y = Y1 + 0.08
 a(f'<rect x="{R1_W + 0.07:.2f}" y="{SH_Y}" width="{COR_W - 0.04:.2f}" height="0.4" rx="0.03" fill="#e2c9a4" stroke="#8a6a3f" stroke-width="0.04"/>')
@@ -353,15 +435,26 @@ text(R1_W / 2 + 0.5, Y1 + 3.3, '3.4 × 4.1m · 베드 2', 0.19, '#6b6259')
 text(CORE_X + 3.0, WC_Y + R2_D - 0.2, '관리 2 · 6.0 × 2.6m · 베드 2', 0.2, '#6b6259')
 text(1.6, Y2 + 3.75, '홀 (대기)', 0.3, weight='700')
 text(R1_W + COR_W / 2 + 0.05, Y1 + 2.9, '복도', 0.2)
-text(2.2, 1.2, '위 칸', 0.26, weight='600')
-text(2.2, 1.5, '용도 확인 필요', 0.18, '#6b6259')
+text(2.75, 1.3, '린넨창고', 0.26, weight='600')
+text(2.75, 1.58, '선반 D450 · 문 위치 확인 필요', 0.16, '#6b6259')
+# 린넨창고(2026-12-04): 위 칸을 린넨창고로 쓴다. 북쪽 벽과 서쪽 벽에 ㄱ자 선반(깊이 0.45m, 5단)
+for lx, ly, lw, ld in ((TOP_X + 0.15, 0.15, 3.0, 0.45), (TOP_X + 0.15, 0.6, 0.45, 1.3)):
+    a(f'<rect x="{lx:.2f}" y="{ly:.2f}" width="{lw}" height="{ld}" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
+    for zz in (0.1, 0.5, 0.9, 1.3, 1.7):
+        BOX3.append(dict(x=lx, y=ly, w=lw, d=ld, h=0.03, z=zz, c='#d9d0c2'))
+        BOX3.append(dict(x=lx + 0.05, y=ly + 0.05, w=lw - 0.1, d=ld - 0.1, h=0.2, z=zz + 0.03, c='#f7f4ee' if zz != 0.9 else '#e3ecdf'))   # 접어 쌓은 린넨
+    for px, py in ((lx, ly), (lx + lw - 0.04, ly), (lx, ly + ld - 0.04), (lx + lw - 0.04, ly + ld - 0.04)):
+        BOX3.append(dict(x=px, y=py, w=0.04, d=0.04, h=1.95, z=0, c='#8a8178'))
 text(NOOK[0] / 2, Y3 + 0.8, '기계실', 0.2, '#3a3632')
 text(NOOK[0] / 2, Y3 + 1.05, '쇠문·닫힘', 0.14, '#6b6259')
 for name, x0, w in BX:
-    ly = Y3 + 1.6 if name == '상담실' else Y3 + 0.45
+    ly = Y3 + 1.6 if name == '상담실' else Y3 + 0.42
     text(x0 + w / 2, ly, name, 0.3, weight='700')
-    beds = ' · 책상 4' if name == '상담실' else ' · 베드 2'
-    text(x0 + w / 2, ly + 0.27, f'{w:.2f} × {BOT_D}m{beds}', 0.18, '#6b6259')
+    beds = ' · 책상 4' if name == '상담실' else ' · 베드 1'
+    if name == '상담실':
+        text(x0 + w / 2, ly + 0.27, f'{w:.2f} × {BOT_D}m{beds}', 0.18, '#6b6259')
+    else:   # 발치 커튼과 겹치는 자리라 바닥색 테두리를 둘러 읽히게 한다
+        a(f'<text x="{x0 + w / 2:.2f}" y="{ly + 0.24:.2f}" font-size="0.16" fill="#6b6259" text-anchor="middle" stroke="#f4e3d3" stroke-width="0.09" paint-order="stroke" {T}>{w:.2f} × {BOT_D}m{beds}</text>')
 text(EAST + 0.2, Y3 - 0.5, '업무시설·사무실 →', 0.2, '#6b6259', 'start')
 
 # ── 치수 ──────────────────────────────────────────────────────
@@ -398,7 +491,7 @@ li{{font-size:14px;line-height:1.7;color:#5a4f45}}
 <h1>서울사무소 배치 도면 (1차)</h1>
 <p><a href="seoul-3d.html">3D로 보기</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
-<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(흰 도트 필름) + 안쪽 커튼</span><span><i style="background:#9ccf6a"></i>창</span></p>
+<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(아래 그라데이션 화이트 시트지) + 안쪽 블라인드(점선)</span><span><i style="background:#c9ab82;outline:1px solid #8a5a2b"></i>커튼 문(유리문 없음)</span><span><i style="background:#9ccf6a"></i>창</span></p>
 <svg viewBox="-1.2 -0.9 13.6 15.9" role="img" aria-label="서울사무소 배치 도면">
 {svg}
 </svg>
@@ -493,14 +586,14 @@ sun.position.set(-20,40,25); scene.add(sun);
 const lineMat=new THREE.LineBasicMaterial({color:0x2b3640,transparent:true,opacity:0.45});
 const sh=new THREE.Shape(); D.floor.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
 const fl=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color:0xe8dfd0,side:THREE.DoubleSide})); fl.rotation.x=Math.PI/2; scene.add(fl);
-const dotTex=len=>{ const cv=document.createElement('canvas'); cv.width=256; cv.height=512; const c=cv.getContext('2d'); c.fillStyle='rgba(200,230,242,0.22)'; c.fillRect(0,0,256,512);
-  c.fillStyle='rgba(255,255,255,0.95)'; for(let r=0;r<26;r++){ const y=512-10-r*19, rad=8.5*Math.max(0,1-r/24); if(rad<0.6) break; for(let k=0;k<13;k++){ c.beginPath(); c.arc(10+k*19.7+(r%2?9.8:0),y,rad,0,7); c.fill(); } }
-  const t=new THREE.CanvasTexture(cv); t.wrapS=THREE.RepeatWrapping; t.repeat.set(Math.max(1,Math.round(len/0.8)),1); return t; };
+const dotTex=len=>{ const cv=document.createElement('canvas'); cv.width=8; cv.height=512; const c=cv.getContext('2d'); c.fillStyle='rgba(200,230,242,0.2)'; c.fillRect(0,0,8,512);   // 벽 높이 2.4m 중 아래 1.3m가 시트지
+  const g=c.createLinearGradient(0,512,0,512*(1-1.3/2.4)); g.addColorStop(0,'rgba(255,255,255,0.97)'); g.addColorStop(0.55,'rgba(255,255,255,0.93)'); g.addColorStop(0.8,'rgba(255,255,255,0.5)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=g; c.fillRect(0,0,8,512); return new THREE.CanvasTexture(cv); };
 const curtain=(b,h)=>{ // 주름 커튼: 벽을 따라 물결치는 천 + 위 레일
   const alongX=b.w>=b.d, len=alongX?b.w:b.d, n=Math.max(16,Math.round(len/0.02)), g=new THREE.PlaneGeometry(len,h-0.12,n,1), pos=g.attributes.position;
   for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2; pos.setZ(i,0.06*Math.sin(u/0.28*2*Math.PI)); }
   g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xE9DFC9,emissive:0x2e2a24,side:THREE.DoubleSide})); if(!alongX) m.rotation.y=Math.PI/2;
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:b.cc?new THREE.Color(b.cc):0xE9DFC9,emissive:0x2e2a24,side:THREE.DoubleSide})); if(!alongX) m.rotation.y=Math.PI/2;
   m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(h-0.12)/2)); scene.add(m);
   return m; };
 const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62,0x86AD75]; let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -508,7 +601,8 @@ const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.03,b.h*0.45,8),new THREE.MeshLambertMaterial({color:0x6b4e2e})); tr.position.copy(P(cx,cy,0.4+b.h*0.22)); scene.add(tr);
   for(let k=0;k<20;k++){ const a=rnd()*6.28, r=rnd()*b.w*0.75, m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.08+rnd()*0.08,0),new THREE.MeshLambertMaterial({color:G[k%4],flatShading:true})); m.position.copy(P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0.7+rnd()*(b.h-0.75))); scene.add(m); }
   return pot; };
-const box=(b,h)=>{ if(b.plant) return plant(b); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const len=Math.max(b.w,b.d), g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex(len),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
+const box=(b,h)=>{ if(b.ball){ const m=new THREE.Mesh(new THREE.SphereGeometry(b.r,20,14),new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x,b.y,b.z)); scene.add(m); return m; }
+  if(b.plant) return plant(b); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const len=Math.max(b.w,b.d), g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex(len),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
   const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m);
   if(b.o==null&&h>0.03){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),lineMat); e.position.copy(m.position); scene.add(e); }   // 윤곽선
   return m; };
