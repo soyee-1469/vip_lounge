@@ -81,7 +81,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
 <aside>
   <nav class="optseg" aria-label="지사 선택" style="margin-bottom:12px">
     <a class="cur" aria-current="page">대전지사</a>
-    <a href="/seoul-3d.html">서울지사</a>
+    <a href="seoul-3d.html">서울지사</a>
   </nav>
   <h1>토마톡 대전지사 공간 모델</h1>
   <p class="ver">용두동 신규 건물 2층 · 2026.11.27 실측 · 12.04 수정</p>
@@ -92,42 +92,8 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
     <button data-view="all" aria-pressed="true">전체</button>
   </div>
 
-  <p class="optttl">커피존 · 관리실 4 앞으로 확정</p>
-  <div class="optseg" id="coffeeSeg" role="group" aria-label="커피존 위치 시안">
-    <button data-opt="2" aria-pressed="true">커피존 보기<small>관리실 4 앞</small></button>
-  </div>
-  <p class="hint" id="coffeeNote" style="margin:0 0 4px"></p>
-  <p class="hint" style="margin:0 0 14px">놓는 것: 커피머신 · 냉온정수기 · 종이컵 · 티백 · 물티슈 · 간식. 물건을 누르면 이름이 나옵니다.</p>
-
-  <p class="optttl">베드 커튼 형태 · 2가지 중 선택</p>
-  <div class="optseg" id="shapeSeg" role="group" aria-label="베드 커튼 형태">
-    <button data-shp="L" aria-pressed="true">ㄱ자형<small>통로 쪽 + 발치 (추천)</small></button>
-    <button data-shp="I" aria-pressed="false">일자형<small>가운데만</small></button>
-  </div>
-  <p class="hint" id="shapeNote" style="margin:0 0 10px"></p>
-  <p class="optttl">베드 커튼 상태 · 펼침/접힘</p>
-  <div class="optseg" id="curtainSeg" role="group" aria-label="베드 커튼 상태">
-    <button data-cur="mix" aria-pressed="true">방마다<small>섞어서</small></button>
-    <button data-cur="both" aria-pressed="false">둘 다<small>펼침</small></button>
-    <button data-cur="one" aria-pressed="false">하나만<small>펼침</small></button>
-    <button data-cur="none" aria-pressed="false">둘 다<small>접힘</small></button>
-  </div>
-  <p class="hint" id="curtainNote" style="margin:0 0 14px"></p>
-
-  <p class="optttl">탈의 칸 커튼 · 닫힘/열림</p>
-  <div class="optseg" id="boothSeg" role="group" aria-label="탈의 칸 커튼 상태">
-    <button data-bth="closed" aria-pressed="true">닫힘<small>다 침</small></button>
-    <button data-bth="half" aria-pressed="false">반 열림<small>옷장 쪽</small></button>
-    <button data-bth="open" aria-pressed="false">젖힘<small>끝으로 모음</small></button>
-    <button data-bth="mix" aria-pressed="false">방마다<small>다르게</small></button>
-  </div>
-  <p class="hint" id="boothNote" style="margin:0 0 14px"></p>
-
-  <p class="optttl">관리실 유리벽 · 블라인드로 확정</p>
-  <div class="optseg" id="wallcSeg" role="group" aria-label="유리벽 가리개">
-    <button data-wc="blind" aria-pressed="true">블라인드 보기<small>방마다 내림·올림</small></button>
-  </div>
-  <p class="hint" id="wallcNote" style="margin:0 0 14px"></p>
+  <p class="optttl">확정 사항 (2026-12-04)</p>
+  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 샌드 베이지 블라인드 · 문: 어두운 우드 미닫이. 커튼과 블라인드는 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
   <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="lblToggle" checked> 공간 이름 표시</label>
@@ -235,6 +201,20 @@ const dotDoorMat=(()=>{ const cv=document.createElement('canvas'); cv.width=288;
   c.strokeStyle='rgba(120,135,145,0.9)'; c.lineWidth=5; c.strokeRect(0,0,cv.width,cv.height);
   const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
   return new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}); })();
+/* 사무동 방 벽(2026-12-04): 유리벽에 문과 같은 도트 그라데이션 시트지. 무늬 한 칸(0.3m)을 벽 길이만큼 되풀이한다 */
+const dotWallTile=(()=>{ const cv=document.createElement('canvas'); cv.width=96; cv.height=832; const c=cv.getContext('2d');   // 320px = 1m, 높이 2.6m
+  c.fillStyle='rgba(205,228,238,0.16)'; c.fillRect(0,0,cv.width,cv.height);
+  c.fillStyle='rgba(255,255,255,0.95)'; const STEP=16;
+  for(let row=0, y=cv.height-STEP/2; y>0; y-=STEP, row++){ const t=(cv.height-y)/320/1.43, r=7.4*(1-t); if(r<=0.4) break;
+    for(let x=(row%2?STEP/2:0); x<=cv.width; x+=STEP){ c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); } }
+  return cv; })();
+function addDotWall(group,z,level){
+  const alongX=z.w>=z.d, len=alongX?z.w:z.d, H=z.h;
+  const tex=new THREE.CanvasTexture(dotWallTile); tex.wrapS=THREE.RepeatWrapping; tex.repeat.set(len/0.3,1); tex.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(len,H),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+  m.position.copy(P(z.x+z.w/2,z.y+z.d/2,level+0.22+H/2)); if(!alongX) m.rotation.y=Math.PI/2; m.userData.zone=z; group.add(m);
+  return m;
+}
 const woodDoorMat=new THREE.MeshLambertMaterial({color:0x5C4030});   // 관리실 미닫이문은 어두운 우드(월넛 톤, 2026-12-04)
 const doorEdge=new THREE.LineBasicMaterial({color:0xC49A22});
 function addDoor(group,dr,x,y,w,d,level){
@@ -329,7 +309,7 @@ function addPlant(group,z,level){ // 식물: 상자 대신 잎 덩어리로 그�
 }
 /* 사인·이름표·POP·액자: 얇은 판에 글자를 그려 붙인다. sign.face 가 판이 바라보는 쪽(S 남 · N 북 · E 동 · W 서) */
 const SIGN_STYLE={plate:{bg:'#E9DFCB',fg:'#2B211B'}, way:{bg:'#262220',fg:'#F3EBDD'}, cafe:{bg:'#3A2A20',fg:'#F3EBDD'},
-                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}};
+                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}, scasi:{bg:null,fg:'#E2C68A',clear:true,shadow:true}};   // scasi: 판 없이 글자만 오려 붙이는 스카시(입체 글자), 무광 골드
 function signTexture(W,H,lines,st){
   const S=Math.max(300,600/W), cv=document.createElement('canvas'); cv.width=Math.round(W*S); cv.height=Math.round(H*S);
   const c=cv.getContext('2d'); if(st.bg){ c.fillStyle=st.bg; c.fillRect(0,0,cv.width,cv.height); }
@@ -345,6 +325,7 @@ function signTexture(W,H,lines,st){
   const rows=lines.map(([t,rel,acc])=>{ let px=rel*cv.height; c.font='700 '+px+'px '+FONT; const w=c.measureText(t).width; if(w>cv.width-2*pad) px*= (cv.width-2*pad)/w; return {t,px,acc}; });
   const total=rows.reduce((a,r)=>a+r.px*1.25,0); let y=(cv.height-total)/2;
   c.textAlign='center'; c.textBaseline='middle';
+  if(st.shadow){ c.shadowColor='rgba(0,0,0,0.55)'; c.shadowBlur=cv.height*0.02; c.shadowOffsetX=cv.height*0.012; c.shadowOffsetY=cv.height*0.018; }   // 글자 두께만큼 지는 그림자
   rows.forEach(r=>{ c.font='700 '+r.px+'px '+FONT; c.fillStyle=r.acc&&st.ac?st.ac:st.fg; c.fillText(r.t,cv.width/2,y+r.px*0.625); y+=r.px*1.25; });
   const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8; return tex;
 }
@@ -470,8 +451,7 @@ const CURT_MIX={1:'both',2:'one',3:'none',4:'one'};   // 방마다: 관리실 1 
 const CURT_NOTE={both:'둘 다 펼쳤을 때: 두 베드 모두 관리 중이다.', one:'하나만 펼쳤을 때: 관리 중인 베드만 치고, 빈 베드는 접어 둔다(손님·관리사 없음).', none:'둘 다 접었을 때: 방이 비어 있다(손님·관리사 없음).', mix:'방마다 다르게: 관리실 1 둘 다 펼침 · 2 하나만 펼침 · 3 둘 다 접힘 · 4 하나만 펼침. 펼친 베드에만 손님과 관리사가 있다.'};
 const curtState=(mode,room,side)=>{ const m = mode==='mix' ? CURT_MIX[room] : mode; return m==='both' ? 'closed' : m==='none' ? 'open' : side<=0 ? 'closed' : 'open'; };
 const CURT_SHAPE={
-  L:'ㄱ자형(추천): 베드마다 통로 쪽과 발치만 친다. 장점 — 문 쪽과 옆 베드를 모두 가린다(레일 방당 약 8.1m). 바깥쪽이 열려 있어 관리사 작업 공간과 냉난방이 낫고 탈의 칸·옷장 쓰기가 편하다. 단점 — 발치 커튼 바깥쪽 끝과 벽 사이로 비스듬히 보일 수 있어, 발치 레일을 벽 가까이까지 빼야 한다. 일자형보다 레일이 길어 비용이 더 든다.',
-  I:'가운데만 일자형: 두 베드 사이에만 친다. 장점 — 가장 간단하고 싸다(방당 약 1.7m). 방이 넓어 보이고 관리사 동선이 자유롭다. 단점 — 옆 베드만 가린다. 문이 열리면 복도에서 베드 발치가 보이고, 옷을 갈아입을 때는 탈의 칸에 의존해야 한다.'
+  L:'ㄱ자형으로 확정: 베드마다 통로 쪽과 발치만 친다. 장점 — 문 쪽과 옆 베드를 모두 가린다(레일 방당 약 8.1m). 바깥쪽이 열려 있어 관리사 작업 공간과 냉난방이 낫고 탈의 칸·옷장 쓰기가 편하다. 단점 — 발치 커튼 바깥쪽 끝과 벽 사이로 비스듬히 보일 수 있어, 발치 레일을 벽 가까이까지 빼야 한다.'
 };
 function curtainZones(){
   const out=[], T='베드 커튼(천장 레일). 형태와 펼침 상태는 왼쪽 버튼으로 바꿔 본다.';
@@ -489,10 +469,6 @@ function curtainZones(){
       push('L','closed',legY(xi,0.1,2.7)); push('L','closed',legX(xi,xo));
       push('L','open',legY(xi,0.1,0.5,{bunch:true})); push('L','open',legX(xo,xo-sd*0.4,{bunch:true}));
     });
-    // 가운데만 일자형: 베드 사이(머리맡 벽에서 0.8~2.5m)
-    side=0; rail('I',legY(R.m,0.8,2.5));
-    push('I','closed',legY(R.m,0.8,2.5));
-    push('I','open',legY(R.m,0.8,1.2,{bunch:true}));
   });
   return out;
 }
@@ -515,7 +491,7 @@ const BOOTH_NOTE={closed:'닫았을 때: 모서리를 다 감싸 안이 안 보�
     mk('open',headAtStart?0:0.86,0.14,{bunch:true});
   });
 }
-const boothGroups={}; let boothMode='closed';
+const boothGroups={}; let boothMode='mix';
 
 /* ===== 관리실 유리벽과 벽 커튼(2026-12-04): 관리실 문 쪽 벽은 유리, 문은 나무. 유리 안쪽에 커튼을 친다 =====
    방 사이 칸막이(옷장이 들어간 두꺼운 벽)는 그대로 막힌 벽이다. segs: 유리 구간 [x1,x2], y: 벽 선, inn: 방 안쪽 방향(+1 북, -1 남) */
@@ -557,6 +533,16 @@ const wallcGroups={}; let wallcMode='blind';
 }
 const peopleGroup=new THREE.Group(), peopleGroups={};
 
+/* ===== 사무동 방 유리벽 시트지(2026-12-04): 미팅실·지사장실·탕비실·회장실의 라운지 쪽 벽과 방 사이 칸막이는 유리벽이고 도트 그라데이션 시트지가 붙는다.
+   건물 바깥벽과 구획벽(고객 구역 쪽)은 막힌 벽이라 뺐다. [x1,y1,x2,y2] 벽 선 ===== */
+[[19.94,5.32,19.94,13.82],[16.82,13.82,19.94,13.82],[16.82,10.79,19.94,10.79],                    // 미팅실 1·2: 라운지 쪽(동), 관리동 쪽(북), 두 방 사이
+ [19.94,6.49,22.36,6.49],[22.36,6.54,33.92,6.54],                                                  // 지사장실 4 · 탕비실 · 지사장실 3·2·1: 라운지 쪽(북)
+ [22.36,2.9,22.36,6.54],[24.36,2.84,24.36,6.54],[27.55,2.84,27.55,6.54],[30.74,2.84,30.74,6.54],   // 방 사이 칸막이
+ [33.92,2.84,33.92,10.95],[33.92,10.95,37.83,10.95]                                                // 회장실: 라운지 쪽(서), 통로 쪽(북)
+].forEach(([x1,y1,x2,y2])=>FLOORS[0].zones.push({n:'유리벽 시트지',s:'도트 그라데이션',g:'office',st:'actual',nolabel:true,dotwall:true,
+  t:'사무동 방 유리벽. 아래가 촘촘하고 위로 갈수록 사라지는 도트 그라데이션 시트지가 붙어 있어 액자·판은 붙일 수 없다.',
+  x:Math.min(x1,x2)-(x1===x2?0.005:0), y:Math.min(y1,y2)-(y1===y2?0.005:0), w:x1===x2?0.01:Math.abs(x2-x1), d:y1===y2?0.01:Math.abs(y2-y1), h:2.6}));
+
 /* ===== 사인 계획(2026-12-04 가안): 문 이름표 · 돌출 사인 · 길 안내 · 카페테리아 사인 · POP·액자 자리 =====
    [이름, 종류, 바라보는 쪽, 판 가운데 x, y, 폭, 높이, 바닥에서 높이, 글줄, {뒷면 글줄, 라벨 여부, 설명}] */
 const signGroup=new THREE.Group();
@@ -566,12 +552,12 @@ const signGroup=new THREE.Group();
   // 1) 관리실 문 이름표(문짝 눈높이) + 문 위 돌출 사인(복도 멀리서도 방 번호가 보인다)
   [[1,2.87,13.68,'S'],[2,8.39,13.68,'S'],[3,13.79,13.68,'S'],[4,13.79,7.48,'N']].forEach(([r,x,y,f])=>{
     const o=f==='S'?-1:1;
-    S('문 이름표',  'plate',f,x,y+o*0.015,0.36,0.15,1.5,[['VIP ROOM '+r,0.42],['관리실 '+r,0.26]],{d:`관리실 ${r} 문짝 눈높이(1.5m) 이름표 36 × 15cm.`});
+    S('문 이름 스카시','scasi',f,x,y+o*0.015,0.62,0.14,1.5,[['VIP ROOM '+r,0.8]],{d:`관리실 ${r} 우드 문짝 눈높이(1.5m)에 판 없이 글자만 붙이는 스카시(입체 글자) 한 줄, 62 × 14cm. 번호가 정보라서 한글 '관리실'은 뺐다. 어두운 우드에 맞춰 무광 골드.`});
     S('돌출 사인','way','E',x+0.62,y+o*0.19,0.36,0.24,2.15,[['ROOM',0.26],[String(r),0.55]],{back:[['ROOM',0.26],[String(r),0.55]],d:`관리실 ${r} 문 옆 위쪽 돌출 사인(양면). 복도 양 끝에서 방 번호가 보인다.`});
   });
   // 2) 길 안내(천장 걸이)
-  S('입구 안내 사인','way','S',7.5,7.7,2.6,0.3,2.2,[['←  POWDER ROOM        ↑  VIP ROOM 1 · 2 · 3        CAFETERIA · ROOM 4  →',0.34]],
-    {back:[['EXIT  ·  엘리베이터  ·  화장실',0.36]],label:1,d:'자동문으로 들어와 바로 위에 보이는 천장 걸이 안내(2.6 × 0.3m, 양면). 가장 먼저 필요한 안내판.'});
+  S('입구 안내 사인','way','S',8.3,7.7,2.2,0.3,2.2,[['←  POWDER ROOM        ↑  VIP ROOM 1 · 2 · 3        CAFETERIA · ROOM 4  →',0.34]],
+    {back:[['EXIT  ·  엘리베이터  ·  화장실',0.36]],label:1,d:'자동문으로 들어와 바로 위에 보이는 천장 걸이 안내(2.2 × 0.3m, 양면). 파우더룸 벽(x 7.05)에 걸리지 않게 벽 동쪽에서 시작한다. 가장 먼저 필요한 안내판.'});
   S('복도 안내 사인','way','E',9.9,13.15,1.1,0.26,2.2,[['↑  VIP ROOM 1 · 2',0.4]],{back:[['↑  LOUNGE · CAFETERIA',0.36]],label:1,d:'아트월 뒤 복도 입구 천장 걸이(양면). 관리실 1·2 문이 라운지에서 안 보여서 필요하다.'});
   // 3) 카페테리아 · 파우더룸 · 직원 전용 · 화장실 · 입구
   S('카페테리아 사인','cafe','W',16.475,8.4,1.7,0.26,2.08,[['TOMATOK CAFETERIA',0.5]],{label:1,d:'커피존 선반 위 벽 사인(1.7 × 0.26m). 실제로는 입체 글자나 간접 조명 글자를 권한다.'});
@@ -580,6 +566,7 @@ const signGroup=new THREE.Group();
   S('파우더룸 돌출 사인','way','E',7.0,9.36,0.4,0.24,2.1,[['POWDER',0.3],['ROOM',0.3]],{back:[['POWDER',0.3],['ROOM',0.3]],d:'파우더룸 벽 모서리 돌출 사인(양면). 자동문으로 들어오는 길에서 보인다.'});
   S('직원 전용 표시','plate','N',0.54,9.235,0.3,0.1,1.5,[['STAFF ONLY',0.45]],{d:'린넨·소독·재고 문 이름표. 손님이 화장실로 착각하지 않게.'});
   S('화장실 사인','plate','E',2.845,5.3,0.5,0.18,1.7,[['RESTROOM',0.4],['화장실',0.28]],{label:1,d:'EV 홀에서 화장실 쪽 벽 사인.'});
+  S('화장실 방향 사인','way','N',7.43,4.225,0.62,0.26,1.55,[['화장실  →',0.44],['RESTROOM',0.24]],{label:1,d:'엘리베이터 문 옆 벽(문 서쪽) 사인 62 × 26cm. 라운지에서 나와 엘리베이터를 마주 보면 화장실이 오른쪽이라는 것을 알려 준다.'});
   S('입구 간판','cafe','S',8.75,6.725,0.7,0.5,1.2,[['TOMATOK',0.2],['VIP LOUNGE',0.26],['2F',0.14]],{label:1,d:'유리 자동문 옆 벽 간판(EV 홀 쪽). 엘리베이터에서 내리면 바로 보인다.'});
   S('실내화 안내','plate','W',11.055,5.46,1.0,0.2,1.35,[['실내화로 갈아 신어 주세요',0.42]],{label:1,d:'신발장 위 안내. 블랙 타일에서 우드 바닥으로 올라서기 전에 보인다.'});
   // 4) POP · 액자 자리
@@ -596,25 +583,26 @@ const signGroup=new THREE.Group();
   S('파우더룸 POP','pop','W',6.6,8.75,0.21,0.3,0.78,[['HOME CARE',0.17,1],['홈케어 제품',0.11]],{d:'파우더룸 화장대 위 A4 POP. 관리 직후 제품을 보는 자리.'});
   S('X배너','pop','S',9.3,6.35,0.6,1.6,0,[['TOMATOK',0.06,1],['VIP LOUNGE',0.07],['이달의 이벤트',0.045]],{label:1,d:'EV 홀 자동문 옆 스탠드 배너 60 × 160cm.'});
   // 5) 사무동: 방 이름표(문짝 눈높이) · 층 안내 · 관리동 표시 · 액자 자리
-  // 사무동 문은 유리문(도트 그라데이션 시트지)이라 판을 붙이지 않고, 점이 사라지는 높이(1.5m)에 커팅 시트 글자를 붙인다
-  const plate=(f,x,y,en,ko,d)=>en==='STAFF ONLY' ? S('문 이름표','plate',f,x,y,0.36,0.15,1.5,[[en,0.36],[ko,0.26]],{d}) : S('유리문 이름 글자','glass',f,x,y,0.6,0.2,1.48,[[en,0.36],[ko,0.28]],{d:d.replace('문 이름표','유리문 커팅 시트 글자(60 × 20cm)')});
-  plate('E',20.025,11.38,'MEETING ROOM 1','미팅실 1 · 예약제','미팅실 1 문 이름표.');
-  plate('E',20.025,10.21,'MEETING ROOM 2','미팅실 2 · 예약제','미팅실 2 문 이름표(북쪽 문).');
-  plate('E',20.025,5.92,'MEETING ROOM 2','미팅실 2 · 예약제','미팅실 2 문 이름표(남쪽 문).');
-  plate('N',21.75,6.575,'DIRECTOR 4','지사장실 4','지사장실 4 문 이름표.');
-  plate('N',23.35,6.625,'PANTRY','탕비실','탕비실 문 이름표.');
-  plate('N',26.99,6.625,'DIRECTOR 3','지사장실 3','지사장실 3 문 이름표.');
-  plate('N',30.17,6.625,'DIRECTOR 2','지사장실 2','지사장실 2 문 이름표.');
-  plate('N',33.35,6.625,'DIRECTOR 1','지사장실 1','지사장실 1 문 이름표.');
-  plate('W',33.835,10.38,'CHAIRMAN','회장실','회장실 문 이름표.');
+  // 사무동 문은 유리문(도트 그라데이션 시트지)이라 판을 붙이지 않고, 점이 사라지는 높이(1.5m)에 관리실 문과 같은 스카시(입체 글자)를 한 줄로 붙인다. 미팅실은 영문, 지사장실·회장실·탕비실은 한글만(영문 직함이 어색해서)
+  const plate=(f,x,y,en,ko,d)=>en==='STAFF ONLY' ? S('문 이름표','plate',f,x,y,0.36,0.15,1.5,[[en,0.36],[ko,0.26]],{d}) : S('문 이름 스카시','scasi',f,x,y,0.62,0.14,1.5,[[en||ko,0.8]],{d:d.replace('문 이름표','유리문에 붙이는 스카시(입체 글자) 56 × 22cm, 관리실 문과 같은 무광 골드')});
+  plate('E',20.025,11.38,'MEETING ROOM 1','','미팅실 1 문 이름표.');
+  plate('E',20.025,10.21,'MEETING ROOM 2','','미팅실 2 문 이름표(북쪽 문).');
+  plate('E',20.025,5.92,'MEETING ROOM 2','','미팅실 2 문 이름표(남쪽 문).');
+  plate('N',21.75,6.575,'','지사장실 4','지사장실 4 문 이름표.');
+  plate('N',23.35,6.625,'','탕비실','탕비실 문 이름표.');
+  plate('N',26.99,6.625,'','지사장실 3','지사장실 3 문 이름표.');
+  plate('N',30.17,6.625,'','지사장실 2','지사장실 2 문 이름표.');
+  plate('N',33.35,6.625,'','지사장실 1','지사장실 1 문 이름표.');
+  plate('W',33.835,10.38,'','회장실','회장실 문 이름표.');
   plate('S',34.57,12.075,'STAFF ONLY','설비실 · 관계자 외 출입금지','EPS·AV 설비실 문 표시.');
   S('사무동 층 안내','way','S',30.31,12.425,0.62,0.9,1.0,[['2F',0.16],['←  업무 라운지 · 단체 테이블',0.07],['←  미팅실 1 · 2',0.07],['↓  지사장실 1 – 4 · 탕비실',0.07],['→  회장실',0.07]],
     {label:1,d:'사무 EV 홀 엘리베이터 문과 스탠드 에어컨 사이 벽 층 안내판 62 × 90cm. 엘리베이터에서 내린 사람이 등 뒤로 돌아보면 보인다. 사무동에서 가장 필요한 안내판.'});
   S('관리동 사인','way','E',19.94,14.7,1.0,0.26,2.2,[['관리동',0.5]],{back:[['관리동',0.5]],label:1,d:'관리동 입구 천장 걸이 사인(양면). 벽과 문이 없어져서 구역 이름을 알려 줄 표시가 필요하다.'});
   S('브랜드 로고 벽','cafe','S',21.7,15.565,1.8,0.45,1.6,[['TOMATOK',0.6]],{label:1,d:'업무 라운지 북쪽 안벽 로고 사인 1.8 × 0.45m. 단체 테이블에서 정면으로 보이는 벽이라 입체 로고가 어울린다.'});
-  S('사무동 액자','frame','E',20.025,8.1,1.2,0.8,1.2,[['OUR STORY',0.14,1],['연혁 · 비전',0.1]],{label:1,d:'미팅실 2 바깥벽(두 문 사이) 액자 120 × 80cm. 단체 테이블에서 서쪽으로 보인다.'});
-  S('사무동 액자','frame','N',25.3,6.575,0.7,0.5,1.35,[['AWARD',0.2,1],['수상 · 인증',0.14]],{d:'지사장실 3 바깥벽 액자 70 × 50cm.'});
-  S('사무동 액자','frame','N',28.6,6.575,0.7,0.5,1.35,[['PARTNERS',0.2,1],['제휴 · 파트너',0.14]],{d:'지사장실 2 바깥벽 액자 70 × 50cm.'});
+  // 사무동 방(미팅실·지사장실·회장실) 벽은 유리벽이라 액자를 붙일 수 없다. 막힌 벽인 창고 서쪽 벽(업무 라운지 북쪽 안쪽, 정수기 위쪽으로 이어지는 3m 벽)에 3점을 모은다
+  S('사무동 액자','frame','W',23.035,14.1,1.0,0.7,1.25,[['OUR STORY',0.14,1],['연혁 · 비전',0.1]],{label:1,d:'창고 서쪽 벽(막힌 벽) 액자 100 × 70cm. 방 벽은 유리라서 붙일 수 없어 이 벽에 모았다.'});
+  S('사무동 액자','frame','W',23.035,13.1,0.6,0.45,1.38,[['AWARD',0.2,1],['수상 · 인증',0.14]],{d:'창고 서쪽 벽 액자 60 × 45cm.'});
+  S('사무동 액자','frame','W',23.035,15.1,0.6,0.45,1.38,[['PARTNERS',0.2,1],['제휴 · 파트너',0.14]],{d:'창고 서쪽 벽 액자 60 × 45cm.'});
   // 벽면 진열장 사이 우드 기둥 2곳: 양옆이 제품·인증서로 꽉 차 있어 글자 없는 화보 액자 + 벽등으로 쉬어 가는 면을 만든다
   [25.33,27.47].forEach((x,k)=>{
     S('기둥 화보 액자','art','S',x,12.025,0.45,0.65,1.2,[['',k]],{label:k===0,d:'벽면 진열장 사이 우드 기둥 액자 45 × 65cm. 모델 화보나 원료 사진처럼 글자 없는 이미지를 권한다. 양옆 선반이 정보로 꽉 차 있어서 여기는 비워 두는 느낌이 낫다.'});
@@ -629,7 +617,7 @@ const signGroup=new THREE.Group();
   });
   [11.75,12.55].forEach(y=>{ Zs.push({n:'그림 조명',s:'',g:'furn',st:'draft',nolabel:true,t:'액자 위 그림 조명(전구색).',x:16.4,y:y-0.2,w:0.09,d:0.4,h:0.04,z0:2.1,c:0xC8A75A,sign0:true}); Zs.push({n:'그림 조명 빛',s:'',g:'furn',st:'draft',nolabel:true,t:'그림 조명 빛.',x:16.4,y:y-0.18,w:0.085,d:0.36,h:0.01,z0:2.09,c:0xFFE9B8,sign0:true}); });
   // 천장 걸이 사인 줄
-  [[6.3,7.7],[8.7,7.7],[9.9,12.7],[9.9,13.6],[5.62,9.15],[6.46,9.15],[19.94,14.3],[19.94,15.1]].forEach(([x,y])=>Zs.push({n:'사인 줄',s:'',g:'furn',st:'draft',nolabel:true,t:'천장 걸이 사인 줄.',x:x-0.01,y:y-0.01,w:0.02,d:0.02,h:0.14,z0:2.46,c:0x262220,sign0:true}));
+  [[7.4,7.7],[9.2,7.7],[9.9,12.7],[9.9,13.6],[5.62,9.15],[6.46,9.15],[19.94,14.3],[19.94,15.1]].forEach(([x,y])=>Zs.push({n:'사인 줄',s:'',g:'furn',st:'draft',nolabel:true,t:'천장 걸이 사인 줄.',x:x-0.01,y:y-0.01,w:0.02,d:0.02,h:0.14,z0:2.46,c:0x262220,sign0:true}));
 }
 const curtainGroups={}; let curtainMode='mix', curtainShape='L';
 
@@ -663,7 +651,7 @@ FLOORS.forEach(f=>{
     let rep;
     for(let i=0;i<n;i++){
       const sx=z.x+i*w, sw=w-(n>1?0.08:0);
-      const m = z.sign ? addSign(g,z,f.level) : z.person ? addPerson(g,z,f.level) : z.poly ? addPoly(g,z,f.level) : z.plant ? addPlant(g,z,f.level) : z.logo ? addLogo(g,z,f.level) : z.brick ? addBrick(g,z,f.level) : z.wave ? addWave(g,z,f.level) : (z.cyl||z.half) ? addCyl(g,z,f.level) : z.arc ? addArc(g,z,f.level) : z.stair ? addStair(g,z,sx,z.y,sw,z.d,f.level) : addBox(g,z,sx,z.y,sw,z.d,z.h,f.level); if(i===0)rep=m;
+      const m = z.dotwall ? addDotWall(g,z,f.level) : z.sign ? addSign(g,z,f.level) : z.person ? addPerson(g,z,f.level) : z.poly ? addPoly(g,z,f.level) : z.plant ? addPlant(g,z,f.level) : z.logo ? addLogo(g,z,f.level) : z.brick ? addBrick(g,z,f.level) : z.wave ? addWave(g,z,f.level) : (z.cyl||z.half) ? addCyl(g,z,f.level) : z.arc ? addArc(g,z,f.level) : z.stair ? addStair(g,z,sx,z.y,sw,z.d,f.level) : addBox(g,z,sx,z.y,sw,z.d,z.h,f.level); if(i===0)rep=m;
       (z.doors||[]).forEach(dr=>addDoor(g,dr,sx,z.y,sw,z.d,f.level));
     }
     if(z.canopy){
@@ -724,9 +712,7 @@ let fly=null;
 function setCoffee(o,move){
   coffeeOpt=o;
   for(const k in coffeeGroups) coffeeGroups[k].visible = k===o;
-  document.querySelectorAll('#coffeeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opt===o)));
   const c=COFFEE.find(q=>q.opt===o);
-  document.getElementById('coffeeNote').textContent=c.note;
   if(!move) return;
   const cx = c.wall==='S' ? c.x+c.L/2 : c.wall==='E' ? c.x-c.D/2 : c.x+c.D/2;
   const cy = c.wall==='S' ? c.y+c.D/2 : c.y+c.L/2;
@@ -734,40 +720,27 @@ function setCoffee(o,move){
   fly={p:P(cx+off[0],cy+off[1],6.0), t:P(cx,cy,0.9), n:0};
   select(FLOORS[0].zones.find(z=>z.main&&z.opt===o));
 }
-document.querySelectorAll('#coffeeSeg button').forEach(b=>b.addEventListener('click',()=>setCoffee(b.dataset.opt,true)));
 /* 베드 커튼 상태 전환: 관리실 1~3이 한눈에 보이는 자리로 옮긴다 */
 function setCurtain(mode,move){
   curtainMode=mode;
   for(const k in curtainGroups){ const u=curtainGroups[k].userData; curtainGroups[k].visible = u.shp===curtainShape && (u.state==='rail' || curtState(mode,u.room,u.side)===u.state); }
   for(const k in peopleGroups){ const u=peopleGroups[k].userData; peopleGroups[k].visible = curtState(mode,u.room,u.side)==='closed'; }   // 커튼을 펼친 베드만 관리 중
-  document.querySelectorAll('#shapeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shp===curtainShape)));
-  document.getElementById('shapeNote').textContent=CURT_SHAPE[curtainShape];
-  document.querySelectorAll('#curtainSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===mode)));
-  document.getElementById('curtainNote').textContent=CURT_NOTE[mode];
   if(move) fly={p:P(8.4,9.5,15), t:P(8.4,15.4,0.5), n:0};   // 관리실 1~3을 위에서 내려다본다
 }
-document.querySelectorAll('#curtainSeg button').forEach(b=>b.addEventListener('click',()=>setCurtain(b.dataset.cur,true)));
-document.querySelectorAll('#shapeSeg button').forEach(b=>b.addEventListener('click',()=>{ curtainShape=b.dataset.shp; setCurtain(curtainMode,true); }));
 setCurtain('mix',false);
 /* 탈의 칸 커튼 상태 전환 */
 function setBooth(mode,move){
   boothMode=mode;
   for(const k in boothGroups){ const u=boothGroups[k].userData; boothGroups[k].visible = u.state==='rail' || (mode==='mix' ? BOOTH_MIX[u.room]===u.state : u.state===mode); }
-  document.querySelectorAll('#boothSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bth===mode)));
-  document.getElementById('boothNote').textContent=BOOTH_NOTE[mode];
   if(move) fly={p:P(8.4,9.5,15), t:P(8.4,15.4,0.5), n:0};
 }
-document.querySelectorAll('#boothSeg button').forEach(b=>b.addEventListener('click',()=>setBooth(b.dataset.bth,true)));
-setBooth('closed',false);
+setBooth('mix',false);
 /* 유리벽 커튼 전환 */
 function setWallc(mode,move){
   wallcMode=mode;
   for(const k in wallcGroups){ const u=wallcGroups[k].userData, on=wallCovered(u.room,u.seg); wallcGroups[k].visible = u.wc===(on?'blind':'blindup'); }
-  document.querySelectorAll('#wallcSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wc===mode)));
-  document.getElementById('wallcNote').textContent=WALLC_NOTE[mode];
   if(move) fly={p:P(8.4,7.6,13), t:P(8.4,14.2,0.9), n:0};   // 복도 쪽에서 유리벽을 본다
 }
-document.querySelectorAll('#wallcSeg button').forEach(b=>b.addEventListener('click',()=>setWallc(b.dataset.wc,true)));
 setWallc('blind',false);
 { const q=new URLSearchParams(location.search).get('wall'); if(WALLC_NOTE[q]) setTimeout(()=>{ setWallc(q,true); camera.position.copy(fly.p); controls.target.copy(fly.t); fly=null; },120); }
 { const q=new URLSearchParams(location.search).get('booth'); if(BOOTH_NOTE[q]) setTimeout(()=>{ setBooth(q,true); camera.position.copy(fly.p); controls.target.copy(fly.t); fly=null; },100); }

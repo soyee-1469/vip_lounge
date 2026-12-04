@@ -11,9 +11,10 @@ svg{width:100%;height:auto;background:#fff;border:1px solid #d8d0c4;border-radiu
 li{font-size:14px;line-height:1.7;color:#5a4f45}
 .menu{display:inline-flex;gap:4px;background:#e6e0d6;border-radius:8px;padding:3px;margin:0 0 10px;font-size:13px}.menu a,.menu b{padding:6px 14px;border-radius:6px;text-decoration:none;color:#2b2622;font-weight:500}.menu b{background:#fff;font-weight:700;box-shadow:0 0 0 1px #cfc6b8}
 </style></head><body><main>
-<nav class="menu" aria-label="지사 선택"><a href="/">대전지사</a><b aria-current="page">서울지사</b></nav>
+<nav class="menu" aria-label="지사 선택"><a href="/" data-file="tomatok-3d.html">대전지사</a><b aria-current="page">서울지사</b></nav>
+<script>location.protocol==="file:"&&document.querySelectorAll("a[data-file]").forEach(a=>a.href=a.dataset.file)</script>
 <h1>서울사무소 배치 도면 (1차)</h1>
-<p><a href="/seoul-3d.html">3D로 보기</a></p>
+<p><a href="seoul-3d.html">3D로 보기</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
 <p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(흰 도트 필름) + 안쪽 커튼</span><span><i style="background:#9ccf6a"></i>창</span></p>
 <svg viewBox="-1.2 -0.9 13.6 15.9" role="img" aria-label="서울사무소 배치 도면">

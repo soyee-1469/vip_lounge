@@ -393,9 +393,10 @@ svg{{width:100%;height:auto;background:#fff;border:1px solid #d8d0c4;border-radi
 li{{font-size:14px;line-height:1.7;color:#5a4f45}}
 .menu{{display:inline-flex;gap:4px;background:#e6e0d6;border-radius:8px;padding:3px;margin:0 0 10px;font-size:13px}}.menu a,.menu b{{padding:6px 14px;border-radius:6px;text-decoration:none;color:#2b2622;font-weight:500}}.menu b{{background:#fff;font-weight:700;box-shadow:0 0 0 1px #cfc6b8}}
 </style></head><body><main>
-<nav class="menu" aria-label="지사 선택"><a href="/">대전지사</a><b aria-current="page">서울지사</b></nav>
+<nav class="menu" aria-label="지사 선택"><a href="/" data-file="tomatok-3d.html">대전지사</a><b aria-current="page">서울지사</b></nav>
+<script>location.protocol==="file:"&&document.querySelectorAll("a[data-file]").forEach(a=>a.href=a.dataset.file)</script>
 <h1>서울사무소 배치 도면 (1차)</h1>
-<p><a href="/seoul-3d.html">3D로 보기</a></p>
+<p><a href="seoul-3d.html">3D로 보기</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
 <p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(흰 도트 필름) + 안쪽 커튼</span><span><i style="background:#9ccf6a"></i>창</span></p>
 <svg viewBox="-1.2 -0.9 13.6 15.9" role="img" aria-label="서울사무소 배치 도면">
@@ -442,24 +443,54 @@ data = json.dumps(dict(floor=floor, zones=FLOOR3, boxes=boxes, labels=LABEL3, lo
 html3 = '''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서울사무소 3D 배치 (1차)</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#e9ebee;font-family:system-ui,sans-serif}
-#ui{position:fixed;left:12px;top:12px;background:#fff;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.6;box-shadow:0 1px 6px rgba(0,0,0,.15)}
-#ui b{font-size:15px} #ui a{color:#2f6b4f}
-.menu{display:inline-flex;gap:4px;background:#e6e0d6;border-radius:8px;padding:3px;margin:0 0 10px;font-size:13px}.menu a,.menu b{padding:6px 14px;border-radius:6px;text-decoration:none;color:#2b2622;font-weight:500}.menu b{background:#fff;font-weight:700;box-shadow:0 0 0 1px #cfc6b8} #ui .menu b{font-size:13px} #ui .menu a{color:#2b2622}</style></head><body>
-<div id="ui"><nav class="menu" aria-label="지사 선택"><a href="/tomatok-3d.html">대전지사</a><b aria-current="page">서울지사</b></nav><br><b>서울사무소 3D 배치 (1차)</b><br>드래그로 회전, 휠로 확대합니다. <a href="/seoul-plan.html">도면으로 돌아가기</a><br>
-<label><input id="lab" type="checkbox" checked> 방 이름</label> <label><input id="low" type="checkbox" checked> 벽 낮게</label></div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 대전지사 3D(tomatok-3d.html)와 같은 화면 틀: 글꼴, 패널, 이름표, 버튼 */
+:root{--bg:#E9ECEF;--panel:#FFFFFF;--ink:#1B2430;--muted:#5D6875;--line:#CBD2D9;--navy:#1E4D8C;--chip:#F2F4F6;color-scheme:light;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:500;line-height:1.3;padding:3px 7px;border-radius:4px;background:var(--panel);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+aside{position:fixed;top:16px;left:16px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;z-index:4}
+h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
+.ver{font-size:12px;color:var(--muted);margin:0 0 14px}
+.optseg{display:flex;gap:4px;background:var(--chip);border-radius:8px;padding:3px;margin-bottom:14px}
+.optseg a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-size:13px;padding:7px 2px;border-radius:6px}
+.optseg a.cur{background:var(--panel);color:var(--navy);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 6px}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.back{position:fixed;top:16px;right:16px;z-index:5;background:var(--panel);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}
+@media (max-width:640px){aside{top:auto;bottom:8px;left:8px;right:8px;width:auto}.back{top:8px;right:8px}}
+</style></head><body>
+<a class="back" href="seoul-plan.html">도면으로 돌아가기</a>
+<div id="labels"></div>
+<aside>
+  <nav class="optseg" aria-label="지사 선택"><a href="tomatok-3d.html">대전지사</a><a class="cur" aria-current="page">서울지사</a></nav>
+  <h1>토마톡 서울지사 공간 모델</h1>
+  <p class="ver">2026.12.03 손 스케치 기준 · 1차 배치</p>
+  <label class="toggle"><input id="lab" type="checkbox" checked> 공간 이름 표시</label>
+  <label class="toggle"><input id="low" type="checkbox" checked> 벽 낮게 보기(1.2m에서 자름)</label>
+  <p class="hint">드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 const D=__DATA__;
-const WC={'#3a3632':'#b9b2a6','#c8553d':'#e3a892','#3d5a99':'#a9b9de','#fff':'#ffffff','#f4efe6':'#ffffff','#e9e1d6':'#c9d8bd'};
+const WC={'#3a3632':'#d2ccc2','#c8553d':'#e3a892','#3d5a99':'#a9b9de','#fff':'#ffffff','#f4efe6':'#ffffff','#e9e1d6':'#c9d8bd'};
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe9ebee);
-const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,200);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 const P=(x,y,z)=>new THREE.Vector3(x,z||0,y);   // 도면 (x, y) → 3D (x, 높이, z)
 controls.target.copy(P(5.4,7,0)); camera.position.copy(P(5.4,22,17)); controls.update();
-scene.add(new THREE.AmbientLight(0xffffff,0.62)); const sun=new THREE.DirectionalLight(0xffffff,0.5); sun.position.set(-8,20,12); scene.add(sun);
+// 대전지사와 같은 조명과 윤곽선
+scene.add(new THREE.HemisphereLight(0xffffff,0xb4b8bc,0.72)); const sun=new THREE.DirectionalLight(0xffffff,0.36);   // 서울은 바닥·가구 색이 옅어서 대전보다 조금 약하게
+sun.position.set(-20,40,25); scene.add(sun);
+const lineMat=new THREE.LineBasicMaterial({color:0x2b3640,transparent:true,opacity:0.45});
 const sh=new THREE.Shape(); D.floor.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
 const fl=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color:0xe8dfd0,side:THREE.DoubleSide})); fl.rotation.x=Math.PI/2; scene.add(fl);
 const dotTex=len=>{ const cv=document.createElement('canvas'); cv.width=256; cv.height=512; const c=cv.getContext('2d'); c.fillStyle='rgba(200,230,242,0.22)'; c.fillRect(0,0,256,512);
@@ -469,7 +500,7 @@ const curtain=(b,h)=>{ // 주름 커튼: 벽을 따라 물결치는 천 + 위 �
   const alongX=b.w>=b.d, len=alongX?b.w:b.d, n=Math.max(16,Math.round(len/0.02)), g=new THREE.PlaneGeometry(len,h-0.12,n,1), pos=g.attributes.position;
   for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2; pos.setZ(i,0.06*Math.sin(u/0.28*2*Math.PI)); }
   g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xefe6d6,emissive:0x4a453c,side:THREE.DoubleSide})); if(!alongX) m.rotation.y=Math.PI/2;
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xE9DFC9,emissive:0x2e2a24,side:THREE.DoubleSide})); if(!alongX) m.rotation.y=Math.PI/2;
   m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(h-0.12)/2)); scene.add(m);
   return m; };
 const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62,0x86AD75]; let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -478,24 +509,27 @@ const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62
   for(let k=0;k<20;k++){ const a=rnd()*6.28, r=rnd()*b.w*0.75, m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.08+rnd()*0.08,0),new THREE.MeshLambertMaterial({color:G[k%4],flatShading:true})); m.position.copy(P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0.7+rnd()*(b.h-0.75))); scene.add(m); }
   return pot; };
 const box=(b,h)=>{ if(b.plant) return plant(b); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const len=Math.max(b.w,b.d), g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex(len),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
-  const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m); return m; };
+  const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m);
+  if(b.o==null&&h>0.03){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),lineMat); e.position.copy(m.position); scene.add(e); }   // 윤곽선
+  return m; };
 D.zones.forEach(z=>box({x:z.x,y:z.y,w:z.w,d:z.d,c:z.c,z:0},0.02));
 const walls=[]; D.boxes.forEach(b=>{ const m=box(b,b.h); if(b.h>=2.39||b.z>=2) walls.push({m,b}); });
-const labels=[]; D.labels.forEach(l=>{ const cv=document.createElement('canvas'); cv.width=512; cv.height=128; const c=cv.getContext('2d'); c.font='600 56px system-ui,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
-  const w=c.measureText(l.s).width+48; c.fillStyle='rgba(255,255,255,.92)'; c.fillRect(256-w/2,24,w,80); c.fillStyle='#2b2622'; c.fillText(l.s,256,66);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false})); sp.scale.set(2.4,0.6,1); sp.position.copy(P(l.x,l.y,0.85)); scene.add(sp); labels.push(sp); });
+// 방 이름: 흐릿한 그림 대신 화면 글자(HTML)로 올려 또렷하게 보인다
+const labelsEl=document.getElementById('labels'), labels=D.labels.map(l=>{ const el=document.createElement('div'); el.className='lbl'; el.textContent=l.s; labelsEl.appendChild(el); return {el,pos:P(l.x,l.y,0.85)}; });
 // 부착 로고(조명 없음): 동쪽(복도)을 보는 면에 붙인다
 D.logos.forEach(l=>{ const cv=document.createElement('canvas'); cv.width=700; cv.height=680; const c=cv.getContext('2d'); c.fillStyle='#4a3a2a'; c.textAlign='center';
   const spread=(t,y,font,w)=>{ c.font=font; const ws=[...t].map(ch=>c.measureText(ch).width), gap=(w-ws.reduce((p,q)=>p+q,0))/(t.length-1); let x=350-w/2; c.textAlign='left'; [...t].forEach((ch,k)=>{ c.fillText(ch,x,y); x+=ws[k]+gap; }); };
   spread('TOMATOK',150,'500 70px Georgia,serif',380); spread('VIP',470,'700 400px Georgia,serif',680); spread('LOUNGE',640,'500 110px Georgia,serif',680);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(l.w,l.h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true})); m.rotation.y=Math.PI/2; m.position.copy(P(l.x,l.y,l.z+l.h/2)); scene.add(m); });
-document.getElementById('lab').onchange=e=>labels.forEach(s=>s.visible=e.target.checked);
+document.getElementById('lab').onchange=e=>{ labelsEl.style.display=e.target.checked?'':'none'; };
 // 벽 낮게: 벽만 줄이면 키 큰 가구가 벽 위로 튀어나오므로, 1.2m 높이에서 전부 같이 잘라 보여 준다
 const cut=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2);
 const setLow=on=>{ renderer.clippingPlanes=on?[cut]:[]; };
 document.getElementById('low').onchange=e=>setLow(e.target.checked); setLow(true);
 addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
-(function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene,camera); })();
+const v3=new THREE.Vector3();
+(function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene,camera);
+  labels.forEach(l=>{ v3.copy(l.pos).project(camera); if(v3.z>1){ l.el.style.display='none'; return; } l.el.style.display=''; l.el.style.left=((v3.x+1)/2*innerWidth)+'px'; l.el.style.top=((1-v3.y)/2*innerHeight)+'px'; }); })();
 </script></body></html>'''.replace('__DATA__', data)
 dst3 = dst.parent / 'seoul-3d.html'
 dst3.write_text(html3, encoding='utf-8')

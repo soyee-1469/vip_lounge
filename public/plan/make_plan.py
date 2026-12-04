@@ -183,7 +183,7 @@ def room(x0, w, top, depth, flip, lo=0.0, ro=0.0, booth='LR'):   # booth: 탈의
     a(f'<circle cx="{m:.2f}" cy="{wy + wall * 0.22:.2f}" r="0.025" fill="#5f7f8c"/>')
     a(f'<rect x="{m - 0.02:.2f}" y="{wy + (0.0 if not flip else -0.1):.2f}" width="0.04" height="0.1" fill="#5f7f8c"/>')
     # 베드 커튼(2026-12-04): 일자가 아니라 베드마다 ㄱ자로 친다. 통로 쪽(가운데에서 0.4m) → 발치(머리맡 벽에서 2.7m, 베드 바깥까지).
-    # U자형·T자형은 검토 끝에 뺐다. 바깥쪽 변은 벽과 그 베드 손님의 탈의 칸뿐이라 치지 않는다. 일자형(가운데만)과 둘 중에 고르는 중이며 3D에서 바꿔 볼 수 있다
+    # U자형·T자형은 검토 끝에 뺐다. 바깥쪽 변은 벽과 그 베드 손님의 탈의 칸뿐이라 치지 않는다. 일자형(가운데만)도 뺐고 ㄱ자형으로 확정했다
     for sd in (-1, 1):
         xi, xo, r = m + sd * 0.4, m + sd * 1.85, 0.25
         a(f'<path d="M{xi:.2f} {yy(0.1)} L{xi:.2f} {yy(2.7 - r)} Q{xi:.2f} {yy(2.7)} {xi + sd * r:.2f} {yy(2.7)} L{xo:.2f} {yy(2.7)}" fill="none" stroke="#b08d57" stroke-width="0.05" stroke-dasharray="0.14 0.07"/>')
