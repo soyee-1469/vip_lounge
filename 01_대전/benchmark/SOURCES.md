@@ -1,0 +1,24 @@
+# 벤치마킹 이미지 (2026-12-04 수집, 출처 페이지 접속 확인)
+
+| 파일 | 장면 | 업체·위치 | 참고할 점 | 출처 페이지 | 확인 |
+|---|---|---|---|---|---|
+| `B01_exterior_sheer_SkinCentre.jpg` | 외관·유리벽 | Skin Centre Medi Spa (Inarc Design) · 호주 | 통유리 안쪽 전체를 바닥까지 오는 쉬어 커튼으로 덮고 유리와 커튼 사이에 우드 기둥·선반 진열. 밖에서는 은은하게 비치고 안은 가려짐. | https://inarcdesign.com/portfolio-item/skin-centre-medi-spa/ | HTTP 200 |
+| `B02_exterior_sheer_SkinCentre_entry.jpg` | 외관·유리벽 | Skin Centre Medi Spa (Inarc Design) · 호주 | 입구 유리문 주변만 시야를 열고 나머지는 쉬어 커튼. 자동문 양옆 처리 참고. | https://inarcdesign.com/portfolio-item/skin-centre-medi-spa/ | HTTP 200 |
+| `B03_exterior_frosted_AERSkinlab.jpg` | 외관·유리벽 | AER Skinlab (Leckie Studio) · 캐나다 밴쿠버 | 커튼 대신 줄무늬·불투명 유리로 내부를 흐리게. 안개필름 띠 처리의 고급 버전. | https://www.dezeen.com/2022/07/04/aer-skinlab-vancouver-leckie-studio-interiors/ | HTTP 200 |
+| `B04_interior_sheer_SkinCentre.jpg` | 내부·창가 | Skin Centre Medi Spa (Inarc Design) · 호주 | 창가 전면 쉬어 커튼 + 우드 리테일 카운터. 자연광이 부드럽게 퍼짐. | https://inarcdesign.com/portfolio-item/skin-centre-medi-spa/ | HTTP 200 |
+| `B05_window_sheer_GlamourNail.jpg` | 내부·창가 | Glamour Nail Salon (Window Trendz 시공) · 뉴질랜드 | 어항 같은 통유리를 프라이버시 쉬어로 해결한 시공 사례. | https://www.windowtrendz.co.nz/our-work/glamour-nail-salon | HTTP 200 |
+| `B06_window_sheer_Shisei.jpg` | 내부·창가 | Hair Salon Shisei (Création Baumann 원단) · 도쿄 | 통창 앞 반투명 커튼으로 시선 차단과 채광을 동시에. | https://creationbaumann.com/en/reference/hair-salon-shisei-tokyo/ | HTTP 200 |
+| `B07_partition_sheer_Shisei.jpg` | 내부·구획 | Hair Salon Shisei (Création Baumann 원단) · 도쿄 | 천장 레일 반투명 커튼으로 구획. 베드 사이 커튼 질감 참고. | https://creationbaumann.com/en/reference/hair-salon-shisei-tokyo/ | HTTP 200 |
+| `B08_curtain_Koda.jpg` | 내부·구획 | Koda Hair Salon (Arent & Pyke) · 시드니 | 따뜻한 톤 반투명 커튼으로 일부 구역만 가림. | https://www.dezeen.com/2023/09/07/arent-pyke-sydney-koda-hair-salon/ | HTTP 200 |
+| `B09_window_sheer_Estejoy.png` | 내부·창가 | 에스테조이 (큐플레이스 No.4654) · 국내 | 통유리 창에 쉬폰 커튼으로 개방감과 은은한 프라이버시를 같이 확보한 22평 피부관리샵. | https://www.qplace.kr/guides/%ED%94%BC%EB%B6%80%EC%83%B5-%ED%94%BC%EB%B6%80%EA%B4%80%EB%A6%AC%EC%83%B5-%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1-%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%EC%83%81%EB%8B%B4%EC%8B%A4-%EC%8B%9C%EA%B3%B5%EC%82%AC%EB%A1%80 | HTTP 200 |
+| `B10_window_curtain_Osthetic.png` | 내부·창가/관리실 | 오스테틱 (큐플레이스 No.6214) · 국내 | 창가 바닥까지 쉬어 커튼, 관리실도 같은 톤으로 통일. | https://www.qplace.kr/guides/%ED%94%BC%EB%B6%80%EA%B4%80%EB%A6%AC%EC%8B%A4-%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%EB%A6%AC%EC%85%89%EC%85%98-%EC%83%81%EB%8B%B4%EC%8B%A4-%EA%B4%80%EB%A6%AC%EC%8B%A4-%ED%94%BC%EB%B6%80%EC%83%B5-%EA%B3%B5%EA%B0%84%EB%B3%84-%EB%94%94%EC%9E%90%EC%9D%B8 | HTTP 200 |
+| `B11_reception_PureHoney.png` | 리셉션 | 퓨어하니스킨앤바디 (큐플레이스 No.5947) · 국내 | 우드 데스크 + 아치 개구부 + 로고월. | https://www.qplace.kr/guides/%ED%94%BC%EB%B6%80%EA%B4%80%EB%A6%AC%EC%8B%A4-%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%EB%A6%AC%EC%85%89%EC%85%98-%EC%83%81%EB%8B%B4%EC%8B%A4-%EA%B4%80%EB%A6%AC%EC%8B%A4-%ED%94%BC%EB%B6%80%EC%83%B5-%EA%B3%B5%EA%B0%84%EB%B3%84-%EB%94%94%EC%9E%90%EC%9D%B8 | HTTP 200 |
+| `B12_reception_arch_0730.webp` | 리셉션 | 0730 포트폴리오 (상호 미표기) · 국내 | 아치 게이트와 곡선 데스크, 크림 스타코·간접조명. | https://0730.co.kr/portfolio/yQIDc4AMEoHTcOw7yqIX | HTTP 200 |
+| `B13_reception_Fitzgerald.jpg` | 리셉션 | Fitzgerald Skin Clinic (Kingston Lafferty) · 더블린 | 거친 질감 벽 + 아치 리브 + 로고. 반짝이 질감 아트월과 결이 비슷. | https://www.dezeen.com/2021/03/05/dublin-skin-clinic-kingston-lafferty-design-interiors/ | HTTP 200 |
+| `B14_retail_LIT.jpg` | 리셉션·진열 | 릿 에스테틱 · 서울 중구 신당동 | 곡선 카운터와 매립 선반 일체형, 선반 간접조명. | https://masilground.com/4111 | HTTP 200 |
+| `B15_treatment_2bed_qplace.jpg` | 관리실 | 큐플레이스 No.1150 호텔식 스파 · 국내 | 2베드 병렬, 벽 세면대, 월넛·간접등. | https://www.qplace.kr/guides/No.1150-%EC%8A%A4%ED%8C%8C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%ED%98%B8%ED%85%94%EA%B0%99%EC%9D%80-%EA%B3%A0%EA%B8%89%EC%8A%A4%EB%9F%AC%EC%9A%B4-%EB%94%94%EC%9E%90%EC%9D%B8 | HTTP 200 |
+| `B16_treatment_2bed_SkinOnly.jpg` | 관리실 | 스킨온리 · 경기 양주 | 2베드 사이 천장 레일 커튼, 화이트 톤. | https://interiorgentleman.tistory.com/1068 | HTTP 200 |
+| `B17_treatment_MilkBeauty.png` | 관리실·복도 | 밀크뷰티 (큐플레이스 No.5727) · 국내 | 아치 니치 진열 + 관리실, 화분으로 부드러움. | https://www.qplace.kr/guides/%ED%94%BC%EB%B6%80%EA%B4%80%EB%A6%AC%EC%8B%A4-%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%EB%A6%AC%EC%85%89%EC%85%98-%EC%83%81%EB%8B%B4%EC%8B%A4-%EA%B4%80%EB%A6%AC%EC%8B%A4-%ED%94%BC%EB%B6%80%EC%83%B5-%EA%B3%B5%EA%B0%84%EB%B3%84-%EB%94%94%EC%9E%90%EC%9D%B8 | HTTP 200 |
+| `B18_lounge_window_sheer_0730.webp` | 대기 라운지 | 0730 포트폴리오 (상호 미표기) · 국내 | 창가 곡선 소파 + 쉬어 커튼 + 2700K 간접광. | https://0730.co.kr/portfolio/OpEkclQv1KvF1jB2esPi | HTTP 200 |
+| `B19_lounge_0730.webp` | 대기 라운지 | 0730 포트폴리오 (상호 미표기) · 국내 | 곡선 소파·낮은 테이블, 다크 우드·아치·웜 조명. | https://0730.co.kr/portfolio/HiAcx6yskxUlukbqPsMv | HTTP 200 |
+| `B20_retail_curtain_SkinCentre.jpg` | 진열·라운지 | Skin Centre Medi Spa (Inarc Design) · 호주 | 커튼 배경 + 우드 진열 선반 + 펜던트. | https://inarcdesign.com/portfolio-item/skin-centre-medi-spa/ | HTTP 200 |

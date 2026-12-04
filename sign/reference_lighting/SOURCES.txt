@@ -1,0 +1,87 @@
+TOMATOK VIP LOUNGE — 아트월 조명 참고사진 출처
+수집일: 2026-12-04 (Asia/Seoul)
+용도: 라인조명 vs 3D채널 비교 참고. 원본 저작권은 각 출처 사이트에 있음.
+
+참고:
+- 01–05는 국내 아트네온(플렉스네온) 실사. 글자를 관(라인)으로 그린 형태.
+- 06–10은 국내 간판 업체의 실제 시공 사진. 입체문자+후광 또는 라인바 조합.
+- 11–12는 Amid Signs 제품/안내 이미지로, 실사보다 3D 렌더에 가깝다. 후광이 거친 벽에서 어떻게 보이는지 보기 위해 넣었다.
+- 호텔 로비 네온 사례로 검색되는 Senfey Salzburg 이미지는 페이지에 "Concept visualization"이라고 적혀 있어 실사에서 제외했다.
+
+[01] 라인조명  Urban Lounge 970
+    한줄: 엠보 타일 벽에 영문 스크립트 네온. 거친 벽에 라인조명을 붙인 가까운 사례.
+    페이지: https://parmioneon.co.kr/product/어반-라운지/112/
+    이미지: https://parmioneon.co.kr/web/product/big/202008/cc0bb8448151da366894f2e4bcb0ee9b.jpg
+    파일: images/01_line_parmio_urban_lounge.jpg  (500x500)
+
+[02] 라인조명  Belle Vie
+    한줄: 영문 스크립트를 플렉스네온(아트네온)으로 벽면에 시공한 실사.
+    페이지: https://parmioneon.co.kr/product/영문네온/231/
+    이미지: https://parmioneon.co.kr/web/product/big/202011/71e82272efbee4f79778d885c0d8f9d7.jpg
+    파일: images/02_line_parmio_belle_vie.jpg  (500x500)
+
+[03] 라인조명  Cafe Soopiya
+    한줄: 거친 회벽 느낌의 벽에 영문 스크립트 네온. 트랜스가 외부에 노출된 형태.
+    페이지: https://parmioneon.co.kr/product/cafe영문네온/208/
+    이미지: https://parmioneon.co.kr/web/product/big/202010/b7ad9c4a3f662ad60b0f658fea9f3278.jpg
+    파일: images/03_line_parmio_cafe_soopiya.jpg  (500x500)
+
+[04] 라인조명  Hee's Hair
+    한줄: 헤어샵 영문 로고+심볼을 라인형 네온으로 제작한 실사.
+    페이지: https://parmioneon.co.kr/product/헤어샵/210/
+    이미지: https://parmioneon.co.kr/web/product/big/202010/1238542c8d42a70d7668642aa43623ef.jpg
+    파일: images/04_line_parmio_hees_hair.jpg  (500x500)
+
+[05] 라인조명  PARADISO
+    한줄: 에스테틱 외관에 영문 산세리프 네온. 얇은 세리프보다는 단순한 막대 글자.
+    페이지: https://parmioneon.co.kr/product/영문폰트/266/
+    이미지: https://parmioneon.co.kr/web/product/big/202112/2f519cb9685a470714385bcf7fdb39dd.jpg
+    파일: images/05_line_parmio_paradiso.jpg  (500x500)
+
+[06] 3D채널  café L.V. 후광 클로즈업
+    한줄: 세리프 입체문자 후광(까치발) + 상단 라인바. 얇은 세리프에 후광을 준 실제 시공.
+    페이지: https://gmade.kr/PROJECT/view/592662
+    이미지: https://lh3.googleusercontent.com/Gs1p0oHy6ouiFzD_65PY-_JsQCbiCnxU1DJZj7zmylI9BAEL-kGvLqPT6BRLK0k3wO6JO7a-sOrGsCsjs6eQDNf-IVxtofAC6dQqJPSpQGlPpXDytQ9Y=s1600
+    파일: images/06_3d_gmade_cafe_lv_halo.jpg  (1080x1350)
+
+[07] 3D채널  LUZ VERDE 까치발
+    한줄: 골드 세리프 입체문자를 까치발로 띄우고, 박스 테두리에 라인조명. 글자 자체는 비조명.
+    페이지: https://gmade.kr/PROJECT/view/592662
+    이미지: https://lh3.googleusercontent.com/bO5aC_fXaknwQaw-JcnfemxfG3MgjVV6fcPJW-fCoqSG937GH2wEdYN1gOlHVKOYduCf76K64igRRIcz_ttTNSUvg3UplkAgSES0ijVj8m_BtwY25vCHbA=s1600
+    파일: images/07_3d_gmade_luz_verde_standoff.jpg  (1080x1350)
+
+[08] 3D채널  ONESOME BEAUTY
+    한줄: 뷰티샵 전면 발광 채널문자 + 하단 따뜻한 라인바(간접바). 국내 뷰티 업종 실사.
+    페이지: https://gmade.kr/PROJECT/view/594542
+    이미지: https://lh3.googleusercontent.com/s63x-CMmFlTT0tFMtRoEqWeNkd5Oh3ik34HCeL7JGfJcY0dL22jCISdbUnI4zwI-Ktae5v4FB2x3X4y47z7xowcc-YrxajQcxeEBulqnl0vg2P2DL-la7A=s1600
+    파일: images/08_3d_gmade_onesome_beauty.jpg  (1080x1350)
+
+[09] 3D채널  SEOCHO SEJONG DANCE 아트월
+    한줄: 내부 아트월에 입체문자를 붙이고, 벽 테두리를 라인조명으로 감싼 구성.
+    페이지: https://gmade.kr/PROJECT/view/603499
+    이미지: https://lh3.googleusercontent.com/iBf8m1lYcby9thScDuLC6sDqJ-wlV6cGrI-2I4vM-TqQIP6upC2n5wJTUjH-6JnHow81tU_WxiwyUesNalq0r0PVMsq3OO_rwL6EgJlYgWCID3XoUrpK=s1600
+    파일: images/09_3d_gmade_sejong_artwall.jpg  (1280x1600)
+
+[10] 3D채널  SEOCHO SEJONG DANCE 로고 패널
+    한줄: 내부 로고 패널 가장자리에서 후광이 퍼지는 고급 로비형 사인.
+    페이지: https://gmade.kr/PROJECT/view/603499
+    이미지: https://lh3.googleusercontent.com/MRTSYnZrW57Z8-n3NoI-KIfI-qwQ5CmwShupSnnfASc5GiUEF1uZCeuKVB5td5hwb5fHj240uianamSJrF8jqOmt9AWDBxpisbeS34NcldyB0s_DYVW4=s1600
+    파일: images/10_3d_gmade_sejong_logo_panel.jpg  (1280x1600)
+
+[11] 3D채널  후광채널 × 거친 벽 (확대)
+    한줄: 거친 벽에서 후광이 글자 뒤로 퍼지는 모습. 업체 제품 이미지(3D 렌더로 보임). 반짝이는 벽에 후광이 어떻게 앉는지 참고용.
+    페이지: https://amidsigns.com/products/halo-lit-channel-letters
+    이미지: https://amidsigns.com/media/products/6/f89a09d5-halo-lit-channel-letters-dark-lit-close-up-textured-wall.webp
+    파일: images/11_3d_amid_halo_textured_wall.jpg  (2000x2000)
+
+[12] 3D채널  AURELIA 살롱 아트월
+    한줄: 골드 세리프 후광문자를 아치 아트월에 올린 살롱 연출. 업체 안내 이미지(3D 렌더로 보임).
+    페이지: https://amidsigns.com/projects/salon-and-spa
+    이미지: https://amidsigns.com/img/project-salon-and-spa.jpg
+    파일: images/12_3d_amid_aurelia_salon.jpg  (1600x1067)
+
+파일 안내
+- contact_sheet_lighting_references.png : 라벨이 붙은 연락시트 (아이맥에는 1400px PNG, 박스는 4200px 원본 PNG도 있음)
+- contact_sheet_lighting_references.jpg : 같은 연락시트의 고해상도 JPEG (4200px)
+- images/01–12 : 개별 참고사진
+- SOURCES.txt : 각 장의 페이지 URL과 한줄 설명
