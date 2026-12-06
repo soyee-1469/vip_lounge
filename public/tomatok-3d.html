@@ -76,7 +76,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
 <body>
 <a class="back" href="/">배치안으로 돌아가기</a>
 <div id="stage"></div>
-<div id="labels" aria-hidden="false"></div>
+<div id="labels" aria-hidden="true" style="display:none"></div>
 
 <aside>
   <nav class="optseg" aria-label="지사 선택" style="margin-bottom:12px">
@@ -96,7 +96,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
   <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 샌드 베이지 블라인드 · 문: 어두운 우드 미닫이. 커튼과 블라인드는 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
-  <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="lblToggle" checked> 공간 이름 표시</label>
+  <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="lblToggle"> 공간 이름 표시</label>
   <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="pplToggle" checked> 시술 장면(손님·관리사) 표시</label>
   <label class="toggle"><input type="checkbox" id="sgnToggle" checked> 사인·이름표·POP·액자 자리 표시</label>
 
@@ -703,7 +703,9 @@ function setView(v){
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 // 고객 구역이 있는 2층부터 보여 준다 (?view=all 로 전체)
 setTimeout(()=>setView('2f'),0); /* 2층 고정 */
-document.getElementById('lblToggle').addEventListener('change',e=>{labelsEl.style.display=e.target.checked?'':'none'});
+const lblToggle=document.getElementById('lblToggle');
+lblToggle.addEventListener('change',e=>{labelsEl.style.display=e.target.checked?'':'none'; labelsEl.setAttribute('aria-hidden',e.target.checked?'false':'true');});
+labelsEl.style.display=lblToggle.checked?'':'none';
 document.getElementById('sgnToggle').addEventListener('change',e=>{signGroup.visible=e.target.checked});
 document.getElementById('pplToggle').addEventListener('change',e=>{peopleGroup.visible=e.target.checked});
 

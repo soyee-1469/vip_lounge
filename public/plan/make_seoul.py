@@ -467,12 +467,12 @@ h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
 @media (max-width:640px){aside{top:auto;bottom:8px;left:8px;right:8px;width:auto}.back{top:8px;right:8px}}
 </style></head><body>
 <a class="back" href="seoul-plan.html">도면으로 돌아가기</a>
-<div id="labels"></div>
+<div id="labels" style="display:none" aria-hidden="true"></div>
 <aside>
   <nav class="optseg" aria-label="지사 선택"><a href="tomatok-3d.html">대전지사</a><a class="cur" aria-current="page">서울지사</a></nav>
   <h1>토마톡 서울지사 공간 모델</h1>
   <p class="ver">2026.12.03 손 스케치 기준 · 1차 배치</p>
-  <label class="toggle"><input id="lab" type="checkbox" checked> 공간 이름 표시</label>
+  <label class="toggle"><input id="lab" type="checkbox"> 공간 이름 표시</label>
   <label class="toggle"><input id="low" type="checkbox" checked> 벽 낮게 보기(1.2m에서 자름)</label>
   <p class="hint">드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
 </aside>
@@ -521,7 +521,9 @@ D.logos.forEach(l=>{ const cv=document.createElement('canvas'); cv.width=700; cv
   const spread=(t,y,font,w)=>{ c.font=font; const ws=[...t].map(ch=>c.measureText(ch).width), gap=(w-ws.reduce((p,q)=>p+q,0))/(t.length-1); let x=350-w/2; c.textAlign='left'; [...t].forEach((ch,k)=>{ c.fillText(ch,x,y); x+=ws[k]+gap; }); };
   spread('TOMATOK',150,'500 70px Georgia,serif',380); spread('VIP',470,'700 400px Georgia,serif',680); spread('LOUNGE',640,'500 110px Georgia,serif',680);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(l.w,l.h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true})); m.rotation.y=Math.PI/2; m.position.copy(P(l.x,l.y,l.z+l.h/2)); scene.add(m); });
-document.getElementById('lab').onchange=e=>{ labelsEl.style.display=e.target.checked?'':'none'; };
+const labToggle=document.getElementById('lab');
+labToggle.onchange=e=>{ labelsEl.style.display=e.target.checked?'':'none'; labelsEl.setAttribute('aria-hidden',e.target.checked?'false':'true'); };
+labelsEl.style.display=labToggle.checked?'':'none';
 // 벽 낮게: 벽만 줄이면 키 큰 가구가 벽 위로 튀어나오므로, 1.2m 높이에서 전부 같이 잘라 보여 준다
 const cut=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2);
 const setLow=on=>{ renderer.clippingPlanes=on?[cut]:[]; };
