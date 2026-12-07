@@ -11,6 +11,40 @@
 - 고른 이미지는 적힌 경로에 저장한다. 앱이 폴더를 읽어 바로 보여 준다.
 - 상호는 **TOMATOK VIP LOUNGE**다(2026-11-26). 브랜드 월 사인은 2줄(윗줄 TOMATOK, 아랫줄 VIP LOUNGE)로 한다. 3줄은 과하다. 철자가 틀리거나 다른 글자가 생긴 컷은 버린다.
 
+## 현재 배치(2026-12-04 수정본) · Grok용 10컷
+
+3D 모델(`public/tomatok-3d.html`, 11/27 실측 · 12/4 수정)에서 이름표와 사람을 끄고 캡처한 구도 그림이 `public/plan/guides/v9-<시점>.png`에 있다. 아래 위쪽의 3안 프롬프트는 이전 배치 기준이므로 쓰지 않는다.
+
+- 방법: Grok에 `v9-<시점>.png` 한 장을 첨부하고, **공통 문단 + 시점 문단**을 이어 붙여 넣는다. 한 장 뽑을 때마다 도면과 대조한다.
+- 항공뷰는 맨 마지막에 뽑는다.
+- 파우더룸은 구도 그림이 제대로 안 나와 아직 없다(3D에서 벽이 반투명이라 겹쳐 보인다).
+- 뽑은 컷은 `public/views/_candidates/v9/<시점>.jpg`에 넣는다.
+
+### 공통 문단 (모든 컷 앞에 붙인다)
+
+```text
+Turn the attached 3D massing image into a photorealistic interior photograph. Keep the camera position, perspective, wall positions, openings, and the position, count and size of every piece of furniture exactly as in the image. Do not add, remove or move anything. Replace only the flat colours with real finishes, furniture and lighting. Translucent grey or blue boxes in the image are solid plaster walls; add a flat white ceiling 2.6 m high with small recessed downlights and a warm cove light.
+
+Space: TOMATOK VIP LOUNGE, a private body and skin-care lounge in Korea, warm and hospitable like a department-store VIP lounge. Finishes: cream plaster walls, warm natural oak wood-look floor, sand-beige and ivory fabric, dark walnut wood doors, matte black small signs, green foliage, warm 3000K indirect lighting. Treatment-room fronts are glass walls with a a white gradient frost film band across the middle of the glass (from 0.3 m to 2.1 m above the floor, most opaque at 1.0-1.4 m, fading to clear both upward and downward) and floor-length sheer white chiffon curtains inside; their doors are dark walnut sliding doors on a top rail.
+
+Photorealistic architectural interior photograph, eye level 1.5 m, landscape 3:2, sharp detail, no people, no watermark. Keep signs only where the image has them, with the same words; no other text.
+```
+
+### 시점 문단
+
+| 시점 | 첨부 | 문단 |
+| --- | --- | --- |
+| 1. 입구 정면 | `v9-entry.png` | `View from just inside the glass sliding entrance door, looking straight ahead 5.3 m to the brand wall. The brand wall is a 1.8 m wide, 2.5 m high panel in dusty terracotta-pink plaster framed by two slim beige stone columns and a shallow arched stone canopy that lights it from above; on it, white front-lit letters: a small arched TOMATOK, a large serif VIP, and LOUNGE below. On each side of it, a 1.2 m bay of four white shelves with indirect light: framed certificates on the top shelf, then cream tubes, brown ampoule bottles, white pump bottles. Along the foot of the whole wall, a low 20 cm steel planter with green foliage only, no flowers. Further left on the same wall, a wall-mounted 85-inch TV. On the near left, the plain wall of the powder room with a hanging POWDER ROOM sign. On the right, a white planter box with greenery and, beyond it, a glass-fronted treatment room with a dark walnut sliding door.` |
+| 2. 체험 대기 | `v9-wait.png` | `Waiting area seen from its east wall looking west. Three ivory three-seat sofas in a U around one round matte-black low table: one sofa on the left, one on the right, one at the far side with its back against a long white planter box (0.75 m high) full of green foliage, with no potted trees beside it. Left and right are glass treatment-room fronts with frost film, sheer white chiffon curtains and dark walnut sliding doors. In the distance beyond the planter, the open lounge and the brand wall.` |
+| 3. 커피존 | `v9-coffee.png` | `Coffee corner on the east wall beside the waiting sofas. A 1.8 m long counter with a white top and light oak cabinet doors: one automatic coffee machine, one hot-and-cold water dispenser, paper cups, tea bags, wet wipes; two oak wall shelves above with small snacks; a dark brown sign above reading TOMATOK CAFETERIA. To its left on the same wall, a wall-mounted 75-inch TV. To its right, the glass front of treatment room 4 with frost film, a sheer white chiffon curtain and a dark walnut sliding door with small gold letters VIP ROOM 4. Foreground: the back of an ivory three-seat sofa and a round matte-black low table.` |
+| 4. 셀프 발마사지 | `v9-foot.png` | `Self-service foot-massage seats. Exactly four slim ivory armchairs with arms in one straight row, backs against a plain cream wall, each with a separate compact sage-green electric foot massager on the floor in front of it. These are ordinary armchairs, not massage chairs. Behind them at the far end, a knee-high ledge under the west windows. At the right edge, part of a wall-mounted TV that the seats face.` |
+| 5. 발마사지에서 본 TV 벽 | `v9-foot-tv.png` | `Looking from the foot-massage seats toward the wall they face. On a white 2.1 m high partition wall: a wall-mounted 85-inch TV, a framed poster to its right, then white lit shelves with skincare bottles and a low steel planter with green foliage. In the left foreground, the row of four ivory armchairs with sage-green floor foot massagers.` |
+| 6. 라운지 전체 | `v9-lounge.png` | `Long view of the open lounge from its west end looking east. Left: the white partition wall with the 85-inch TV, then the lit skincare shelves and brand wall. Right: the row of four ivory armchairs with sage-green foot massagers against a cream wall. Far end: the white planter box with greenery, the waiting sofas, a 75-inch TV and the coffee corner on the far wall. The floor in between is clear.` |
+| 7. 관리실 복도 | `v9-corridor.png` | `Corridor in front of the treatment rooms, 1.2 m wide and 16 m long, seen from its west end. Left side: a continuous glass wall with a white gradient frost film band across the middle (0.3-2.1 m, fading up and down) and sheer white chiffon curtains drawn inside, with one small line of matte black lettering "TOMATOK VIP - PRIVATE CARE ROOM" on the film at eye level, and three dark walnut sliding doors spaced 5.4 m apart, each with a small black projecting sign ROOM 1, ROOM 2, ROOM 3. Right side: a plain wall 2.1 m high, open above, with four framed posters in walnut frames. Clear oak floor.` |
+| 8. 관리실 안 | `v9-room.png` | `Inside a two-bed treatment room, 5.4 m wide and 3.7 m deep, seen from the sliding door looking at the head wall. Exactly two white treatment beds, symmetrical, feet toward the camera, with a centre aisle between them. At the end of the aisle on the head wall, one small half-round wash basin. Beside each bed a white equipment trolley with a small screen. Sand-beige linen curtains on ceiling tracks, pulled back and gathered. In the two far corners, curved curtain changing booths with a light oak wardrobe beside each. Calm, dimmable warm light, no windows.` |
+| 9. 결제·상담 프론트 | `v9-desk.png` | `Small payment and consultation counter just inside the entrance: one white counter 0.6 x 1.2 m and 1.05 m high with one slim black computer monitor, a keyboard and a small barcode scanner on it (the screen faces the staff side), standing in front of a short cream wall with a framed price poster. Behind and right of it, the entrance wall with the glass sliding door and a black-tiled shoe-change area outside. Left: the white planter box, the glass front and dark walnut sliding door of treatment room 4, and the coffee corner in the distance.` |
+| 10. 항공뷰 | `v9-aerial.png` | `Bird's-eye cutaway view with the ceiling removed, same angle as the image. Keep every room, wall, bed, sofa and counter exactly where it is. Show only the left customer area in full finish; render the blue office area on the right as plain neutral grey blocks.` |
+
 ## 3안 · 1. 브랜드 월 (입구에서 정면)
 
 카메라 1. 출입문 바로 안쪽에서 정면을 본다. 문에서 벽까지 5.8m, 벽 폭 4m, 문 중심과 벽 중심이 한 줄이다.
