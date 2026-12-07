@@ -93,7 +93,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
   </div>
 
   <p class="optttl">확정 사항 (2026-12-07)</p>
-  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 어두운 우드 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 1.5m) · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
+  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: ㄱ자형(통로 쪽 + 발치) · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 어두운 우드 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 1.5m) · 관리실 옷장: 벽 속 정면 옷걸이 + 아래 가방 칸 · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
   <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="lblToggle"> 공간 이름 표시</label>
@@ -538,6 +538,35 @@ const wallcGroups={}; let wallcMode='chiffon';
     part('미용기기 핸드피스',cx-0.17,cy-head*0.12-0.025,0.05,0.05,0.12,0.83,0xC8A75A);
   });
 }
+/* ===== 관리실 정면 옷걸이(2026-12-07): 방이 좁아서 옷장 문짝 대신, 옷 앞면이 보이게 거는 정면 걸이와 아래 가방 칸을 벽 속 니치에 넣는다 =====
+   기존 '옷장' 문짝 자리(폭 0.62~0.65m) 그대로, 두꺼운 벽을 0.28m 파서 만든다. 옷은 벽과 나란히 걸려 깊이를 적게 쓴다. 높이 2.1m, 아래 0.5m가 가방 칸 */
+{
+  const Zs=FLOORS[0].zones, DEP=0.28, H=2.1, isWall=z=>/^칸막이 벽$|^구획벽$/.test(z.n)&&z.h>=2.5&&!z.z0&&!z.poly;
+  const T='정면 옷걸이(옷 앞면이 보이게 거는 걸이)와 아래 가방 칸. 벽 속 니치 깊이 0.28m, 폭 0.62~0.65m, 높이 2.1m. 걸이 봉은 벽에서 앞으로 0.24m 나와 옷 3벌쯤 걸린다. 아래 0.5m는 가방을 두는 칸.';
+  const part=(n,x,y,w,d,h,z0,c,extra)=>Zs.push(Object.assign({n,g:'furn',st:'draft',s:'',nolabel:true,t:T,x:Math.round(x*1000)/1000,y:Math.round(y*1000)/1000,w,d,h,z0,c},extra||{}));
+  Zs.filter(z=>z.n==='옷장').forEach((c,k)=>{
+    const wl=Zs.find(w=>isWall(w)&&Math.abs(w.x+w.w-c.x)<0.011&&w.y<c.y+c.d&&w.y+w.d>c.y), s=wl?1:-1, xf=s>0?c.x:c.x+c.w;   // s: 방이 있는 쪽(+1 동, -1 서), xf: 벽면
+    const nx1=s>0?xf-DEP:xf, nx2=nx1+DEP, y1=c.y, y2=c.y+c.d;
+    // 벽을 니치만큼 판다: 겹치는 벽 상자를 앞뒤·옆·위 조각으로 나눈다
+    Zs.filter(w=>isWall(w)&&w.x<nx2-1e-6&&w.x+w.w>nx1+1e-6&&w.y<y2-1e-6&&w.y+w.d>y1+1e-6).forEach(w=>{
+      const out=[], add=o=>{ if(o.w>0.005&&o.d>0.005&&o.h>0.005) out.push(Object.assign({},w,o,out.length?{nolabel:true,doors:undefined}:{})); };
+      const a=Math.max(w.y,y1), b=Math.min(w.y+w.d,y2), xa=Math.max(w.x,nx1), xb=Math.min(w.x+w.w,nx2);
+      add({y:w.y,d:a-w.y}); add({y:b,d:w.y+w.d-b});
+      add({y:a,d:b-a,w:xa-w.x}); add({y:a,d:b-a,x:xb,w:w.x+w.w-xb});
+      add({y:a,d:b-a,x:xa,w:xb-xa,z0:H,h:w.h-H});
+      Zs.splice(Zs.indexOf(w),1,...out);
+    });
+    Zs.splice(Zs.indexOf(c),1);
+    const bx=s>0?nx1:nx2, X=(o,t)=>s>0?bx+o:bx-o-t;                 // 니치 안쪽 끝(뒷면)에서 방 쪽으로 o만큼, 두께 t
+    part('정면 옷걸이',X(0,0.012),y1,0.012,y2-y1,H,0,0xD8C3A5,k===0?{nolabel:false,s:'벽 속 니치 · 정면 걸이 + 가방 칸'}:{});   // 우드 뒷판
+    part('옷걸이 가방 칸 윗판',X(0.012,DEP-0.012),y1,DEP-0.012,y2-y1,0.03,0.5,0xC8A47E);
+    part('옷걸이 윗판',X(0.012,DEP-0.012),y1,DEP-0.012,y2-y1,0.03,H-0.03,0xC8A47E);
+    part('옷걸이 봉',X(0.012,0.24),(y1+y2)/2-0.012,0.24,0.024,0.024,1.78,0x8A7D70);
+    [[0.07,0xF4F1EA],[0.14,0xB9C2C9],[0.2,0x6B4A34]].forEach(([o,col])=>{ part('걸린 옷',X(o,0.025),(y1+y2)/2-0.23,0.025,0.46,0.72,1.02,col); part('걸린 옷 어깨',X(o,0.025),(y1+y2)/2-0.2,0.025,0.4,0.035,1.74,col); });
+    part('옷걸이 가방',X(0.05,0.14),(y1+y2)/2-0.17,0.14,0.34,0.26,0,0x5C4030);
+    part('옷걸이 가방 손잡이',X(0.1,0.03),(y1+y2)/2-0.09,0.03,0.18,0.1,0.26,0x5C4030);
+  });
+}
 /* ===== 사무동 고객 대기(2026-12-07): 가운데 단체 테이블(4.8 × 1.1m, 의자 14)을 빼고 고객 대기 소파를 두 구역으로 나눠 놓는다 =====
    구역마다 3인 소파 2개가 낮은 테이블을 사이에 두고 마주 본다(6석 × 2 = 12석). 두 구역 사이는 플랜트 박스(0.4 × 2.2m, 높이 0.75m)로 나눈다.
    방향(2026-12-07 수정): 소파를 남북으로 길게 놓아 동서로 마주 본다. 깊이 5.5m(지사장실 벽 ~ 진열장 앞면) 중 2.2m만 써서 앞뒤 통로가 1.65m씩 남는다 */
@@ -758,7 +787,7 @@ const gridGroup=new THREE.Group();
   for(let k=Math.ceil((X1-X0)/0.6-1e-6); X0+k*0.6<=X2+1e-6; k++){ const x=X0+k*0.6; seg(k%5?thin:thick,P(x,Y1,Z),P(x,Y2,Z)); }
   for(let k=0; Y1+k*0.6<=Y2+1e-6; k++){ const y=Y1+k*0.6; seg(k%5?thin:thick,P(X1,y,Z),P(X2,y,Z)); }
   const mk=(arr,color,op)=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3)); return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op})); };
-  gridGroup.add(mk(thin,0xFFFFFF,0.75),mk(thick,0xFFD23F,1));   // 파란 바닥 위라 흰 선, 5칸마다 노란 선 floorGroups['2f'].add(gridGroup); }
+  gridGroup.add(mk(thin,0xFFFFFF,0.75),mk(thick,0xFFD23F,1)); floorGroups['2f'].add(gridGroup); }   // 파란 바닥 위라 흰 선, 5칸마다 노란 선
 document.getElementById('gridToggle').addEventListener('change',e=>{gridGroup.visible=e.target.checked});
 
 /* 커피존 시안 전환: 그 안만 보이게 하고 카메라를 그 앞으로 옮긴다 */
