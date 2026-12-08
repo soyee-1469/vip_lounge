@@ -198,13 +198,13 @@ function addStair(group,z,x,y,w,d,level){
 const doorMat=new THREE.MeshLambertMaterial({color:0xF5F1E6});
 /* 사무동 문(2026-12-04): 유리문에 도트 그라데이션 시트지. 아래쪽은 점이 크고 촘촘해 가려지고, 위로 갈수록 작아져 1.4m쯤에서 투명해진다 */
 const dotDoorMat=(()=>{ const cv=document.createElement('canvas'); cv.width=288; cv.height=672; const c=cv.getContext('2d');
-  c.fillStyle='rgba(205,228,238,0.28)'; c.fillRect(0,0,cv.width,cv.height);
+  c.fillStyle='rgba(205,228,238,0.16)'; c.fillRect(0,0,cv.width,cv.height);   // 2026-12-08: 유리벽과 같은 투명도
   c.fillStyle='rgba(255,255,255,0.95)'; const STEP=16;
-  for(let row=0, y=cv.height-STEP/2; y>0; y-=STEP, row++){ const t=(cv.height-y)/cv.height/0.68, r=7.4*(1-t); if(r<=0.4) break;
+  for(let row=0, y=cv.height-STEP/2; y>0; y-=STEP, row++){ const t=(cv.height-y)/320/1.43, r=7.4*(1-t); if(r<=0.4) break;
     for(let x=STEP/2+(row%2?STEP/2:0); x<cv.width; x+=STEP){ c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); } }
-  c.strokeStyle='rgba(120,135,145,0.9)'; c.lineWidth=5; c.strokeRect(0,0,cv.width,cv.height);
+     // 2026-12-08: 유리문은 틀 없는 그냥 유리(가장자리만 옅게)
   const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
-  return new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}); })();
+  return new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide}); })();   // 앞면만: 문짝 앞뒤 두 장이 겹쳐 더 뿌옇게 보이지 않도록
 /* 사무동 방 벽(2026-12-04): 유리벽에 문과 같은 도트 그라데이션 시트지. 무늬 한 칸(0.3m)을 벽 길이만큼 되풀이한다 */
 const dotWallTile=(()=>{ const cv=document.createElement('canvas'); cv.width=96; cv.height=832; const c=cv.getContext('2d');   // 320px = 1m, 높이 2.6m
   c.fillStyle='rgba(205,228,238,0.16)'; c.fillRect(0,0,cv.width,cv.height);
@@ -224,7 +224,7 @@ function addDotWall(group,z,level){
   return m;
 }
 const woodDoorMat=new THREE.MeshLambertMaterial({color:0x6E4A30});   // 관리실 슬라이딩 문: 월넛 우드(2026-12-08 사용자 렌더. 잠깐 내추럴 오크였다)
-const doorEdge=new THREE.LineBasicMaterial({color:0xC49A22});
+const doorEdge=new THREE.LineBasicMaterial({color:0xC49A22}), dotDoorEdge=new THREE.LineBasicMaterial({color:0xB4C3CC,transparent:true,opacity:0.6});
 function addDoor(group,dr,x,y,w,d,level){
   const DW=dr.w||0.9, DH=dr.slide?2.5:2.1, T=0.07;   // 관리실 슬라이딩 문은 유리 틀 높이까지(렌더)
   let cx,cy,gw,gd;
@@ -234,7 +234,17 @@ function addDoor(group,dr,x,y,w,d,level){
   else {cx=x+w+T/2; cy=y+d*dr.at; gw=T; gd=DW;}
   const geo=new THREE.BoxGeometry(gw,DH,gd);
   const m=new THREE.Mesh(geo,dr.dot?dotDoorMat:dr.slide?woodDoorMat:doorMat); m.position.copy(P(cx,cy,level+0.22+DH/2)); group.add(m);
-  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),doorEdge); e.position.copy(m.position); group.add(e);
+  if(dr.dot) m.visible=false;   // 유리문 자리는 벽 유리(도트 시트지)가 이미 덮고 있어서 문짝 유리를 겹쳐 그리지 않는다. 손잡이만 보인다
+  if(dr.dot){ // 유리문 테두리: 가는 흰색 틀(2cm)만 둘러 문 자리를 보여 준다(2026-12-08 사용자)
+    const hz=dr.side==='N'||dr.side==='S', FW=0.02, FT=0.03, wm=new THREE.MeshLambertMaterial({color:0xF7F6F2});
+    const bar=(along,len,zc,h)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(hz?len:FT,h,hz?FT:len),wm);
+      b.position.copy(P(hz?cx+along:cx, hz?cy:cy+along, level+0.22+zc)); group.add(b); };
+    bar(0,DW,DH-FW/2,FW); bar(0,DW,FW/2,FW); bar(-DW/2+FW/2,FW,DH/2,DH); bar(DW/2-FW/2,FW,DH/2,DH); }
+  if(!dr.dot){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),doorEdge); e.position.copy(m.position); group.add(e); }   // 유리문은 모서리 선 없이 벽 유리와 같게
+  if(dr.dot){ // 유리문 손잡이: 문 양면에 세로로 긴 블랙 바(2026-12-08)
+    const hz=dr.side==='N'||dr.side==='S', hm=new THREE.MeshLambertMaterial({color:0x1E1E1E});
+    [-1,1].forEach(o=>{ const hd=new THREE.Mesh(new THREE.BoxGeometry(hz?0.03:0.03,0.6,hz?0.03:0.03),hm);
+      hd.position.copy(P(hz?cx+DW/2-0.1:cx+o*0.05, hz?cy+o*0.05:cy+DW/2-0.1, level+0.22+1.05)); group.add(hd); }); }
   if(dr.slide&&(dr.side==='S'||dr.side==='N')){
     // 미닫이: 문은 벽 가운데에 닫힌 채로 두고, 문 위 레일이 동쪽으로 문 폭만큼 더 뻗는다(문짝이 밀려 가는 자리)
     const out=dr.side==='S'?-1:1, ry=cy+out*0.06;
@@ -601,15 +611,41 @@ const wallcGroups={}; let wallcMode='chiffon';
 
 const peopleGroup=new THREE.Group(), peopleGroups={};
 
+const OFFICE_GLASS=[];
+// 방 사이 칸막이는 막힌 벽(2026-12-08 사용자: 사이사이 칸은 벽). 유리는 라운지·통로 쪽 면만
+const OFFICE_PART=[[16.82,10.79,19.94,10.79],[16.82,8.05,19.94,8.05],[22.36,2.9,22.36,6.54],[24.36,2.84,24.36,6.54],[27.55,2.84,27.55,6.54],[30.74,2.84,30.74,6.54]];
+OFFICE_PART.forEach(([x1,y1,x2,y2])=>{ const hz=y1===y2;
+  FLOORS[0].zones.push({n:'칸막이 벽',g:'furn',st:'actual',s:'',nolabel:true,c:0xE3DCCF,h:2.6,
+    x:hz?x1:x1-0.05, y:hz?y1-0.05:Math.min(y1,y2), w:hz?x2-x1:0.1, d:hz?0.1:Math.abs(y2-y1), t:'사무동 방 사이 칸막이(막힌 벽).'}); });
 /* ===== 사무동 방 유리벽 시트지(2026-12-04): 미팅실·지사장실·탕비실·회장실의 라운지 쪽 벽과 방 사이 칸막이는 유리벽이고 도트 그라데이션 시트지가 붙는다.
    건물 바깥벽과 구획벽(고객 구역 쪽)은 막힌 벽이라 뺐다. [x1,y1,x2,y2] 벽 선 ===== */
-[[19.94,5.32,19.94,13.82],[16.82,13.82,19.94,13.82],[16.82,10.79,19.94,10.79],[16.82,8.05,19.94,8.05],   // 미팅실 1·2·3: 라운지 쪽(동), 관리동 쪽(북), 방 사이(2026-12-07 미팅실 2를 둘로 나눔)
+[[19.94,5.32,19.94,13.82],[16.82,13.82,19.94,13.82],   // 미팅실 1·2·3: 라운지 쪽(동), 관리동 쪽(북), 방 사이(2026-12-07 미팅실 2를 둘로 나눔)
  [19.94,6.49,22.36,6.49],[22.36,6.54,33.92,6.54],                                                  // 지사장실 4 · 탕비실 · 지사장실 3·2·1: 라운지 쪽(북)
- [22.36,2.9,22.36,6.54],[24.36,2.84,24.36,6.54],[27.55,2.84,27.55,6.54],[30.74,2.84,30.74,6.54],   // 방 사이 칸막이
  [33.92,2.84,33.92,10.95],[33.92,10.95,37.83,10.95]                                                // 회장실: 라운지 쪽(서), 통로 쪽(북)
-].forEach(([x1,y1,x2,y2])=>FLOORS[0].zones.push({n:'유리벽 시트지',s:'도트 그라데이션',g:'office',st:'actual',nolabel:true,dotwall:true,
+].forEach(([x1,y1,x2,y2])=>OFFICE_GLASS.push([x1,y1,x2,y2])&&FLOORS[0].zones.push({n:'유리벽 시트지',s:'도트 그라데이션',g:'office',st:'actual',nolabel:true,dotwall:true,
   t:'사무동 방 유리벽. 아래가 촘촘하고 위로 갈수록 사라지는 도트 그라데이션 시트지가 붙어 있어 액자·판은 붙일 수 없다.',
   x:Math.min(x1,x2)-(x1===x2?0.005:0), y:Math.min(y1,y2)-(y1===y2?0.005:0), w:x1===x2?0.01:Math.abs(x2-x1), d:y1===y2?0.01:Math.abs(y2-y1), h:2.6}));
+
+/* ===== 사무동 유리벽 블랙 프레임(2026-12-08 사용자: 둘레 테두리만 블랙 프레임, 문 주변은 그냥 유리) =====
+   유리 한 면(칸막이 벽 사이)마다 위·아래 가로대와 양 끝 세로대만 둔다. 문 아래에는 가로대를 두지 않는다 */
+(()=>{ const Zs=FLOORS[0].zones, BLK=0x1E1E1E, FW=0.04, FD=0.06, H=2.6, DW=0.9;
+  const doors=[]; Zs.forEach(z=>(z.doors||[]).forEach(dr=>{ if(!dr.dot) return;
+    if(dr.side==='N'||dr.side==='S') doors.push({h:1,c:dr.side==='N'?z.y+z.d:z.y,a:z.x+z.w*dr.at-DW/2,b:z.x+z.w*dr.at+DW/2});
+    else doors.push({h:0,c:dr.side==='E'?z.x+z.w:z.x,a:z.y+z.d*dr.at-DW/2,b:z.y+z.d*dr.at+DW/2}); }));
+  const put=(hz,c,a,len,z0,h)=>Zs.push({n:'유리 프레임(블랙)',g:'furn',st:'draft',s:'',nolabel:true,c:BLK,z0,h,
+    x:hz?a:c-FD/2, y:hz?c-FD/2:a, w:hz?len:FD, d:hz?FD:len, t:'사무동 유리벽 둘레 블랙 프레임(4cm).'});
+  OFFICE_GLASS.forEach(([x1,y1,x2,y2])=>{ const hz=y1===y2, c=hz?y1:x1, A=hz?Math.min(x1,x2):Math.min(y1,y2), B=hz?Math.max(x1,x2):Math.max(y1,y2);
+    const cuts=[A,B]; OFFICE_PART.forEach(([p1,q1,p2,q2])=>{ [[p1,q1],[p2,q2]].forEach(([px,py])=>{ const along=hz?px:py, off=hz?py:px;
+      if(Math.abs(off-c)<0.1&&along>A+0.05&&along<B-0.05) cuts.push(along); }); });
+    cuts.sort((p,q)=>p-q);
+    const ds=doors.filter(d=>d.h===(hz?1:0)&&Math.abs(d.c-c)<0.1&&d.b>A&&d.a<B);
+    for(let k=0;k<cuts.length-1;k++){ const a=cuts[k], b=cuts[k+1];
+      put(hz,c,a,b-a,H-FW,FW);                                   // 위
+      let s=a; ds.filter(d=>d.a<b&&d.b>a).sort((p,q)=>p.a-q.a).forEach(d=>{ if(d.a-s>0.02) put(hz,c,s,d.a-s,0,FW); s=Math.max(s,d.b); });
+      if(b-s>0.02) put(hz,c,s,b-s,0,FW);                         // 아래(문 자리는 비운다)
+      put(hz,c,a,FW,0,H); put(hz,c,b-FW,FW,0,H); }                // 양 끝
+  });
+})();
 
 /* ===== 사인 계획(2026-12-04 가안): 문 이름표 · 돌출 사인 · 길 안내 · 카페테리아 사인 · POP·액자 자리 =====
    [이름, 종류, 바라보는 쪽, 판 가운데 x, y, 폭, 높이, 바닥에서 높이, 글줄, {뒷면 글줄, 라벨 여부, 설명}] */
