@@ -821,6 +821,11 @@ def office_front(y, gaps, into, part, names=()):
         BOX3.append(dict(x=(g1 + 0.06) if hinge_right else (g1 + 0.81), y=y - 0.05, w=0.03, d=0.1, h=0.3, z=0.95, c='#3a3632'))   # 손잡이
 office_front(ND, [(OX + E1_W - 1.0, True), (OX + E1_W + W + 0.1, False)], 'N', (OX + E1_W, OX + E1_W + W), ('정숙영 이사', '정형신 이사'))   # 임원1·2: 칸막이 벽 양옆에 문
 office_front(Y3, [(OX + 0.6, False), (OX + 4.8, False)], 'S', (OX + E4_W, OX + E4_W + W), ('상담실', '하상욱 이사'))   # 2026-12-08 사용자: 라운지 쪽과 사무공간 쪽 둘 다 상담실                    # 임원4·3
+# 강의실 서쪽 벽 TV 2대(2026-12-08 사용자: 로고 사인과 AWARD 액자 자리에 TV 2대). 65인치(145 × 83cm) 벽걸이, 화면 가운데 1.5m
+for _ty in (5.75, 8.75):
+    rect(EAST + 0.12, _ty - 0.725, 0.05, 1.45, 'fill="#2b2622"')
+    text(EAST + 0.45, _ty, 'TV 65″', 0.17)
+    BOX3.append(dict(x=EAST + 0.12, y=_ty - 0.725, w=0.05, d=1.45, h=0.83, z=1.085, c='#1f1c1a'))
 rect(XE - 0.05, BAY_N, 0.1, ND - BAY_N, GLASS)                               # 임원2 동쪽: 베이로 열린 구간은 유리
 rect(XE - 0.05, Y3, 0.1, BAY_S - Y3, GLASS)                                  # 임원3 동쪽
 a('<polyline points="' + ' '.join(f'{x:.2f},{y:.2f}' for x, y in ARC) + '" fill="none" stroke="#bfe3f2" stroke-width="0.14"/>')   # 곡면 유리
@@ -940,9 +945,7 @@ sign3(CF_X + 0.035, CF_Y + CF_D / 2, 'E', 0.46, 0.13, 1.75, 'plate', [('COFFEE &
 # 기계실 쇠문 표시(홀 쪽, 눈높이)
 sign3(0.55, Y3 - W / 2 - 0.045, 'N', 0.36, 0.14, 1.5, 'plate', [('STAFF ONLY', 0.36), ('기계실 · 관계자 외 출입금지', 0.2)], note='기계실 문 표시 36 × 14cm')
 # 사무공간: 강의실 서쪽 막힌 벽(전실 철문 남쪽, 4.6 ~ 9.85m). 사무실에 들어서면 왼쪽으로 바로 보인다
-sign3(EAST + 0.125, 5.75, 'E', 1.2, 1.2 * 733 / 1099, 1.5, 'logo', img='brand/needs-persand.png', note='니즈퍼샌드 로고 사인 120 × 80cm')
 sign3(EAST + 0.135, 7.55, 'E', 0.6, 0.8, 1.45, 'frame', [('OUR STORY', 0.085), ('연혁 · 비전', 0.06)], note='강의실 벽 액자 60 × 80cm')
-sign3(EAST + 0.135, 8.6, 'E', 0.6, 0.8, 1.45, 'frame', [('AWARD', 0.09), ('수상 · 인증', 0.06)], note='강의실 벽 액자 60 × 80cm')
 data = json.dumps(dict(floor=floor, zones=FLOOR3, boxes=boxes, labels=LABEL3, logos=LOGO3, texts=TEXT3, plates=PLATE3, signs=SIGN3, blades=BLADE3), ensure_ascii=False)
 html3 = '''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
