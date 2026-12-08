@@ -94,7 +94,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
   </div>
 
   <p class="optttl">확정 사항 (2026-12-07)</p>
-  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: 베드 사이 가운데 한 장 · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 무광 내추럴 오크 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 1.5m) · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
+  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: 베드 사이 가운데 한 장 · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 무광 내추럴 오크 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 시트지 한가운데 1.2m) · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
   <div class="toggle" style="margin-bottom:6px;gap:10px" role="radiogroup" aria-label="이름 표시">이름 표시
@@ -619,7 +619,7 @@ const signGroup=new THREE.Group();
     S('돌출 사인','way','E',x+0.62,y+o*0.19,0.36,0.24,2.15,[['ROOM',0.26],[String(r),0.55]],{back:[['ROOM',0.26],[String(r),0.55]],d:`관리실 ${r} 문 옆 위쪽 돌출 사인(양면). 복도 양 끝에서 방 번호가 보인다.`});
   });
   // 유리 레터링(2026-12-07): 관리실마다 문 옆 유리 한 장, 그라데이션 시트지 위 눈높이(1.5m)에 무광 블랙 컷팅 글자 한 줄
-  GLASS_WALLS.forEach(W=>{ const [x1,x2]=W.segs[1]; S('유리 레터링','film',W.inn>0?'S':'N',(x1+x2)/2,W.y-W.inn*0.045,1.0,0.045,1.5,[['TOMATOK VIP - PRIVATE CARE ROOM',0.72]],{d:`관리실 ${W.r} 유리벽 레터링. 그라데이션 시트지 겉(복도 쪽)에 무광 블랙 컷팅 시트 한 줄, 글자 높이 약 3cm, 바닥에서 1.5m. 뒤가 흰 시트지와 흰 쉬폰 커튼이라 골드보다 블랙이 읽힌다.`}); });
+  GLASS_WALLS.forEach(W=>{ const [x1,x2]=W.segs[1]; S('유리 레터링','film',W.inn>0?'S':'N',(x1+x2)/2,W.y-W.inn*0.045,1.0,0.045,1.18,[['TOMATOK VIP - PRIVATE CARE ROOM',0.72]],{d:`관리실 ${W.r} 유리벽 레터링. 그라데이션 시트지 겉(복도 쪽)에 무광 블랙 컷팅 시트 한 줄, 글자 높이 약 3cm, 바닥에서 1.5m. 뒤가 흰 시트지와 흰 쉬폰 커튼이라 골드보다 블랙이 읽힌다.`}); });
   // 2) 길 안내(천장 걸이)
   S('입구 안내 사인','way','S',8.3,7.7,2.2,0.3,2.2,[['←  POWDER ROOM        ↑  CARE ROOM 1 · 2 · 3        CAFETERIA · ROOM 4  →',0.34]],
     {back:[['EXIT  ·  엘리베이터  ·  화장실',0.36]],label:1,d:'자동문으로 들어와 바로 위에 보이는 천장 걸이 안내(2.2 × 0.3m, 양면). 파우더룸 벽(x 7.05)에 걸리지 않게 벽 동쪽에서 시작한다. 가장 먼저 필요한 안내판.'});
