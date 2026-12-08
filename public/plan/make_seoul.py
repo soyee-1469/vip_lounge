@@ -47,6 +47,24 @@ COL_Y = Y2 + 0.55                            # 기둥 윗변(550)
 
 # 3D용 기록: 2D를 그리면서 같은 치수를 모아 둔다
 WALLS3, GAPS3, BOX3, FLOOR3, LABEL3, LOGO3, TEXT3 = [], [], [], [], [], [], []
+PLATE3 = []   # 문 위 이름표(2026-12-08): 문 위 벽(바닥에서 2.2~2.34m)에 붙이는 짙은 우드 판 + 무광 골드 글자. 대전 관리실 스카시와 같은 색
+
+
+SIGN3 = []   # 사인·POP·액자(2026-12-08 가안). kind: frame 액자(우드 틀 + 크림 포스터), plate 짙은 판 + 골드 글자, logo 이미지
+
+
+def sign3(x, y, face, w, h, z, kind, lines=(), img=None, note=''):
+    """(x, y): 벽 면 위 판 가운데, z: 판 가운데 높이, lines: [(글자, 크기 비율), ...]"""
+    SIGN3.append(dict(x=round(x, 3), y=round(y, 3), face=face, w=w, h=h, z=z, kind=kind, lines=list(lines), img=img, note=note))
+
+
+def plate3(x, y, face, en, ko='', **kw):
+    """이름표 판 하나. (x, y): 판 가운데(벽 바깥 면 앞), face: 판이 바라보는 쪽 N/S/E/W.
+    kw: z 높이(기본 2.27, 문 위), style 'door'(문짝 스카시: 판 없이 금색 글자), st 문 상태(closed/open, 문짝과 함께 보인다)"""
+    PLATE3.append(dict(x=round(x, 3), y=round(y, 3), face=face, en=en, ko=ko, **kw))
+
+
+BLADE3 = []   # 돌출 사인(2026-12-08 사용자: 옆에서도 보이는 룸 번호). 벽에서 직각으로 튀어나온 양면 판
 H3 = None            # 가구 높이. 정해 두면 그 뒤의 rect가 그 높이의 상자로 기록된다
 WALL_H = 2.4
 ZONE_FILL = {'#f4e3d3', '#dedad3', '#d5e3ea', '#e5e0d6', '#e6efdc'}
@@ -81,9 +99,25 @@ def text(x, y, s, size=0.24, fill='#2b2622', anchor='middle', weight='400'):
         LABEL3.append(dict(x=x, y=y, s=s))
 
 
-def glass(x, y, w, h, inside, skip=None, sheer=True, letter=False):
+def sheer(p1, p2, pos, horizontal):
+    """쉬폰 커튼(2026-12-07 확정, 블라인드에서 바꿈): 흰색 비치는 천, 천장 레일에서 바닥까지. 도면에는 가는 물결선으로 그린다. pos: 유리에서 0.14m 안쪽 선"""
+    c1, c2 = p1 + 0.02, p2 - 0.02
+    n = max(8, int((c2 - c1) / 0.01))
+    wave = lambda k: 0.045 * math.sin((c2 - c1) * k / n / 0.16 * 2 * math.pi)
+    if horizontal:
+        pts = ' '.join(f'{c1 + (c2 - c1) * k / n:.3f},{pos + wave(k):.3f}' for k in range(n + 1))
+        BOX3.append(dict(x=c1, y=pos - 0.02, w=c2 - c1, d=0.04, h=WALL_H, z=0, c='#fbf8f1', curtain=1, cc='#fbf8f1', o=0.62, wl=0.16))
+        BOX3.append(dict(x=c1, y=pos - 0.02, w=c2 - c1, d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))   # 레일
+    else:
+        pts = ' '.join(f'{pos + wave(k):.3f},{c1 + (c2 - c1) * k / n:.3f}' for k in range(n + 1))
+        BOX3.append(dict(x=pos - 0.02, y=c1, w=0.04, d=c2 - c1, h=WALL_H, z=0, c='#fbf8f1', curtain=1, cc='#fbf8f1', o=0.62, wl=0.16))
+        BOX3.append(dict(x=pos - 0.02, y=c1, w=0.04, d=c2 - c1, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
+    a(f'<polyline points="{pts}" fill="none" stroke="#a8946f" stroke-width="0.025"/>')
+
+
+def glass(x, y, w, h, inside, skip=None, curtain=True, letter=False, name=None):
     """관리실 유리벽: 투명 유리 가운데(바닥에서 0.3~2.1m)에 그라데이션 화이트 시트지(2026-12-07: 커튼이 바닥까지 내려와서 아래가 아니라 가운데 띠로), 안쪽(inside: N/S/E/W)에 쉬폰 커튼(2026-12-07 확정, 대전과 같게).
-    skip: 문 자리 (시작, 끝). 2026-12-03: 문 위에는 유리를 두지 않는다. sheer=False: 커튼 없이 유리와 시트지만(상담실).
+    skip: 문 자리 (시작, 끝). 2026-12-03: 문 위에는 유리를 두지 않는다. curtain=False: 커튼 없이 유리와 시트지만(상담실).
     2026-12-07: 문은 목재 슬라이딩으로 확정. 닫힌 모습과 열린 모습을 다 그려 두고 화면의 '문 상태' 버튼으로 바꿔 본다."""
     rect(x, y, w, h, GLASS)
     horizontal = w >= h
@@ -102,21 +136,9 @@ def glass(x, y, w, h, inside, skip=None, sheer=True, letter=False):
             so = 1 if inside == 'W' else -1
             TEXT3.append(dict(x=(x + w if so > 0 else x) + so * 0.008, y=(l1 + l2) / 2, w=1.0, h=0.045, z=1.5, ry=math.pi / 2 * so, s='TOMATOK VIP - PRIVATE CARE ROOM'))
     for p1, p2 in runs:
-        if p2 - p1 < 0.2 or not sheer:
+        if p2 - p1 < 0.2 or not curtain:
             continue
-        # 쉬폰 커튼(2026-12-07 확정, 블라인드에서 바꿈): 흰색 비치는 천, 천장 레일에서 바닥까지. 도면에는 가는 물결선으로 그린다
-        c1, c2 = p1 + 0.02, p2 - 0.02
-        n = max(8, int((c2 - c1) / 0.01))
-        wave = lambda k: 0.045 * math.sin((c2 - c1) * k / n / 0.16 * 2 * math.pi)
-        if horizontal:
-            pts = ' '.join(f'{c1 + (c2 - c1) * k / n:.3f},{pos + wave(k):.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=c1, y=pos - 0.02, w=c2 - c1, d=0.04, h=WALL_H, z=0, c='#fbf8f1', curtain=1, cc='#fbf8f1', o=0.62, wl=0.16))
-            BOX3.append(dict(x=c1, y=pos - 0.02, w=c2 - c1, d=0.04, h=0.04, z=WALL_H - 0.08, c='#8a8178'))   # 레일
-        else:
-            pts = ' '.join(f'{pos + wave(k):.3f},{c1 + (c2 - c1) * k / n:.3f}' for k in range(n + 1))
-            BOX3.append(dict(x=pos - 0.02, y=c1, w=0.04, d=c2 - c1, h=WALL_H, z=0, c='#fbf8f1', curtain=1, cc='#fbf8f1', o=0.62, wl=0.16))
-            BOX3.append(dict(x=pos - 0.02, y=c1, w=0.04, d=c2 - c1, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
-        a(f'<polyline points="{pts}" fill="none" stroke="#a8946f" stroke-width="0.025"/>')
+        sheer(p1, p2, pos, horizontal)
     if skip:   # 문 자리(2026-12-07 확정): 목재 슬라이딩 문. 닫힌 모습과 열린 모습을 다 만들어 두고 화면에서 바꿔 본다(st 꼬리표)
         p1, p2 = skip
         sd = -1 if p1 - full[0] >= full[1] - p2 else 1               # 여는 방향: 유리벽이 긴 쪽
@@ -140,6 +162,15 @@ def glass(x, y, w, h, inside, skip=None, sheer=True, letter=False):
         a(ln(l1, l2, 'st-closed', SOLID))
         a(ln(l1 + sd, l2 + sd, 'st-closed', DASH))                    # 닫힌 모습: 점선은 문짝이 밀려 갈 자리
         a(ln(l1 + sd, l2 + sd, 'st-open', SOLID))                     # 열린 모습: 문 자리가 다 빈다
+        if name:   # 관리실 이름(2026-12-08 사용자): 문짝 바깥 면 눈높이(1.5m)에 판 없는 금색 스카시. 열면 문짝과 같이 밀린다
+            face = ('S' if inside == 'N' else 'N') if horizontal else ('E' if inside == 'W' else 'W')
+            outer = lc + s_out * 0.021
+            for st, sh in (('closed', 0), ('open', sd)):
+                u = (l1 + l2) / 2 + sh
+                plate3(u if horizontal else outer, outer if horizontal else u, face, *name, z=1.5, style='door', st=st)
+            # 돌출 룸 번호: 문짝이 밀려 가는 반대쪽 문설주 위, 벽에서 직각으로 0.34m 나온 양면 판(바닥에서 2.0~2.26m)
+            u = p2 + 0.08 if sd < 0 else p1 - 0.08
+            BLADE3.append(dict(x=round(u if horizontal else outer, 3), y=round(outer if horizontal else u, 3), out=face, num=name[0].split()[-1]))
         for st, sh in (('closed', 0), ('open', sd)):
             BOX3.append(bx3(l1 + sh, l2 + sh, 0.04, 2.1, 0, '#5c4030', st=st))   # 문짝
             BOX3.append(knob(hk + sh, st=st))
@@ -153,7 +184,7 @@ def bed_curtain(cx, y1, y2):
     a(f'<line x1="{cx:.3f}" y1="{y1:.3f}" x2="{cx:.3f}" y2="{y2:.3f}" stroke="#8a8178" stroke-width="0.025"/>')
     a(f'<polyline points="{pts}" fill="none" stroke="#b08968" stroke-width="0.03"/>')
     BOX3.append(dict(x=cx - 0.02, y=y1, w=0.04, d=y2 - y1, h=0.04, z=WALL_H - 0.08, c='#8a8178'))
-    BOX3.append(dict(x=cx - 0.02, y=y1, w=0.04, d=y2 - y1, h=WALL_H, z=0, c='#efe6d6', curtain=1))
+    BOX3.append(dict(x=cx - 0.02, y=y1, w=0.04, d=y2 - y1, h=WALL_H - 0.25, z=0.25, c='#f6efe2', curtain=1, cc='#f6efe2', amp=0.09, wl=0.22, o=0.93))   # 천 커튼(2026-12-08): 바닥에서 25cm 띄우고 깊은 주름, 살짝 비친다
 
 
 def sink(cx, wall_y, d, w=0.44):
@@ -209,7 +240,7 @@ def bed_set(bx, by, aisle, head, gap, busy=True, side_seat=False, ext=None, curt
         n = max(8, int((cy2 - cy1) / 0.02))
         wv = [0.05 * math.sin((cy2 - cy1) * k / n / (0.24 if shut else 0.08) * 2 * math.pi) for k in range(n + 1)]
         a('<polyline points="' + ' '.join(f'{ax + wv[k]:.3f},{cy1 + (cy2 - cy1) * k / n:.3f}' for k in range(n + 1)) + '" fill="none" stroke="#b08968" stroke-width="0.03"/>')
-        BOX3.append(dict(x=ax - 0.02, y=cy1, w=0.04, d=cy2 - cy1, h=WALL_H, z=0, c='#efe6d6', curtain=1))
+        BOX3.append(dict(x=ax - 0.02, y=cy1, w=0.04, d=cy2 - cy1, h=WALL_H - 0.25, z=0.25, c='#f6efe2', curtain=1, cc='#f6efe2', amp=0.09, wl=0.22, o=0.93))   # 천 커튼(2026-12-08): 바닥에서 25cm 띄우고 깊은 주름, 살짝 비친다
     # 관리사 의자: 머리맡(벽과 베드 사이) 또는 바깥쪽 옆
     edge = bx if aisle > 0 else bx + 0.75                            # 베드 바깥쪽 변
     if side_seat:
@@ -319,11 +350,12 @@ rect(TOP_X, Y1 - W / 2, LN_DX - TOP_X, W, NEW)                              # �
 rect(LN_DX + 0.7, Y1 - W / 2, CORE_X - LN_DX - 0.7, W, NEW)
 rect(LN_DX, Y1 - W / 2, 0.7, W, 'fill="#f6f1e8"')                           # 문 자리 0.7m
 door(LN_DX, Y1, 0.7, 'EN')                                                  # 창고 안으로 열린다
-glass(R1_W - 0.05, Y1, 0.1, R1_D, 'W', (Y2 - 0.95, Y2 - 0.05))              # 관리 1 유리벽(동)
+plate3(LN_DX + 0.35, Y1 + W / 2 + 0.02, 'S', 'STAFF ONLY', '린넨창고')         # 이름표: 관리 1 쪽 문 위
+glass(R1_W - 0.05, Y1, 0.1, R1_D, 'W', (Y2 - 0.95, Y2 - 0.05), name=('CARE ROOM 1', '관리실 1'))              # 관리 1 유리벽(동)
 glass(0, Y2 - 0.05, R1_W, 0.1, 'N', letter=True)                                          # 관리 1 유리벽(남)
 rect(R1_W - 0.05, Y2 - 0.95, 0.1, 0.9, 'fill="#f6f1e8"')                    # 관리 1 문 자리
 glass(CORE_X - W, WC_Y, W, R2_D, 'E')                                        # 관리 2 유리벽(서)
-glass(CORE_X - W, WC_Y + R2_D - 0.05, R2_W + W, 0.1, 'N', (EAST - 1.0, EAST - 0.1), letter=True)   # 관리 2 유리벽(남). 문은 동쪽(오른쪽) 끝(2026-12-04 현장 확인)
+glass(CORE_X - W, WC_Y + R2_D - 0.05, R2_W + W, 0.1, 'N', (EAST - 1.0, EAST - 0.1), letter=True, name=('CARE ROOM 2', '관리실 2'))   # 관리 2 유리벽(남). 문은 동쪽(오른쪽) 끝(2026-12-04 현장 확인)
 rect(EAST - 1.0, WC_Y + R2_D - 0.05, 0.9, 0.1, 'fill="#f6f1e8"')              # 관리 2 문 자리
 rect(0, Y3 - W / 2, BX[0][1], W, NEW)                                       # 기계실 윗벽
 # 상담실 홀 쪽 벽(2026-12-07 사용자 스케치): 문은 홀에서 볼 때 왼쪽(동쪽, 관리 3 옆) 끝. 그 오른쪽에 VIP LOUNGE 아트월, 아트월 오른쪽(서쪽 끝)에 화장품 진열대
@@ -335,7 +367,8 @@ DS_X, DS_W, DS_D = CS_X, CS_DOOR - CS_X - AW_W, 0.18                        # �
 AW_X = DS_X + DS_W                                                          # 아트월 시작
 CS_F = Y3 - W / 2                                                           # 벽의 홀 쪽 면
 rect(AW_X, Y3 - W / 2, AW_W, W, ART)                                        # 아트월 벽
-glass(CS_DOOR, Y3 - W / 2, 1.0, W, 'S', sheer=False)                        # 문 둘레는 유리 그대로(기존 유리문). 커튼은 없다
+glass(CS_DOOR, Y3 - W / 2, 1.0, W, 'S', curtain=False)
+plate3(CS_DOOR + 0.45, Y3 - W / 2 - 0.02, 'N', 'CONSULTING ROOM', '상담실')   # 라운지 상담실 문 위 이름표(홀 쪽). 문짝·레일은 방 안쪽이라 벽면에 바로 붙인다                        # 문 둘레는 유리 그대로(기존 유리문). 커튼은 없다
 for fx in (AW_X, AW_X + AW_W - 0.1):
     BOX3.append(dict(x=fx, y=CS_F - 0.06, w=0.1, d=0.06, h=WALL_H, z=0, c='#e3d9c8'))             # 아트월 양옆 베이지 기둥
 BOX3.append(dict(x=AW_X, y=CS_F - 0.2, w=AW_W, d=0.2, h=0.12, z=WALL_H - 0.12, c='#e3d9c8'))      # 아트월 위 캐노피(간접 조명 자리)
@@ -354,8 +387,8 @@ for zz in (0.4, 0.75, 1.1, 1.45, 1.8, 2.07):
         for k in range(5):
             BOX3.append(dict(x=DS_X + 0.1 + 0.17 * k, y=DS_Y + 0.04, w=0.08, d=0.07, h=0.16 if k % 2 else 0.11, z=zz + 0.03, c='#f4f1ea' if (k + int(zz * 10)) % 3 else '#c9a27c'))   # 화장품
 rect(BX[0][1] + BX[0][2], Y3 - W / 2, 0.15, W, NEW)
-for name, x0, w in BX[1:]:
-    glass(x0, Y3 - W / 2, w, W, 'S', (x0 + 0.1, x0 + 1.0), letter=True)                  # 관리 3·4 유리벽(홀 쪽)
+for _k, (name, x0, w) in enumerate(BX[1:]):
+    glass(x0, Y3 - W / 2, w, W, 'S', (x0 + 0.1, x0 + 1.0), letter=True, name=(f'CARE ROOM {3 + _k}', f'관리실 {3 + _k}'))                  # 관리 3·4 유리벽(홀 쪽)
     rect(x0 + w, Y3 - W / 2, 0.15, W, NEW)
 rect(BX[2][1] + BX[2][2], Y3 - W / 2, EAST - BX[2][1] - BX[2][2], W, NEW)
 rect(NOOK[0] - W, Y3, W, BOT_D, NEW)                                        # 상담실 서쪽 벽
@@ -623,6 +656,10 @@ BOX3.append(dict(x=R1_W - 0.07, y=LG_Y1, w=0.16, d=LG_Y2 - LG_Y1, h=WALL_H, z=0,
 a(f'<rect x="{R1_W + 0.09:.2f}" y="3.65" width="0.04" height="0.7" fill="#5a4632"/>')
 text(R1_W - 0.12, 4.02, 'VIP LOUNGE 로고', 0.15, '#5a4632', 'end')
 
+# 홀 러그(2026-12-08): TV와 소파 사이를 한 덩어리로 묶는 2.5 × 2.3m 러그. 대전 고객 대기 러그와 같은 색. 소파 앞다리가 올라선다
+RG_X, RG_Y, RG_W, RG_D = 0.55, Y2 + 1.1, 2.5, 2.3
+a(f'<rect x="{RG_X}" y="{RG_Y:.2f}" width="{RG_W}" height="{RG_D}" rx="0.05" fill="#ece4d6" stroke="#b9ab94" stroke-width="0.02"/>')
+BOX3.append(dict(x=RG_X, y=RG_Y, w=RG_W, d=RG_D, h=0.012, z=0, c='#d9d0c0'))
 # 홀(2026-12-03): 서쪽 창 앞에 가로 1900 TV, 그 앞에 소파(TV를 본다). 소파 뒤(동쪽)는 입구에서 상담실까지 가는 통로. 안내 데스크는 없다
 TV_Y = Y2 + 1.3
 rect(0.14, TV_Y, 0.08, 1.9, 'fill="#2b2622"')
@@ -647,7 +684,21 @@ for _k in range(3):
     a(f'<line x1="{SF_X + 0.02}" y1="{SF_Y + 0.15 + _k * _cw:.3f}" x2="{SF_X + 0.67}" y2="{SF_Y + 0.15 + _k * _cw:.3f}" stroke="#2f6b4f" stroke-width="0.012"/>')
 text(SF_X + 0.35, SF_Y + SF_L / 2 + 0.06, '소파', 0.17)
 a(f'<circle cx="1.3" cy="{SF_Y + SF_L / 2:.2f}" r="0.3" {FUR}/>')
-BOX3.append(dict(x=1.0, y=SF_Y + SF_L / 2 - 0.3, w=0.6, d=0.6, h=0.4, z=0, c='#3a3632'))
+# 비정형 테이블(2026-12-08 사용자 요청): 둥근 테이블 대신 조약돌 모양 낮은 테이블. 긴 쪽 1.0m를 소파와 나란히, 폭 0.62m
+# 월넛 상판(관리실 문과 같은 색, 두께 4cm) + 같은 모양을 0.7배로 줄인 검은 받침. 소파 앞과 0.5m, TV 스탠드와 0.6m 띄운다
+def pebble(cx, cy, a_, b_, k=1.0, n=48):
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        r = 1 + 0.07 * math.sin(2 * t + 0.7) + 0.04 * math.sin(3 * t + 2.1)   # 한쪽이 살짝 부푼 조약돌
+        pts.append([round(cx + a_ * k * r * math.cos(t), 3), round(cy + b_ * k * r * math.sin(t), 3)])
+    return pts
+_tc = (1.3, SF_Y + SF_L / 2)
+_top = pebble(*_tc, 0.31, 0.5)
+a('<path d="M' + ' L'.join(f'{x} {y}' for x, y in _top) + f' Z" {FUR}/>')
+BOX3.append(dict(blob=_top, x=_tc[0], y=_tc[1], w=0, d=0, h=0.04, z=0.34, c='#5c4030'))           # 상판
+BOX3.append(dict(blob=pebble(*_tc, 0.31, 0.5, 0.7), x=_tc[0], y=_tc[1], w=0, d=0, h=0.34, z=0, c='#2b2622'))   # 받침
+# 화분은 넣지 않는다(2026-12-08 사용자: 서울 화분 빼기)
 # 통로: 복도 끝에서 상담실 문까지
 a(f'<path d="M4.15 {Y2 + 0.3:.2f} L4.08 {Y3 - 0.75:.2f} L{BX[0][1] + 0.55:.2f} {Y3 - 0.3:.2f}" fill="none" stroke="#b08968" stroke-width="0.05" stroke-dasharray="0.18 0.14"/>')
 text(3.5, Y2 + 2.4, '통로', 0.2, '#8a6a45')
@@ -734,15 +785,18 @@ FLOOR3.append(dict(x=OX, y=Y3, w=XE - OX, d=BOT_D, c='#e6efdc'))
 rect(OX + E1_W, 0, W, ND, NEW)                                               # 임원1 / 임원2 (붉은 벽)
 rect(OX + E4_W, Y3, W, BOT_D, NEW)                                           # 임원4 / 임원3 (붉은 벽)
 # 임원실 앞벽은 도면의 파란 선: 유리 칸막이로 세운다(관리실 유리벽 선과 한 줄). 문은 도면에 그려진 자리의 여닫이
-def office_front(y, gaps, into):
+def office_front(y, gaps, into, part, names=()):
     rect(OX, y - 0.05, XE - OX, 0.1, GLASS)
-    for g1, hinge_right in gaps:
+    # 쉬폰 커튼은 넣지 않는다(2026-12-08 사용자: 사무공간 안은 커튼 빼기). 유리벽 가운데 화이트 그라데이션 시트지만 둔다
+    for (g1, hinge_right), nm in zip(gaps, list(names) + [None] * len(gaps)):
+        if nm:   # 문 위 이름표(2026-12-08): 강의실 쪽 면
+            plate3(g1 + 0.45, y + 0.07 if into == 'N' else y - 0.07, 'S' if into == 'N' else 'N', nm, '')
         rect(g1, y - 0.05, 0.9, 0.1, 'fill="#f6f1e8"')
         door(g1 + 0.9 if hinge_right else g1, y, 0.9, ('W' if hinge_right else 'E') + into)
         BOX3.append(dict(x=g1, y=y - 0.02, w=0.9, d=0.04, h=2.1, z=0, c='#cfd8dc', o=0.55))                       # 닫힌 유리문
         BOX3.append(dict(x=(g1 + 0.06) if hinge_right else (g1 + 0.81), y=y - 0.05, w=0.03, d=0.1, h=0.3, z=0.95, c='#3a3632'))   # 손잡이
-office_front(ND, [(OX + E1_W - 1.0, True), (OX + E1_W + W + 0.1, False)], 'N')   # 임원1·2: 칸막이 벽 양옆에 문
-office_front(Y3, [(OX + 0.6, False), (OX + 4.8, False)], 'S')                    # 임원4·3
+office_front(ND, [(OX + E1_W - 1.0, True), (OX + E1_W + W + 0.1, False)], 'N', (OX + E1_W, OX + E1_W + W), ('정숙영 이사', '정형신 이사'))   # 임원1·2: 칸막이 벽 양옆에 문
+office_front(Y3, [(OX + 0.6, False), (OX + 4.8, False)], 'S', (OX + E4_W, OX + E4_W + W), ('상담실', '하상욱 이사'))   # 2026-12-08 사용자: 라운지 쪽과 사무공간 쪽 둘 다 상담실                    # 임원4·3
 rect(XE - 0.05, BAY_N, 0.1, ND - BAY_N, GLASS)                               # 임원2 동쪽: 베이로 열린 구간은 유리
 rect(XE - 0.05, Y3, 0.1, BAY_S - Y3, GLASS)                                  # 임원3 동쪽
 a('<polyline points="' + ' '.join(f'{x:.2f},{y:.2f}' for x, y in ARC) + '" fill="none" stroke="#bfe3f2" stroke-width="0.14"/>')   # 곡면 유리
@@ -852,7 +906,20 @@ for x, y, w, h, c in WALLS3:
         if c2 > c1 and c != 'glass':   # 유리벽은 문 위에 유리(인방)가 없다
             boxes.append(dict(x=c1, y=y, w=c2 - c1, d=h, h=0.3, z=2.1, c=c) if horizontal else dict(x=x, y=c1, w=w, d=c2 - c1, h=0.3, z=2.1, c=c))
         pos = c2
-data = json.dumps(dict(floor=floor, zones=FLOOR3, boxes=boxes, labels=LABEL3, logos=LOGO3, texts=TEXT3), ensure_ascii=False)
+# ── 사인·POP·액자 자리(2026-12-08 가안, 사용자: 서울도 POP·간판 달 곳이 있으면 붙여 보기) ──
+# 유리벽(시트지)에는 붙이지 않고 막힌 벽에만 단다. 천장에 매다는 길 안내는 넣지 않았다(대전 복도 걸이 사인을 사용자가 뺐다)
+# 라운지: 복도 동쪽 막힌 벽(화장실 벽, 4.6 ~ 7.3m) 눈높이 액자 2점. 들어오는 길에 프로그램·가격을 먼저 본다
+sign3(CORE_X - W - 0.016, 5.35, 'W', 0.5, 0.7, 1.45, 'frame', [('PROGRAM & PRICE', 0.075), ('프로그램 · 가격 안내', 0.06)], note='복도 액자 50 × 70cm')
+sign3(CORE_X - W - 0.016, 6.45, 'W', 0.5, 0.7, 1.45, 'frame', [('THIS MONTH', 0.085), ('이달의 프로그램', 0.06)], note='복도 액자 50 × 70cm')
+# 커피 진열장 우드 뒤판 위쪽 POP(머신 위 1.75m)
+sign3(CF_X + 0.035, CF_Y + CF_D / 2, 'E', 0.46, 0.13, 1.75, 'plate', [('COFFEE & TEA', 0.42)], note='커피 진열장 뒤판 POP 46 × 13cm')
+# 기계실 쇠문 표시(홀 쪽, 눈높이)
+sign3(0.55, Y3 - W / 2 - 0.045, 'N', 0.36, 0.14, 1.5, 'plate', [('STAFF ONLY', 0.36), ('기계실 · 관계자 외 출입금지', 0.2)], note='기계실 문 표시 36 × 14cm')
+# 사무공간: 강의실 서쪽 막힌 벽(전실 철문 남쪽, 4.6 ~ 9.85m). 사무실에 들어서면 왼쪽으로 바로 보인다
+sign3(EAST + 0.125, 5.75, 'E', 1.2, 1.2 * 733 / 1099, 1.5, 'logo', img='brand/needs-persand.png', note='니즈퍼샌드 로고 사인 120 × 80cm')
+sign3(EAST + 0.135, 7.55, 'E', 0.6, 0.8, 1.45, 'frame', [('OUR STORY', 0.085), ('연혁 · 비전', 0.06)], note='강의실 벽 액자 60 × 80cm')
+sign3(EAST + 0.135, 8.6, 'E', 0.6, 0.8, 1.45, 'frame', [('AWARD', 0.09), ('수상 · 인증', 0.06)], note='강의실 벽 액자 60 × 80cm')
+data = json.dumps(dict(floor=floor, zones=FLOOR3, boxes=boxes, labels=LABEL3, logos=LOGO3, texts=TEXT3, plates=PLATE3, signs=SIGN3, blades=BLADE3), ensure_ascii=False)
 html3 = '''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서울사무소 3D 배치 (1차)</title>
@@ -896,7 +963,8 @@ h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 const D=__DATA__;
-const WC={'#3a3632':'#d2ccc2','#c8553d':'#e3a892','#3d5a99':'#a9b9de','#fff':'#ffffff','#f4efe6':'#ffffff','#e9e1d6':'#c9d8bd'};
+const WC={'#3a3632':'#e3dccf','#c8553d':'#e3dccf',   // 벽(2026-12-08): 기존 벽·붉은 벽 모두 대전 칸막이 벽과 같은 웜 그레이지
+         '#3d5a99':'#a9b9de','#fff':'#ffffff','#f4efe6':'#ffffff','#e9e1d6':'#c9d8bd'};
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe9ebee);
 const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,200);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
@@ -904,20 +972,28 @@ const controls=new THREE.OrbitControls(camera,renderer.domElement);
 const P=(x,y,z)=>new THREE.Vector3(x,z||0,y);   // 도면 (x, y) → 3D (x, 높이, z)
 controls.target.copy(P(10,7,0)); camera.position.copy(P(10,27,21)); controls.update();
 // 대전지사와 같은 조명과 윤곽선
-scene.add(new THREE.HemisphereLight(0xffffff,0xb4b8bc,0.72)); const sun=new THREE.DirectionalLight(0xffffff,0.36);   // 서울은 바닥·가구 색이 옅어서 대전보다 조금 약하게
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a939c,0.9)); const sun=new THREE.DirectionalLight(0xffffff,0.6);   // 대전과 같은 세기(2026-12-08)
 sun.position.set(-20,40,25); scene.add(sun);
-const lineMat=new THREE.LineBasicMaterial({color:0x2b3640,transparent:true,opacity:0.45});
+const lineMat=new THREE.LineBasicMaterial({color:0x2b3640,transparent:true,opacity:0.55});
 const sh=new THREE.Shape(); D.floor.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
-const fl=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color:0xe8dfd0,side:THREE.DoubleSide})); fl.rotation.x=Math.PI/2; scene.add(fl);
+const tileTex=()=>{ // 바닥 타일(2026-12-08 사용자 사진): 600각 회색 포셀린, 밝은 회색 줄눈. 무광, 장마다 아주 조금 얼룩
+  const cv=document.createElement('canvas'); cv.width=cv.height=256; const c=cv.getContext('2d');
+  c.fillStyle='#868989'; c.fillRect(0,0,256,256);
+  let sd=11; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+  for(let k=0;k<1800;k++){ const v=124+Math.floor(rnd()*22); c.fillStyle=`rgba(${v},${v+2},${v+2},0.35)`; c.fillRect(rnd()*256,rnd()*256,2,2); }
+  c.fillStyle='#b9bcbc'; c.fillRect(0,0,256,3); c.fillRect(0,0,3,256);
+  const t=new THREE.CanvasTexture(cv); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1/0.6,1/0.6); t.anisotropy=8; return t; };
+const fl=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({map:tileTex(),side:THREE.DoubleSide})); fl.rotation.x=Math.PI/2; scene.add(fl);   // 바닥(2026-12-08): 전 구역 600각 회색 타일(대전과 같게). 방 바닥 색 칠은 3D에서 뺐다(도면에만 남긴다)
 const dotTex=len=>{ const cv=document.createElement('canvas'); cv.width=8; cv.height=512; const c=cv.getContext('2d'); c.fillStyle='rgba(200,230,242,0.2)'; c.fillRect(0,0,8,512);   // 시트지는 가운데 띠: 바닥에서 0.3~2.1m, 1.0~1.4m가 가장 짙다(len: 유리 높이)
   const g=c.createLinearGradient(0,512*(1-0.3/len),0,512*(1-2.1/len)); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.2,'rgba(255,255,255,0.4)'); g.addColorStop(0.38,'rgba(255,255,255,0.95)'); g.addColorStop(0.62,'rgba(255,255,255,0.95)'); g.addColorStop(0.8,'rgba(255,255,255,0.4)'); g.addColorStop(1,'rgba(255,255,255,0)');
   c.fillStyle=g; c.fillRect(0,0,8,512); return new THREE.CanvasTexture(cv); };
 const curtain=(b,h)=>{ // 주름 커튼: 벽을 따라 물결치는 천 + 위 레일
   const alongX=b.w>=b.d, len=alongX?b.w:b.d, n=Math.max(16,Math.round(len/0.02)), g=new THREE.PlaneGeometry(len,h-0.12,n,1), pos=g.attributes.position;
-  for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2; pos.setZ(i,0.06*Math.sin(u/(b.wl||0.28)*2*Math.PI)); }
+  const col=[]; for(let i=0;i<pos.count;i++){ const u=pos.getX(i)+len/2, ph=u/(b.wl||0.28)*2*Math.PI; pos.setZ(i,(b.amp||0.06)*Math.sin(ph)); const k=0.74+0.26*(0.5+0.5*Math.cos(ph)); col.push(k,k,k); }   // 주름 골은 어둡게(2026-12-08): 위에서 오는 빛만으로는 옆 주름에 명암이 안 생긴다
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:b.cc?new THREE.Color(b.cc):0xE9DFC9,emissive:0x2e2a24,side:THREE.DoubleSide,transparent:b.o!=null,opacity:b.o==null?1:b.o,depthWrite:b.o==null})); if(!alongX) m.rotation.y=Math.PI/2;
-  m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(h-0.12)/2)); scene.add(m);
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,color:b.cc?new THREE.Color(b.cc):0xE9DFC9,emissive:b.em?new THREE.Color(b.em):0x2e2a24,side:THREE.DoubleSide,transparent:b.o!=null,opacity:b.o==null?1:b.o,depthWrite:b.o==null})); if(!alongX) m.rotation.y=Math.PI/2;
+  m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+(h-0.12)/2)); scene.add(m);
   return m; };
 const arcCurtain=(b,h)=>{ // 둥근 탈의 커튼: 원호 레일 + 물결치는 천
   const H=h-0.12, n=64, pos=[], idx=[], span=(b.a2-b.a1)*b.f, L=b.r*Math.abs(span);
@@ -930,17 +1006,19 @@ const arcCurtain=(b,h)=>{ // 둥근 탈의 커튼: 원호 레일 + 물결치는 
 const quad=(b,h)=>{ const p=[P(b.x1,b.y1,0),P(b.x2,b.y2,0),P(b.x2,b.y2,h),P(b.x1,b.y1,h)], g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p.flatMap(v=>[v.x,v.y,v.z]),3)); g.setIndex([0,1,2,0,2,3]); g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(b.c),transparent:true,opacity:0.35,side:THREE.DoubleSide,depthWrite:false})); scene.add(m);
   scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p[1],p[2],p[3]]),new THREE.LineBasicMaterial({color:0x6f8a96}))); return m; };
-const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62,0x86AD75]; let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62,0x86AD75]; let seed=7+Math.round(cx*977+cy*131); const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(b.w*0.5,b.w*0.36,0.4,20),new THREE.MeshLambertMaterial({color:0xe6dfd2})); pot.position.copy(P(cx,cy,0.2)); scene.add(pot);
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.03,b.h*0.45,8),new THREE.MeshLambertMaterial({color:0x6b4e2e})); tr.position.copy(P(cx,cy,0.4+b.h*0.22)); scene.add(tr);
   for(let k=0;k<20;k++){ const a=rnd()*6.28, r=rnd()*b.w*0.75, m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.08+rnd()*0.08,0),new THREE.MeshLambertMaterial({color:G[k%4],flatShading:true})); m.position.copy(P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0.7+rnd()*(b.h-0.75))); scene.add(m); }
   return pot; };
 const box=(b,h)=>{ if(b.ball){ const m=new THREE.Mesh(new THREE.SphereGeometry(b.r,20,14),new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x,b.y,b.z)); scene.add(m); return m; }
-  if(b.plant) return plant(b); if(b.quad) return quad(b,h); if(b.arc) return arcCurtain(b,h); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex((b.z||0)+h),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
+  if(b.plant) return plant(b); if(b.blob){ const s=new THREE.Shape(); b.blob.forEach((q,i)=>i?s.lineTo(q[0],q[1]):s.moveTo(q[0],q[1])); const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:4}), m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.rotation.x=Math.PI/2; m.position.y=(b.z||0)+h; scene.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineMat); e.rotation.x=Math.PI/2; e.position.copy(m.position); scene.add(e); return m; }   // 비정형(조약돌) 판: 도면 점을 위로 세운다
+  if(b.cyl){ const g=new THREE.CylinderGeometry(b.w/2,b.w/2,h,32), m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineMat); e.position.copy(m.position); scene.add(e); return m; }   // 원통(둥근 테이블)
+  if(b.quad) return quad(b,h); if(b.arc) return arcCurtain(b,h); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex((b.z||0)+h),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
   const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m);
   if(b.o==null&&h>0.03){ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),lineMat); e.position.copy(m.position); scene.add(e); m.userData.edge=e; }   // 윤곽선
   return m; };
-D.zones.forEach(z=>box({x:z.x,y:z.y,w:z.w,d:z.d,c:z.c,z:0},0.02));
+// 방 바닥 색(D.zones)은 3D에 칠하지 않는다(2026-12-08): 바닥은 모두 같은 타일
 const walls=[], doors=[]; D.boxes.forEach(b=>{ const m=box(b,b.h); if(b.door) doors.push({m,k:b.door,st:b.st}); if(b.h>=2.39||b.z>=2) walls.push({m,b}); });
 // 관리실 문 상태(닫힘 / 열림): 주소의 ?st= 값으로 기억하고 도면 화면에도 넘긴다
 const q=new URLSearchParams(location.search), S={st:q.get('st')==='open'?'open':'closed'};
@@ -957,6 +1035,38 @@ D.logos.forEach(l=>{ const cv=document.createElement('canvas'); cv.width=700; cv
   if(l.lines) l.lines.forEach(q=>spread(q[0],q[1],q[2],q[3])); else { spread('TOMATOK',150,'500 70px Georgia,serif',380); spread('VIP',470,'700 400px Georgia,serif',680); spread('LOUNGE',640,'500 110px Georgia,serif',680); }
   const m=new THREE.Mesh(new THREE.PlaneGeometry(l.w,l.h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true})); m.rotation.y=l.ry==null?Math.PI/2:l.ry; m.position.copy(P(l.x,l.y,l.z+l.h/2)); scene.add(m); });
 // 유리 레터링: 시트지 겉에 붙이는 무광 블랙 한 줄 글자
+// 문 위 이름표(2026-12-08): 짙은 우드 판 42 × 13cm에 무광 골드 글자(영문 위, 한글 아래)
+const FR={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2};
+D.plates.forEach(q=>{ const W=0.42, H=0.13, cv=document.createElement('canvas'); cv.width=840; cv.height=260; const c=cv.getContext('2d');
+  c.fillStyle='#3a2f25'; c.fillRect(0,0,840,260); c.fillStyle='#d6b77a'; c.textAlign='center'; c.textBaseline='middle';
+  const fit=(t,px,y,wt)=>{ c.font=wt+' '+px+'px "Helvetica Neue",Arial,sans-serif'; const mw=c.measureText(t).width; if(mw>760){ c.font=wt+' '+Math.floor(px*760/mw)+'px "Helvetica Neue",Arial,sans-serif'; } c.fillText(t,420,y); };
+  const dr=q.style==='door'; if(dr){ c.clearRect(0,0,840,260); c.fillStyle='#d6b77a'; }   // 문짝 스카시: 판 없이 금색 글자만
+  if(q.ko){ fit(q.en,108,100,'600'); fit(q.ko,62,200,'500'); } else fit(q.en,112,135,'600');
+  const g=new THREE.Group(); g.rotation.y=FR[q.face]; g.position.copy(P(q.x,q.y,q.z||2.27)); scene.add(g);
+  if(q.st) doors.push({m:g,k:'slide',st:q.st});   // 문 상태(닫힘/열림)에 따라 문짝과 같이 보인다
+  if(dr){ const f=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.11),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true})); f.position.z=0.001; g.add(f); return; }
+  const b=new THREE.Mesh(new THREE.BoxGeometry(W,H,0.015),new THREE.MeshLambertMaterial({color:0x3a2f25})); b.position.z=-0.008; g.add(b);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)})); f.position.z=0.0005; g.add(f); });
+apply();   // 문짝 이름표가 추가된 뒤 문 상태를 다시 맞춘다
+// 돌출 룸 번호(2026-12-08): 짙은 판 34 × 26cm 양면에 ROOM / 번호. 판은 벽에 직각, out 쪽으로 튀어나온다
+D.blades.forEach(q=>{ const cv=document.createElement('canvas'); cv.width=340; cv.height=260; const c=cv.getContext('2d');
+  c.fillStyle='#3a2f25'; c.fillRect(0,0,340,260); c.fillStyle='#d6b77a'; c.textAlign='center'; c.textBaseline='middle';
+  c.font='600 52px "Helvetica Neue",Arial,sans-serif'; c.fillText('ROOM',170,78); c.font='700 112px "Helvetica Neue",Arial,sans-serif'; c.fillText(q.num,170,172);
+  const tex=new THREE.CanvasTexture(cv), W=0.34, H=0.26, o={S:[0,1],N:[0,-1],E:[1,0],W:[-1,0]}[q.out];
+  const g=new THREE.Group(); g.position.copy(P(q.x+o[0]*W/2,q.y+o[1]*W/2,2.13)); g.rotation.y=FR[q.out]+Math.PI/2; scene.add(g);   // 판 면이 벽과 나란한 방향(옆)을 본다
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(W,H,0.02),new THREE.MeshLambertMaterial({color:0x3a2f25})));
+  [1,-1].forEach(sd=>{ const f=new THREE.Mesh(new THREE.PlaneGeometry(W*0.96,H*0.96),new THREE.MeshBasicMaterial({map:tex})); f.position.z=sd*0.011; if(sd<0) f.rotation.y=Math.PI; g.add(f); });
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(W,0.02,0.02),new THREE.MeshLambertMaterial({color:0x8a7d70})); arm.position.y=H/2+0.02; g.add(arm); });
+// 사인·POP·액자(2026-12-08 가안): frame 우드 틀 + 크림 포스터, plate 짙은 판 + 골드 글자, logo 이미지
+D.signs.forEach(q=>{ const g=new THREE.Group(); g.rotation.y=FR[q.face]; g.position.copy(P(q.x,q.y,q.z)); scene.add(g);
+  if(q.kind==='logo'){ const m=new THREE.Mesh(new THREE.PlaneGeometry(q.w,q.h),new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load(q.img)})); m.position.z=0.002; g.add(m); return; }
+  const fr=q.kind==='frame', d=fr?0.03:0.015, b=new THREE.Mesh(new THREE.BoxGeometry(q.w,q.h,d),new THREE.MeshLambertMaterial({color:fr?0x6b4e2e:0x3a2f25})); b.position.z=d/2; g.add(b);
+  const ins=fr?0.04:0, pw=q.w-ins*2, ph=q.h-ins*2, cv=document.createElement('canvas'); cv.width=600; cv.height=Math.round(600*ph/pw); const c=cv.getContext('2d');
+  c.fillStyle=fr?'#f6f0e4':'#3a2f25'; c.fillRect(0,0,cv.width,cv.height); c.fillStyle=fr?'#3a2f25':'#d6b77a'; c.textAlign='center'; c.textBaseline='middle';
+  const n=q.lines.length; q.lines.forEach(([t,sz],i)=>{ let px=Math.round(sz*cv.width); c.font='600 '+px+'px "Helvetica Neue",Arial,sans-serif'; const mw=c.measureText(t).width; if(mw>cv.width*0.88){ px=Math.floor(px*cv.width*0.88/mw); c.font='600 '+px+'px "Helvetica Neue",Arial,sans-serif'; }
+    c.fillText(t,cv.width/2,fr?cv.height*(0.42+0.12*(i-(n-1)/2)):cv.height*(i+0.5)/n); });
+  if(fr){ c.fillStyle='#d9cdb8'; c.fillRect(cv.width*0.2,cv.height*0.6,cv.width*0.6,cv.height*0.25); }   // 포스터 아래 사진 자리
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)})); f.position.z=d+0.001; g.add(f); });
 D.texts.forEach(t=>{ const cv=document.createElement('canvas'); cv.width=1600; cv.height=72; const c=cv.getContext('2d'); c.fillStyle='#1e1b19'; c.textAlign='center'; c.textBaseline='middle';
   let px=46; c.font='600 '+px+'px "Helvetica Neue",Arial,sans-serif'; if('letterSpacing' in c) c.letterSpacing='3px'; const w=c.measureText(t.s).width; if(w>1520){ px*=1520/w; c.font='600 '+px+'px "Helvetica Neue",Arial,sans-serif'; } c.fillText(t.s,800,38);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(t.w,t.h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false})); m.renderOrder=3; m.rotation.y=t.ry; m.position.copy(P(t.x,t.y,t.z)); scene.add(m); });
