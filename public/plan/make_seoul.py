@@ -142,7 +142,7 @@ def glass(x, y, w, h, inside, skip=None, curtain=True, letter=False, name=None):
     if skip:   # 문 자리(2026-12-07 확정): 목재 슬라이딩 문. 닫힌 모습과 열린 모습을 다 만들어 두고 화면에서 바꿔 본다(st 꼬리표)
         p1, p2 = skip
         sd = -1 if p1 - full[0] >= full[1] - p2 else 1               # 여는 방향: 유리벽이 긴 쪽
-        # 목재 슬라이딩 문(대전과 같은 어두운 우드): 문짝 폭 1.0m, 방 바깥쪽 벽면에 달고 유리벽 앞으로 민다. 열면 문 자리 0.9m가 다 비고, 여닫이처럼 휘두르는 자리가 필요 없다
+        # 목재 슬라이딩 문(대전과 같은 무광 내추럴 오크(2026-12-08)): 문짝 폭 1.0m, 방 바깥쪽 벽면에 달고 유리벽 앞으로 민다. 열면 문 자리 0.9m가 다 비고, 여닫이처럼 휘두르는 자리가 필요 없다
         l1, l2 = p1 - 0.05, p2 + 0.05                                 # 문짝(문 자리보다 양쪽 5cm 넓게)
         r1, r2 = (l1 - 1.0, l2) if sd < 0 else (l1, l2 + 1.0)         # 레일
         if horizontal:
@@ -158,7 +158,7 @@ def glass(x, y, w, h, inside, skip=None, curtain=True, letter=False, name=None):
             bx3 = lambda u1, u2, t, hh, z, c, **kw: dict(x=lc - t / 2, y=u1, w=t, d=u2 - u1, h=hh, z=z, c=c, door='slide', **kw)
             knob = lambda u, **kw: dict(x=lc + (0.02 if s_out > 0 else -0.05), y=u, w=0.03, d=0.03, h=0.3, z=0.9, c='#2b2622', door='slide', **kw)
         hk = l2 - 0.12 if sd < 0 else l1 + 0.09                       # 손잡이: 닫히는 쪽 끝
-        SOLID, DASH = 'stroke="#5c4030" stroke-width="0.09"', 'stroke="#5c4030" stroke-width="0.04" stroke-dasharray="0.1 0.07"'
+        SOLID, DASH = 'stroke="#c9a77c" stroke-width="0.09"', 'stroke="#c9a77c" stroke-width="0.04" stroke-dasharray="0.1 0.07"'
         a(ln(l1, l2, 'st-closed', SOLID))
         a(ln(l1 + sd, l2 + sd, 'st-closed', DASH))                    # 닫힌 모습: 점선은 문짝이 밀려 갈 자리
         a(ln(l1 + sd, l2 + sd, 'st-open', SOLID))                     # 열린 모습: 문 자리가 다 빈다
@@ -172,7 +172,7 @@ def glass(x, y, w, h, inside, skip=None, curtain=True, letter=False, name=None):
             u = p2 + 0.08 if sd < 0 else p1 - 0.08
             BLADE3.append(dict(x=round(u if horizontal else outer, 3), y=round(outer if horizontal else u, 3), out=face, num=name[0].split()[-1]))
         for st, sh in (('closed', 0), ('open', sd)):
-            BOX3.append(bx3(l1 + sh, l2 + sh, 0.04, 2.1, 0, '#5c4030', st=st))   # 문짝
+            BOX3.append(bx3(l1 + sh, l2 + sh, 0.04, 2.1, 0, '#c9a77c', st=st))   # 문짝
             BOX3.append(knob(hk + sh, st=st))
         BOX3.append(bx3(r1, r2, 0.06, 0.06, 2.1, '#3a3632'))         # 위 레일
 
@@ -446,11 +446,11 @@ text(CORE_X + 0.25, 4.3, '← 토마톡 VIP 라운지', 0.2, '#6b6259', 'start')
 # 상담실 문(2026-12-07): 유리 여닫이 대신 관리실과 같은 목재 슬라이딩으로 통일. 홀 쪽은 아트월이라 레일을 방 안쪽 벽면에 달고, 문짝은 아트월 뒤(서쪽)로 밀린다
 _lc, _l1, _l2 = Y3 + W / 2 + 0.03, CS_DOOR - 0.05, CS_DOOR + 0.95
 _ln = lambda u1, u2, st, sty: f'<line class="door-slide {st}" x1="{u1:.3f}" y1="{_lc:.3f}" x2="{u2:.3f}" y2="{_lc:.3f}" {sty}/>'
-a(_ln(_l1, _l2, 'st-closed', 'stroke="#5c4030" stroke-width="0.09"'))
-a(_ln(_l1 - 1.0, _l2 - 1.0, 'st-closed', 'stroke="#5c4030" stroke-width="0.04" stroke-dasharray="0.1 0.07"'))
-a(_ln(_l1 - 1.0, _l2 - 1.0, 'st-open', 'stroke="#5c4030" stroke-width="0.09"'))
+a(_ln(_l1, _l2, 'st-closed', 'stroke="#c9a77c" stroke-width="0.09"'))
+a(_ln(_l1 - 1.0, _l2 - 1.0, 'st-closed', 'stroke="#c9a77c" stroke-width="0.04" stroke-dasharray="0.1 0.07"'))
+a(_ln(_l1 - 1.0, _l2 - 1.0, 'st-open', 'stroke="#c9a77c" stroke-width="0.09"'))
 for _st, _sh in (('closed', 0), ('open', -1.0)):
-    BOX3.append(dict(x=_l1 + _sh, y=_lc - 0.02, w=_l2 - _l1, d=0.04, h=2.1, z=0, c='#5c4030', door='slide', st=_st))            # 문짝
+    BOX3.append(dict(x=_l1 + _sh, y=_lc - 0.02, w=_l2 - _l1, d=0.04, h=2.1, z=0, c='#c9a77c', door='slide', st=_st))            # 문짝
     BOX3.append(dict(x=_l2 - 0.12 + _sh, y=_lc + 0.02, w=0.03, d=0.03, h=0.3, z=0.9, c='#2b2622', door='slide', st=_st))        # 손잡이(방 안쪽)
     BOX3.append(dict(x=_l2 - 0.12 + _sh, y=_lc - 0.05, w=0.03, d=0.03, h=0.3, z=0.9, c='#2b2622', door='slide', st=_st))   # 손잡이(홀 쪽 면)
 BOX3.append(dict(x=_l1 - 1.0, y=_lc - 0.03, w=_l2 - _l1 + 1.0, d=0.06, h=0.06, z=2.1, c='#3a3632', door='slide'))                 # 위 레일(방 안쪽 벽면)
@@ -842,7 +842,7 @@ main.open .st-closed,main:not(.open) .st-open{{display:none}}
 <h1>서울사무소 배치 도면 (1차)</h1>
 <p><a id="to3d" href="seoul-3d.html">3D로 보기</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
-<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(가운데 그라데이션 화이트 시트지) + 안쪽 쉬폰 커튼(물결선)</span><span><i style="background:#5c4030"></i>목재 슬라이딩 문(점선: 문짝이 밀려 가는 자리)</span><span><i style="background:#9ccf6a"></i>창</span></p>
+<p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(가운데 그라데이션 화이트 시트지) + 안쪽 쉬폰 커튼(물결선)</span><span><i style="background:#c9a77c"></i>목재 슬라이딩 문(점선: 문짝이 밀려 가는 자리)</span><span><i style="background:#9ccf6a"></i>창</span></p>
 <div class="pick">관리실 문 상태 <nav class="menu" id="stsel" aria-label="문 상태 선택"><a href="?st=closed" data-st="closed">닫힘</a><a href="?st=open" data-st="open">열림</a></nav></div>
 <svg viewBox="-1.2 -0.9 23.2 16.3" role="img" aria-label="서울사무소 배치 도면">
 {svg}
@@ -851,7 +851,7 @@ main.open .st-closed,main:not(.open) .st-open{{display:none}}
 <ul>
 <li>관리실 유리벽 안쪽: 쉬폰 커튼(흰색, 천장 레일에서 바닥까지). 블라인드는 쓰지 않습니다. 시트지는 유리 가운데(바닥에서 0.3~2.1m)에 위아래로 번지는 그라데이션 화이트로 붙입니다. 커튼이 바닥까지 내려와서 아래쪽은 비웁니다</li>
 <li>상담실 문도 같은 목재 슬라이딩으로 통일(2026-12-07). 홀 쪽이 아트월이라 레일은 방 안쪽 벽면에 달고, 문짝은 아트월 뒤로 밀립니다</li>
-<li>관리실 문: 목재 슬라이딩(어두운 우드, 문짝 폭 1.0m). 방 바깥 벽면에 달아 유리벽 앞으로 밀고, 열면 문 자리 0.9m가 전부 열립니다. 대전지사와 같습니다</li>
+<li>관리실 문: 목재 슬라이딩(무광 내추럴 오크, 문짝 폭 1.0m). 방 바깥 벽면에 달아 유리벽 앞으로 밀고, 열면 문 자리 0.9m가 전부 열립니다. 대전지사와 같습니다</li>
 <li>유리 레터링: 관리실마다 홀 쪽 유리에 TOMATOK VIP - PRIVATE CARE ROOM 한 줄. 그라데이션 시트지 겉에 무광 블랙 컷팅 시트, 글자 높이 약 3cm, 바닥에서 1.5m</li>
 <li>관리실 옷걸이: 벽과 일체형입니다. 벽면 우드 패널(폭 0.6 × 높이 2.0m)에 옷 앞면이 보이게 걸고, 아래 가방 칸(깊이 0.3 × 높이 0.45m)만 튀어나옵니다. 베드마다 1개씩 6개</li>
 <li>탈의 칸: 대전처럼 손님마다 모서리 탈의 칸 1개(반지름 약 0.95m, 둥근 레일 커튼, 점선 물결선)와 옷걸이 1개를 따로 씁니다. 관리 1은 남쪽 벽 앞에 2칸(사이 0.5m), 관리 2는 북동·북서 모서리, 관리 3·4는 남서쪽 모서리(세면대 옆). 수건장은 관리 2~4에 1개씩, 관리 1은 붙어 있는 린넨창고를 씁니다</li>
@@ -957,7 +957,7 @@ h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
   <label class="toggle"><input id="low" type="checkbox"> 벽 낮게 보기(1.2m에서 자름)</label>
   <p class="optlab">관리실 문 상태</p>
   <nav class="optseg" id="stsel" aria-label="문 상태 선택" style="margin-bottom:0"><a href="?st=closed" data-st="closed">닫힘</a><a href="?st=open" data-st="open">열림</a></nav>
-  <p class="hint">확정(2026-12-07): 관리실 유리벽 안쪽은 쉬폰 커튼(흰색, 바닥까지), 문은 목재 슬라이딩(어두운 우드, 폭 1.0m)입니다. 문은 유리벽 앞으로 비켜서 0.9m가 다 열립니다. 방 안이 벽에 가려 안 보이면 '벽 낮게 보기'를 켜세요.<br>드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
+  <p class="hint">확정(2026-12-07): 관리실 유리벽 안쪽은 쉬폰 커튼(흰색, 바닥까지), 문은 목재 슬라이딩(무광 내추럴 오크, 폭 1.0m)입니다. 문은 유리벽 앞으로 비켜서 0.9m가 다 열립니다. 방 안이 벽에 가려 안 보이면 '벽 낮게 보기'를 켜세요.<br>드래그로 회전, 휠·두 손가락으로 확대할 수 있습니다.</p>
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -1040,7 +1040,7 @@ const FR={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2};
 D.plates.forEach(q=>{ const W=0.42, H=0.13, cv=document.createElement('canvas'); cv.width=840; cv.height=260; const c=cv.getContext('2d');
   c.fillStyle='#3a2f25'; c.fillRect(0,0,840,260); c.fillStyle='#d6b77a'; c.textAlign='center'; c.textBaseline='middle';
   const fit=(t,px,y,wt)=>{ c.font=wt+' '+px+'px "Helvetica Neue",Arial,sans-serif'; const mw=c.measureText(t).width; if(mw>760){ c.font=wt+' '+Math.floor(px*760/mw)+'px "Helvetica Neue",Arial,sans-serif'; } c.fillText(t,420,y); };
-  const dr=q.style==='door'; if(dr){ c.clearRect(0,0,840,260); c.fillStyle='#d6b77a'; }   // 문짝 스카시: 판 없이 금색 글자만
+  const dr=q.style==='door'; if(dr){ c.clearRect(0,0,840,260); c.fillStyle='#3a2a1e'; }   // 문짝 스카시: 판 없이 글자만. 오크 문짝이라 짙은 브론즈(2026-12-08)
   if(q.ko){ fit(q.en,108,100,'600'); fit(q.ko,62,200,'500'); } else fit(q.en,112,135,'600');
   const g=new THREE.Group(); g.rotation.y=FR[q.face]; g.position.copy(P(q.x,q.y,q.z||2.27)); scene.add(g);
   if(q.st) doors.push({m:g,k:'slide',st:q.st});   // 문 상태(닫힘/열림)에 따라 문짝과 같이 보인다

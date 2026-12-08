@@ -94,7 +94,7 @@ button:focus-visible,.lbl:focus-visible{outline:2px solid var(--gold);outline-of
   </div>
 
   <p class="optttl">확정 사항 (2026-12-07)</p>
-  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: 베드 사이 가운데 한 장 · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 어두운 우드 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 1.5m) · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
+  <p class="hint" style="margin:0 0 14px">커피존: 관리실 4 앞(TOMATOK CAFETERIA) · 베드 커튼: 베드 사이 가운데 한 장 · 관리실 유리벽: 가운데 0.3~2.1m 그라데이션 화이트 시트지 + 안쪽 쉬폰 커튼(흰색, 바닥까지) · 문: 무광 내추럴 오크 슬라이딩 · 유리 레터링: TOMATOK VIP - PRIVATE CARE ROOM(무광 블랙, 1.5m) · 입구 프론트: 상품권 확인 PC 1대 · 사무동 가운데: 단체 테이블 대신 고객 대기 소파 두 구역(12석). 베드 커튼과 쉬폰 커튼은 방마다 다른 상태로 보여 준다: 관리실 1은 두 베드 관리 중, 2와 4는 한 베드만, 3은 비어 있음.</p>
 
   <p class="hint" id="allNote" style="margin:-6px 0 10px"></p>
   <div class="toggle" style="margin-bottom:6px;gap:10px" role="radiogroup" aria-label="이름 표시">이름 표시
@@ -223,7 +223,7 @@ function addDotWall(group,z,level){
   m.position.copy(P(z.x+z.w/2,z.y+z.d/2,level+0.22+(z.z0||0)+H/2)); if(!alongX) m.rotation.y=Math.PI/2; m.userData.zone=z; m.renderOrder=2; group.add(m);
   return m;
 }
-const woodDoorMat=new THREE.MeshLambertMaterial({color:0x5C4030});   // 관리실 미닫이문은 어두운 우드(월넛 톤, 2026-12-04)
+const woodDoorMat=new THREE.MeshLambertMaterial({color:0xC9A77C});   // 관리실 슬라이딩 문: 무광 내추럴 오크(2026-12-08 사용자, 전에는 어두운 월넛)
 const doorEdge=new THREE.LineBasicMaterial({color:0xC49A22});
 function addDoor(group,dr,x,y,w,d,level){
   const DW=dr.w||0.9, DH=2.1, T=0.07;
@@ -317,7 +317,7 @@ function addPlant(group,z,level){ // 식물: 상자 대신 잎 덩어리로 그�
 }
 /* 사인·이름표·POP·액자: 얇은 판에 글자를 그려 붙인다. sign.face 가 판이 바라보는 쪽(S 남 · N 북 · E 동 · W 서) */
 const SIGN_STYLE={plate:{bg:'#E9DFCB',fg:'#2B211B'}, way:{bg:'#262220',fg:'#F3EBDD'}, cafe:{bg:'#3A2A20',fg:'#F3EBDD'},
-                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}, scasi:{bg:null,fg:'#E2C68A',clear:true,shadow:true}, film:{bg:null,fg:'#1E1B19',clear:true}};   // film: 유리 시트지 위에 붙이는 무광 블랙 컷팅 글자   // scasi: 판 없이 글자만 오려 붙이는 스카시(입체 글자), 무광 골드
+                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}, scasi:{bg:null,fg:'#E2C68A',clear:true,shadow:true}, scasiOak:{bg:null,fg:'#3A2A1E',clear:true}, film:{bg:null,fg:'#1E1B19',clear:true}};   // film: 유리 시트지 위에 붙이는 무광 블랙 컷팅 글자   // scasi: 판 없이 글자만 오려 붙이는 스카시(입체 글자), 무광 골드
 function signTexture(W,H,lines,st){
   const S=Math.max(300,600/W,60/H), cv=document.createElement('canvas'); cv.width=Math.round(W*S); cv.height=Math.round(H*S);   // 60/H: 얇은 한 줄 글자도 또렷하게
   const c=cv.getContext('2d'); if(st.bg){ c.fillStyle=st.bg; c.fillRect(0,0,cv.width,cv.height); }
@@ -615,7 +615,7 @@ const signGroup=new THREE.Group();
   // 1) 관리실 문 이름표(문짝 눈높이) + 문 위 돌출 사인(복도 멀리서도 방 번호가 보인다)
   [[1,2.87,13.68,'S'],[2,8.39,13.68,'S'],[3,13.79,13.68,'S'],[4,13.79,7.48,'N']].forEach(([r,x,y,f])=>{
     const o=f==='S'?-1:1;
-    S('문 이름 스카시','scasi',f,x,y+o*0.015,0.62,0.2,1.5,[['CARE ROOM '+r,0.5],['관리실 '+r,0.3]],{d:`관리실 ${r} 우드 문짝 눈높이(1.5m)에 판 없이 글자만 붙이는 스카시(입체 글자) 한 줄, 62 × 14cm. 2026-12-08: VIP ROOM에서 CARE ROOM으로 바꾸고, 서울과 같게 아래에 한글 '관리실 n'을 작게 넣었다(사용자). 어두운 우드에 맞춰 무광 골드.`});
+    S('문 이름 스카시','scasiOak',f,x,y+o*0.015,0.62,0.2,1.5,[['CARE ROOM '+r,0.5],['관리실 '+r,0.3]],{d:`관리실 ${r} 우드 문짝 눈높이(1.5m)에 판 없이 글자만 붙이는 스카시(입체 글자) 한 줄, 62 × 14cm. 2026-12-08: VIP ROOM에서 CARE ROOM으로 바꾸고, 서울과 같게 아래에 한글 '관리실 n'을 작게 넣었다(사용자). 어두운 우드에 맞춰 무광 골드.`});
     S('돌출 사인','way','E',x+0.62,y+o*0.19,0.36,0.24,2.15,[['ROOM',0.26],[String(r),0.55]],{back:[['ROOM',0.26],[String(r),0.55]],d:`관리실 ${r} 문 옆 위쪽 돌출 사인(양면). 복도 양 끝에서 방 번호가 보인다.`});
   });
   // 유리 레터링(2026-12-07): 관리실마다 문 옆 유리 한 장, 그라데이션 시트지 위 눈높이(1.5m)에 무광 블랙 컷팅 글자 한 줄
