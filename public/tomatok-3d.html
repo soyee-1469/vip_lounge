@@ -305,6 +305,19 @@ function addLogo(group,z,level){ // 아트월 로고(시안 v9). 600px = 1m. log
   const m=new THREE.Mesh(new THREE.PlaneGeometry(z.w,z.h),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   m.position.copy(P(z.x+z.w/2,z.y,level+0.22+(z.z0||0)+z.h/2)); m.userData.zone=z; group.add(m); pickables.push(m); return m;
 }
+// 발마사지기(2026-12-08 사용자 사진): 흰 둥근 몸체(44 × 42cm, 두께 10cm) + 회색 다리 4개 + 발 모양 짙은 회색 패드 2개(테두리 회색)
+const footMassager=(parent,cx,cy,z0,zone)=>{
+  const W=0.44, D=0.42, R=0.1, LEG=0.06, TH=0.1, s=new THREE.Shape();
+  s.moveTo(-W/2+R,-D/2); s.lineTo(W/2-R,-D/2); s.quadraticCurveTo(W/2,-D/2,W/2,-D/2+R); s.lineTo(W/2,D/2-R); s.quadraticCurveTo(W/2,D/2,W/2-R,D/2);
+  s.lineTo(-W/2+R,D/2); s.quadraticCurveTo(-W/2,D/2,-W/2,D/2-R); s.lineTo(-W/2,-D/2+R); s.quadraticCurveTo(-W/2,-D/2,-W/2+R,-D/2);
+  const g=new THREE.ExtrudeGeometry(s,{depth:TH,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:3,curveSegments:10}); g.rotateX(-Math.PI/2);
+  const body=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xEDEDEA})); body.position.copy(P(cx,cy,z0+LEG)); if(zone) body.userData.zone=zone; parent.add(body);
+  const gm=new THREE.MeshLambertMaterial({color:0x6E7378}), pm=new THREE.MeshLambertMaterial({color:0x3A3D47}), rm=new THREE.MeshLambertMaterial({color:0x8E9297});
+  for(const dx of [-0.15,0.15]) for(const dy of [-0.13,0.13]){ const l=new THREE.Mesh(new THREE.BoxGeometry(0.05,LEG,0.05),gm); l.position.copy(P(cx+dx,cy+dy,z0+LEG/2)); parent.add(l); }
+  for(const dx of [-0.1,0.1]){
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.012,28),rm); rim.scale.set(0.085,1,0.17); rim.position.copy(P(cx+dx,cy,z0+LEG+TH+0.024)); parent.add(rim);
+    const pad=new THREE.Mesh(new THREE.SphereGeometry(1,24,16,0,Math.PI*2,0,Math.PI/2),pm); pad.scale.set(0.07,0.07,0.15); pad.position.copy(P(cx+dx,cy,z0+LEG+TH+0.026)); parent.add(pad); }
+  return body; };
 function addPlant(group,z,level){ // 식물: 상자 대신 잎 덩어리로 그린다. plant: 'bush' 길게 심은 잎, 'pot' 화분 + 줄기 + 잎
   const G=[0x4F7A4A,0x5F8F55,0x6F9A62,0x86AD75,0x3F6B3F]; let seed=Math.round((z.x*31+z.y*17)*100)||1;
   const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -563,25 +576,25 @@ const wallcGroups={}; let wallcMode='chiffon';
    구역마다 3인 소파 2개가 낮은 테이블을 사이에 두고 마주 본다(6석 × 2 = 12석). 두 구역 사이는 플랜트 박스(0.4 × 2.2m, 높이 0.75m)로 나눈다.
    방향(2026-12-07 수정): 소파를 남북으로 길게 놓아 동서로 마주 본다. 깊이 5.5m(지사장실 벽 ~ 진열장 앞면) 중 2.2m만 써서 앞뒤 통로가 1.65m씩 남는다 */
 {
-  const Zs=FLOORS[0].zones, T='사무동 고객 대기(2026-12-08): 구역마다 3인 소파 2개가 동서로 마주 보고 가운데 낮은 테이블, 6석씩 12석. 두 구역 사이 플랜트 박스는 뺐다. 진열장 앞과 지사장실 앞 통로는 1.65m씩.';
+  const Zs=FLOORS[0].zones, T='사무동 고객 대기(2026-12-08 렌더로 확정): 구역마다 3인과 4인 소파가 동서로 마주 보고 가운데 낮은 블랙 테이블, 7석씩 14석. 두 구역 사이는 낮은 흰 플랜트 박스. 러그 없음.';
   const part=(n,x,y,w,d,h,z0,extra)=>Zs.push(Object.assign({n,g:'furn',st:'draft',s:'',nolabel:true,t:T,x:Math.round(x*1000)/1000,y:Math.round(y*1000)/1000,w,d,h,z0},extra||{}));
-  // 2026-12-08 사용자: ㄷ자(북쪽 소파 추가)와 두 구역 사이 플랜트 박스를 빼고, 구역마다 소파 2개가 마주 보는 배치만 둔다
-  const CY=9.29, Y0=CY-1.1;                                        // 소파 길이 2.2m, 깊이 5.5m의 가운데
-  const sofa=(xb,f,label)=>{ // 3인 소파 0.85 × 2.2m, 남북으로 길다. xb: 등받이 바깥 선, f: 앉는 방향(+1 동, -1 서)
-    const xs=f>0?xb+0.2:xb-0.85;                                   // 앉는 면의 서쪽 선
-    part('고객 대기 소파 등받이',f>0?xb:xb-0.2,Y0,0.2,2.2,0.6,0.12);
-    for(const ay of [Y0,Y0+2.05]) part('고객 대기 소파 팔걸이',xs,ay,0.65,0.15,0.45,0.12);
-    part('고객 대기 소파',xs,Y0+0.15,0.65,1.9,0.2,0.12,label?{nolabel:false,s:label}:{});
-    for(let k=0;k<3;k++) part('고객 대기 소파 방석',xs+0.01,Y0+0.16+k*0.633,0.63,0.613,0.12,0.32);
-    for(const ly of [Y0+0.03,Y0+2.12]) for(const lx of [f>0?xb+0.03:xb-0.08,f>0?xb+0.77:xb-0.82]) part('고객 대기 소파 다리',lx,ly,0.05,0.05,0.12,0);
+  // 2026-12-08 사용자 렌더로 확정: 소파 4개가 한 줄로 [3인 | 테이블 | 4인] 플랜트 박스 [4인 | 테이블 | 3인]. 바깥 소파 3인, 안쪽(플랜트 박스 쪽) 소파 4인, 러그 없음
+  const CY=9.29;                                                   // 깊이 5.5m(지사장실 벽 ~ 진열장 앞면)의 가운데
+  const sofa=(xb,f,n,label)=>{ // n인 소파 깊이 0.85m, 남북으로 길다. xb: 등받이 바깥 선, f: 앉는 방향(+1 동, -1 서)
+    const L=0.3+n*0.633, Y0=CY-L/2, xs=f>0?xb+0.2:xb-0.85;        // 길이: 팔걸이 0.15 × 2 + 방석
+    part('고객 대기 소파 등받이',f>0?xb:xb-0.2,Y0,0.2,L,0.6,0.12);
+    for(const ay of [Y0,Y0+L-0.15]) part('고객 대기 소파 팔걸이',xs,ay,0.65,0.15,0.45,0.12);
+    part('고객 대기 소파',xs,Y0+0.15,0.65,L-0.3,0.2,0.12,label?{nolabel:false,s:label}:{});
+    for(let k=0;k<n;k++) part('고객 대기 소파 방석',xs+0.01,Y0+0.16+k*0.633,0.63,0.613,0.12,0.32);
+    for(const ly of [Y0+0.03,Y0+L-0.08]) for(const lx of [f>0?xb+0.03:xb-0.08,f>0?xb+0.77:xb-0.82]) part('고객 대기 소파 다리',lx,ly,0.05,0.05,0.12,0);
   };
-  [[22.75,'A구역 · 3인 소파 2개 · 6석'],[26.65,'B구역 · 3인 소파 2개 · 6석']].forEach(([x0,label])=>{   // 구역 폭 3.1m: 소파 0.85 + 사이 1.4 + 소파 0.85
-    part('고객 대기 러그',x0-0.1,Y0-0.2,3.3,2.6,0.015,0.06,{c:0xD9D0C0});
-    sofa(x0,1,label); sofa(x0+3.1,-1);                             // 서쪽 소파는 동을, 동쪽 소파는 서를 본다
-    part('고객 대기 테이블',x0+1.3,CY-0.5,0.5,1.0,0.04,0.36,{c:0x2B2622});
-    for(const lx of [x0+1.34,x0+1.72]) for(const ly of [CY-0.46,CY+0.42]) part('고객 대기 테이블 다리',lx,ly,0.04,0.04,0.3,0.06,{c:0x2B2622});
-  });
-  // 두 구역 사이 플랜트 박스는 뺐다(2026-12-08 사용자)
+  const table=x=>{ part('고객 대기 테이블',x,CY-0.55,0.55,1.1,0.06,0.34,{c:0x1F1C1A});   // 낮은 블랙 테이블(렌더): 상판 + 양 끝 판다리
+    for(const ly of [CY-0.55,CY+0.49]) part('고객 대기 테이블 다리',x,ly,0.55,0.06,0.34,0,{c:0x1F1C1A}); };
+  [[22.75,1,3,'A구역 · 3인 + 4인 소파 · 7석'],[25.85,-1,4],[26.65,1,4,'B구역 · 4인 + 3인 소파 · 7석'],[29.75,-1,3]].forEach(([x,f,n,l])=>sofa(x,f,n,l));
+  table(23.98); table(28.18);                                      // 마주 보는 소파 사이 1.4m 가운데
+  // 두 구역 사이 플랜트 박스(렌더): 안쪽 4인 소파 등 사이 0.8m에 낮은 흰 화단(0.5 × 2.6m, 높이 0.45m), 잎이 위로 무성하게
+  part('플랜트 박스',26.0,CY-1.3,0.5,2.6,0.45,0,{c:0xF4F1EA,t:'두 구역 사이 낮은 흰 플랜트 박스(0.5 × 2.6m, 높이 0.45m). 관엽 식물과 자갈.'});
+  part('플랜트 박스 식물',26.04,CY-1.25,0.42,2.5,0.55,0.45,{plant:'bush',t:'플랜트 박스 관엽 식물'});
 }
 /* ===== 상품권 확인 PC(2026-12-07): 입구 결제·상담 프론트 카운터(0.6 × 1.2m, 높이 1.05m) 위에 컴퓨터 1대. 들어오는 손님의 상품권을 여기서 확인한다 =====
    모니터는 카운터 서쪽(손님 쪽) 가장자리에 세워 화면이 직원(동쪽)을 본다. 본체는 일체형이거나 카운터 아래에 둔다 */
@@ -858,7 +871,7 @@ FLOORS.forEach(f=>{
     let rep;
     for(let i=0;i<n;i++){
       const sx=z.x+i*w, sw=w-(n>1?0.08:0);
-      const m = z.ring ? addRing(g,z,f.level) : z.img||z.txt ? addImg(g,z,f.level) : z.cap ? addCap(g,z,f.level) : z.dotwall ? addDotWall(g,z,f.level) : z.sign ? addSign(g,z,f.level) : z.person ? addPerson(g,z,f.level) : z.poly ? addPoly(g,z,f.level) : z.plant ? addPlant(g,z,f.level) : z.logo ? addLogo(g,z,f.level) : z.brick ? addBrick(g,z,f.level) : z.wave ? addWave(g,z,f.level) : (z.cyl||z.half) ? addCyl(g,z,f.level) : z.arc ? addArc(g,z,f.level) : z.stair ? addStair(g,z,sx,z.y,sw,z.d,f.level) : addBox(g,z,sx,z.y,sw,z.d,z.h,f.level); if(i===0)rep=m;
+      const m = /^발마사지기\d/.test(z.n) ? (pickables.push(footMassager(g,z.x+z.w/2,z.y+z.d/2,f.level+0.22,z)), pickables[pickables.length-1]) : z.ring ? addRing(g,z,f.level) : z.img||z.txt ? addImg(g,z,f.level) : z.cap ? addCap(g,z,f.level) : z.dotwall ? addDotWall(g,z,f.level) : z.sign ? addSign(g,z,f.level) : z.person ? addPerson(g,z,f.level) : z.poly ? addPoly(g,z,f.level) : z.plant ? addPlant(g,z,f.level) : z.logo ? addLogo(g,z,f.level) : z.brick ? addBrick(g,z,f.level) : z.wave ? addWave(g,z,f.level) : (z.cyl||z.half) ? addCyl(g,z,f.level) : z.arc ? addArc(g,z,f.level) : z.stair ? addStair(g,z,sx,z.y,sw,z.d,f.level) : addBox(g,z,sx,z.y,sw,z.d,z.h,f.level); if(i===0)rep=m;
       // 방 바닥(높이 0.1m 이하 판)은 색을 지우고 타일이 보이게 한다(2026-12-08). 누르면 정보가 뜨도록 판은 남긴다. 러그·매트, 가구, 옥상 테라스·화단은 그대로
       if(m&&m.material&&!Array.isArray(m.material)&&z.h<=0.1&&z.g!=='furn'&&z.g!=='terrace'&&z.g!=='green'&&!/러그|매트/.test(z.n)&&!z.sign&&!z.logo&&!z.plant){ m.material.transparent=true; m.material.opacity=0; m.material.depthWrite=false; }
       (z.doors||[]).forEach(dr=>addDoor(g,dr,sx,z.y,sw,z.d,f.level));

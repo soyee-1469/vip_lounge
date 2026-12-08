@@ -436,7 +436,7 @@ rect(COL[0], COL_Y, COL[1], COL[1], 'fill="#c8553d" stroke="#7d2f20" stroke-widt
 rect(CORE_X + 0.05, 0.1, 0.5, 3.3, 'fill="#c9c4bb"')                         # 설비 샤프트
 rect(CORE_X + 1.9, 1.2, 2.0, 1.9, 'fill="#bdb7ad" stroke="#3a3632" stroke-width="0.06"')
 BOX3[-1]['o'] = 0.22                                                          # 승강기 덩어리는 3D에서 반투명(2026-12-07): 뒤의 화장실 입구와 안내 사인이 가려지지 않게
-text(CORE_X + 2.9, 2.25, 'ELEV', 0.26)
+text(CORE_X + 2.9, 2.25, '엘리베이터', 0.26, weight='600')   # 2026-12-08 사용자: 3D 이름 표시에도 나오게
 for k in range(7):
     a(f'<line x1="{CORE_X + 0.8:.2f}" y1="{0.45 + 0.35 * k:.2f}" x2="{CORE_X + 1.8:.2f}" y2="{0.45 + 0.35 * k:.2f}" stroke="#8d867b" stroke-width="0.03"/>')
     a(f'<line x1="{CORE_X + 4.0:.2f}" y1="{0.45 + 0.35 * k:.2f}" x2="{CORE_X + 5.6:.2f}" y2="{0.45 + 0.35 * k:.2f}" stroke="#8d867b" stroke-width="0.03"/>')
@@ -624,10 +624,10 @@ for k in range(3):
     for lx, ly in ((mx + 0.02, my + 0.1), (mx + CH - 0.06, my + 0.1), (mx + 0.02, my + CH - 0.06), (mx + CH - 0.06, my + CH - 0.06)):
         BOX3.append(dict(x=lx, y=ly, w=0.04, d=0.04, h=0.38, z=0, c='#8a8178'))                  # 다리
     fx, fy = mx + 0.05, my + CH + 0.08                                                           # 발 마사지기(0.4 × 0.4 × 0.24m)
-    a(f'<rect x="{fx:.3f}" y="{fy:.2f}" width="0.4" height="0.4" rx="0.08" fill="#4a4039" stroke="#2b2622" stroke-width="0.02"/>')
-    BOX3.append(dict(x=fx, y=fy, w=0.4, d=0.4, h=0.24, z=0, c='#4a4039'))
-    for hx_ in (fx + 0.05, fx + 0.22):
-        BOX3.append(dict(x=hx_, y=fy + 0.06, w=0.13, d=0.3, h=0.02, z=0.24, c='#1c1a18'))        # 발 넣는 자리
+    a(f'<rect x="{fx - 0.02:.3f}" y="{fy - 0.01:.2f}" width="0.44" height="0.42" rx="0.1" fill="#ededea" stroke="#6e7378" stroke-width="0.02"/>')
+    for hx_ in (fx + 0.1, fx + 0.3):
+        a(f'<ellipse cx="{hx_:.3f}" cy="{fy + 0.2:.2f}" rx="0.07" ry="0.15" fill="#3a3d47"/>')
+    BOX3.append(dict(foot=1, x=fx + 0.2, y=fy + 0.2, w=0, d=0, h=0.22, z=0, c='#ededea'))       # 발마사지기(2026-12-08 사용자 사진): 흰 둥근 몸체 + 짙은 회색 발 패드 2개
 text(0.95, Y2 + 1.25, '의자 3 · 발 마사지', 0.16)
 # 화분은 뺐다(2026-12-04). 그 자리(의자와 기둥 사이 0.26m)에 넣었던 인출식 수납장도 뺐다(2026-12-04: 자리가 거기가 아니다). 비워 둔다
 # 커피 진열장(2026-12-03): 기둥 뒤(기둥과 관리 1 유리벽 사이 0.55m)를 막고, 기둥 오른쪽에 통로를 보는 붙박이 진열장을 넣는다
@@ -849,6 +849,30 @@ dim(OX, Y4 + 0.5, OX + E4_W, Y4 + 0.5, '2490')
 dim(OX + E4_W + W, Y4 + 0.5, XE, Y4 + 0.5, '≒5100')
 dim(EAST, Y4 + 0.85, XE, Y4 + 0.85, '8100')
 
+# CCTV(2026-12-08 사용자 요청, 가안): 천장 돔 카메라 7대(사용자: 7대) + 출입구 안내판 2곳. 관리실·화장실·상담실·이사실 안은 비추지 않는다
+# (x, y, 바라보는 방향(도, 0=동, 90=남), 이름, 설명)
+CCTV = [
+    (6.2, 4.45, -60, 'CCTV 1', '전실: 승강기·계단과 라운지·사무실 철문'),
+    (4.45, 6.65, 125, 'CCTV 2', '홀(대기): 소파·TV·커피장·진열대, 상담실 문'),
+    (10.5, 10.45, 180, 'CCTV 3', '관리실 앞 통로: 관리 2·3·4 문(방 안은 안 보이게)'),
+    (11.15, 3.3, 30, 'CCTV 4', '사무공간 철문 안쪽: 출입과 강의실'),
+    (1.0, 0.5, 60, 'CCTV 5', '린넨창고(선택): 선반·재고'),
+    (4.0, 0.45, 90, 'CCTV 6', '라운지 복도: 라운지 철문 안쪽과 관리 1 문'),
+    (18.4, 10.5, 215, 'CCTV 7', '강의실 남동쪽: 강의실 반대편과 상담실·하상욱 이사실 문'),
+]
+import math as _m
+for _x, _y, _deg, _n, _d in CCTV:
+    _r = _m.radians(_deg); _L = 2.2; _sp = _m.radians(35)
+    _p = [(_x, _y)] + [(_x + _L * _m.cos(_r + k * _sp), _y + _L * _m.sin(_r + k * _sp)) for k in (-1, 1)]
+    a('<polygon points="' + ' '.join(f'{px:.2f},{py:.2f}' for px, py in _p) + '" fill="#d64545" fill-opacity="0.12" stroke="#d64545" stroke-width="0.02"/>')
+    a(f'<circle cx="{_x:.2f}" cy="{_y:.2f}" r="0.12" fill="#d64545"/>')
+    text(_x, _y - 0.2, _n, 0.16, fill='#b03030')
+    BOX3.append(dict(x=_x - 0.12, y=_y - 0.12, w=0.24, d=0.24, h=0.05, z=WALL_H - 0.05, c='#d64545'))          # 천장 받침
+    BOX3.append(dict(x=_x - 0.08 + 0.04 * _m.cos(_r), y=_y - 0.08 + 0.04 * _m.sin(_r), w=0.16, d=0.16, h=0.1, z=WALL_H - 0.15, c='#e03030'))   # 2026-12-08 사용자: CCTV는 빨간색으로 표시   # 돔(렌즈 쪽으로 조금 기울임)
+# CCTV 안내판: 전실 쪽 두 철문 옆(눈높이). 촬영 목적·범위·관리 책임자를 적는다
+sign3(CORE_X + 0.016, 3.05, 'E', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 라운지 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
+sign3(EAST - 0.016, 3.05, 'W', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 사무 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
+
 svg = '\n'.join(out)
 html = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1038,8 +1062,21 @@ const plant=b=>{ const cx=b.x+b.w/2, cy=b.y+b.d/2, G=[0x4F7A4A,0x5F8F55,0x6F9A62
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.03,b.h*0.45,8),new THREE.MeshLambertMaterial({color:0x6b4e2e})); tr.position.copy(P(cx,cy,0.4+b.h*0.22)); scene.add(tr);
   for(let k=0;k<20;k++){ const a=rnd()*6.28, r=rnd()*b.w*0.75, m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.08+rnd()*0.08,0),new THREE.MeshLambertMaterial({color:G[k%4],flatShading:true})); m.position.copy(P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0.7+rnd()*(b.h-0.75))); scene.add(m); }
   return pot; };
+// 발마사지기(2026-12-08 사용자 사진): 흰 둥근 몸체(44 × 42cm, 두께 10cm) + 회색 다리 4개 + 발 모양 짙은 회색 패드 2개(테두리 회색)
+const footMassager=(parent,cx,cy,z0,zone)=>{
+  const W=0.44, D=0.42, R=0.1, LEG=0.06, TH=0.1, s=new THREE.Shape();
+  s.moveTo(-W/2+R,-D/2); s.lineTo(W/2-R,-D/2); s.quadraticCurveTo(W/2,-D/2,W/2,-D/2+R); s.lineTo(W/2,D/2-R); s.quadraticCurveTo(W/2,D/2,W/2-R,D/2);
+  s.lineTo(-W/2+R,D/2); s.quadraticCurveTo(-W/2,D/2,-W/2,D/2-R); s.lineTo(-W/2,-D/2+R); s.quadraticCurveTo(-W/2,-D/2,-W/2+R,-D/2);
+  const g=new THREE.ExtrudeGeometry(s,{depth:TH,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:3,curveSegments:10}); g.rotateX(-Math.PI/2);
+  const body=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xEDEDEA})); body.position.copy(P(cx,cy,z0+LEG)); if(zone) body.userData.zone=zone; parent.add(body);
+  const gm=new THREE.MeshLambertMaterial({color:0x6E7378}), pm=new THREE.MeshLambertMaterial({color:0x3A3D47}), rm=new THREE.MeshLambertMaterial({color:0x8E9297});
+  for(const dx of [-0.15,0.15]) for(const dy of [-0.13,0.13]){ const l=new THREE.Mesh(new THREE.BoxGeometry(0.05,LEG,0.05),gm); l.position.copy(P(cx+dx,cy+dy,z0+LEG/2)); parent.add(l); }
+  for(const dx of [-0.1,0.1]){
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.012,28),rm); rim.scale.set(0.085,1,0.17); rim.position.copy(P(cx+dx,cy,z0+LEG+TH+0.024)); parent.add(rim);
+    const pad=new THREE.Mesh(new THREE.SphereGeometry(1,24,16,0,Math.PI*2,0,Math.PI/2),pm); pad.scale.set(0.07,0.07,0.15); pad.position.copy(P(cx+dx,cy,z0+LEG+TH+0.026)); parent.add(pad); }
+  return body; };
 const box=(b,h)=>{ if(b.ball){ const m=new THREE.Mesh(new THREE.SphereGeometry(b.r,20,14),new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x,b.y,b.z)); scene.add(m); return m; }
-  if(b.plant) return plant(b); if(b.blob){ const s=new THREE.Shape(); b.blob.forEach((q,i)=>i?s.lineTo(q[0],q[1]):s.moveTo(q[0],q[1])); const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:4}), m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.rotation.x=Math.PI/2; m.position.y=(b.z||0)+h; scene.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineMat); e.rotation.x=Math.PI/2; e.position.copy(m.position); scene.add(e); return m; }   // 비정형(조약돌) 판: 도면 점을 위로 세운다
+  if(b.foot) return footMassager(scene,b.x,b.y,0); if(b.plant) return plant(b); if(b.blob){ const s=new THREE.Shape(); b.blob.forEach((q,i)=>i?s.lineTo(q[0],q[1]):s.moveTo(q[0],q[1])); const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:4}), m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.rotation.x=Math.PI/2; m.position.y=(b.z||0)+h; scene.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineMat); e.rotation.x=Math.PI/2; e.position.copy(m.position); scene.add(e); return m; }   // 비정형(조약돌) 판: 도면 점을 위로 세운다
   if(b.cyl){ const g=new THREE.CylinderGeometry(b.w/2,b.w/2,h,32), m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:new THREE.Color(b.c)})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineMat); e.position.copy(m.position); scene.add(e); return m; }   // 원통(둥근 테이블)
   if(b.quad) return quad(b,h); if(b.arc) return arcCurtain(b,h); if(b.curtain) return curtain(b,h); if(b.c==='glass'){ const g=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshBasicMaterial({map:dotTex((b.z||0)+h),transparent:true,depthWrite:false})); g.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(g); return g; }
   const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,h,b.d),new THREE.MeshLambertMaterial({color:new THREE.Color(WC[b.c]||b.c),transparent:b.o!=null,opacity:b.o==null?1:b.o})); m.position.copy(P(b.x+b.w/2,b.y+b.d/2,(b.z||0)+h/2)); scene.add(m);
