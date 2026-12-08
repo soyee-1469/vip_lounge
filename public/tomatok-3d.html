@@ -223,10 +223,10 @@ function addDotWall(group,z,level){
   m.position.copy(P(z.x+z.w/2,z.y+z.d/2,level+0.22+(z.z0||0)+H/2)); if(!alongX) m.rotation.y=Math.PI/2; m.userData.zone=z; m.renderOrder=2; group.add(m);
   return m;
 }
-const woodDoorMat=new THREE.MeshLambertMaterial({color:0xC9A77C});   // 관리실 슬라이딩 문: 무광 내추럴 오크(2026-12-08 사용자, 전에는 어두운 월넛)
+const woodDoorMat=new THREE.MeshLambertMaterial({color:0x6E4A30});   // 관리실 슬라이딩 문: 월넛 우드(2026-12-08 사용자 렌더. 잠깐 내추럴 오크였다)
 const doorEdge=new THREE.LineBasicMaterial({color:0xC49A22});
 function addDoor(group,dr,x,y,w,d,level){
-  const DW=dr.w||0.9, DH=2.1, T=0.07;
+  const DW=dr.w||0.9, DH=dr.slide?2.5:2.1, T=0.07;   // 관리실 슬라이딩 문은 유리 틀 높이까지(렌더)
   let cx,cy,gw,gd;
   if(dr.side==='S'){cx=x+w*dr.at; cy=y-T/2; gw=DW; gd=T;}
   else if(dr.side==='N'){cx=x+w*dr.at; cy=y+d+T/2; gw=DW; gd=T;}
@@ -239,9 +239,9 @@ function addDoor(group,dr,x,y,w,d,level){
     // 미닫이: 문은 벽 가운데에 닫힌 채로 두고, 문 위 레일이 동쪽으로 문 폭만큼 더 뻗는다(문짝이 밀려 가는 자리)
     const out=dr.side==='S'?-1:1, ry=cy+out*0.06;
     const rg=new THREE.BoxGeometry(DW*2,0.06,0.06);
-    const r=new THREE.Mesh(rg,new THREE.MeshLambertMaterial({color:0x6b5a3e})); r.position.copy(P(cx+DW/2,ry,level+0.22+DH+0.05)); group.add(r);
-    const hg=new THREE.BoxGeometry(0.04,0.3,0.04);   // 손잡이(문 서쪽 끝)
-    const hd=new THREE.Mesh(hg,new THREE.MeshLambertMaterial({color:0x2b2622})); hd.position.copy(P(cx-DW/2+0.1,ry,level+0.22+1.0)); group.add(hd);
+    const r=new THREE.Mesh(rg,new THREE.MeshLambertMaterial({color:0xA8875A}));   // 레일: 유리 틀과 같은 브론즈 r.position.copy(P(cx+DW/2,ry,level+0.22+DH+0.05)); group.add(r);
+    const hg=new THREE.BoxGeometry(0.035,0.45,0.02);   // 손잡이(문 서쪽 끝): 렌더처럼 세로로 긴 금색 바
+    const hd=new THREE.Mesh(hg,new THREE.MeshLambertMaterial({color:0xC9A86A})); hd.position.copy(P(cx-DW/2+0.1,cy+(dr.side==='S'?-1:1)*0.045,level+0.22+1.07)); group.add(hd);
   }
 }
 // 탈의 커튼: 모서리를 감싸는 둥근 커튼(4분원, rx·ry가 다르면 타원). q는 모서리에서 뻗는 방향(0 동·남, 1 동·북, 2 서·북, 3 서·남)
@@ -317,7 +317,7 @@ function addPlant(group,z,level){ // 식물: 상자 대신 잎 덩어리로 그�
 }
 /* 사인·이름표·POP·액자: 얇은 판에 글자를 그려 붙인다. sign.face 가 판이 바라보는 쪽(S 남 · N 북 · E 동 · W 서) */
 const SIGN_STYLE={plate:{bg:'#E9DFCB',fg:'#2B211B'}, way:{bg:'#262220',fg:'#F3EBDD'}, cafe:{bg:'#3A2A20',fg:'#F3EBDD'},
-                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}, scasi:{bg:null,fg:'#E2C68A',clear:true,shadow:true}, scasiOak:{bg:null,fg:'#3A2A1E',clear:true}, film:{bg:null,fg:'#1E1B19',clear:true}};   // film: 유리 시트지 위에 붙이는 무광 블랙 컷팅 글자   // scasi: 판 없이 글자만 오려 붙이는 스카시(입체 글자), 무광 골드
+                  pop:{bg:'#FFFFFF',fg:'#2B211B',ac:'#C8442E',frame:'#2B211B'}, frame:{bg:'#F7F3EA',fg:'#2B211B',ac:'#8A5A2B',frame:'#6B4A34'}, art:{bg:'#F4EEE2',fg:'#2B211B',frame:'#3A2A20',art:true}, glass:{bg:null,fg:'#2B3640',clear:true}, scasi:{bg:null,fg:'#E2C68A',clear:true,shadow:true}, scasiOak:{bg:null,fg:'#3A2A1E',clear:true}, doorNum:{bg:null,fg:'#E0C690',clear:true,serif:true}, blade:{bg:'#4A3424',fg:'#F3E6CC',serif:true,glow:true}, filmSerif:{bg:null,fg:'#3A2A22',clear:true,serif:true}, film:{bg:null,fg:'#1E1B19',clear:true}};   // film: 유리 시트지 위에 붙이는 무광 블랙 컷팅 글자   // scasi: 판 없이 글자만 오려 붙이는 스카시(입체 글자), 무광 골드
 function signTexture(W,H,lines,st){
   const S=Math.max(300,600/W,60/H), cv=document.createElement('canvas'); cv.width=Math.round(W*S); cv.height=Math.round(H*S);   // 60/H: 얇은 한 줄 글자도 또렷하게
   const c=cv.getContext('2d'); if(st.bg){ c.fillStyle=st.bg; c.fillRect(0,0,cv.width,cv.height); }
@@ -330,11 +330,13 @@ function signTexture(W,H,lines,st){
     lines=[]; }
   if(st.frame){ c.strokeStyle=st.frame; c.lineWidth=Math.max(6,cv.width*0.03); c.strokeRect(0,0,cv.width,cv.height); }
   const FONT='"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif', pad=cv.width*0.08;
-  const rows=lines.map(([t,rel,acc])=>{ let px=rel*cv.height; c.font='700 '+px+'px '+FONT; const w=c.measureText(t).width; if(w>cv.width-2*pad) px*= (cv.width-2*pad)/w; return {t,px,acc}; });
+  const SERIF='Didot,"Bodoni 72",Georgia,"Times New Roman",serif', fnt=px=>st.serif?'400 '+px+'px '+SERIF:'700 '+px+'px '+FONT;   // serif: 관리실 렌더(2026-12-08)의 번호·레터링
+  const rows=lines.map(([t,rel,acc,tr])=>{ let px=rel*cv.height; c.font=fnt(px); if('letterSpacing' in c) c.letterSpacing=(tr?px*tr:0)+'px'; const w=c.measureText(t).width; if(w>cv.width-2*pad) px*= (cv.width-2*pad)/w; return {t,px,acc,tr}; });
   const total=rows.reduce((a,r)=>a+r.px*1.25,0); let y=(cv.height-total)/2;
   c.textAlign='center'; c.textBaseline='middle';
   if(st.shadow){ c.shadowColor='rgba(0,0,0,0.55)'; c.shadowBlur=cv.height*0.02; c.shadowOffsetX=cv.height*0.012; c.shadowOffsetY=cv.height*0.018; }   // 글자 두께만큼 지는 그림자
-  rows.forEach(r=>{ c.font='700 '+r.px+'px '+FONT; c.fillStyle=r.acc&&st.ac?st.ac:st.fg; c.fillText(r.t,cv.width/2,y+r.px*0.625); y+=r.px*1.25; });
+  rows.forEach(r=>{ c.font=fnt(r.px); const sp=r.tr?r.px*r.tr:0; if('letterSpacing' in c) c.letterSpacing=sp+'px'; c.fillStyle=r.acc&&st.ac?st.ac:st.fg; c.fillText(r.t,cv.width/2+sp/2,y+r.px*0.625); y+=r.px*1.25; });
+  if('letterSpacing' in c) c.letterSpacing='0px';
   const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8; return tex;
 }
 function addSign(group,z,level){
@@ -347,6 +349,9 @@ function addSign(group,z,level){
     m.position.copy(P(cx+dx,cy+dy,cz)); m.rotation.y={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2}[f]; m.userData.zone=z; group.add(m); pickables.push(m); };
   face(sg.face,sg.lines);
   if(sg.back) face({S:'N',N:'S',E:'W',W:'E'}[sg.face],sg.back);
+  if(st.glow){ // 돌출 상자 아래 LED 간접조명(렌더)
+    const led=new THREE.Mesh(new THREE.BoxGeometry(z.w*0.92,0.006,z.d*0.92),new THREE.MeshBasicMaterial({color:0xffe2a8})); led.position.copy(P(cx,cy,cz-H/2-0.003)); group.add(led);
+    const gl=new THREE.Mesh(new THREE.BoxGeometry(z.w*1.05,0.12,z.d*1.05),new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.28,depthWrite:false})); gl.position.copy(P(cx,cy,cz-H/2-0.065)); group.add(gl); }
   return plate;
 }
 function addPerson(group,z,level){ // 사람: lying 베드에 누워 시술받는 손님(이불을 덮고 머리는 머리맡 쪽), sit 머리맡 의자에 앉은 관리사
@@ -615,11 +620,18 @@ const signGroup=new THREE.Group();
   // 1) 관리실 문 이름표(문짝 눈높이) + 문 위 돌출 사인(복도 멀리서도 방 번호가 보인다)
   [[1,2.87,13.68,'S'],[2,8.39,13.68,'S'],[3,13.79,13.68,'S'],[4,13.79,7.48,'N']].forEach(([r,x,y,f])=>{
     const o=f==='S'?-1:1;
-    S('문 이름 스카시','scasiOak',f,x,y+o*0.015,0.62,0.2,1.5,[['CARE ROOM '+r,0.5],['관리실 '+r,0.3]],{d:`관리실 ${r} 우드 문짝 눈높이(1.5m)에 판 없이 글자만 붙이는 스카시(입체 글자) 한 줄, 62 × 14cm. 2026-12-08: VIP ROOM에서 CARE ROOM으로 바꾸고, 서울과 같게 아래에 한글 '관리실 n'을 작게 넣었다(사용자). 어두운 우드에 맞춰 무광 골드.`});
-    S('돌출 사인','way','E',x+0.62,y+o*0.19,0.36,0.24,2.15,[['ROOM',0.26],[String(r),0.55]],{back:[['ROOM',0.26],[String(r),0.55]],d:`관리실 ${r} 문 옆 위쪽 돌출 사인(양면). 복도 양 끝에서 방 번호가 보인다.`});
+    const N='0'+r;   // 2026-12-08 사용자 렌더: 문짝에 금색 세리프 번호 '03' + 아래 작은 CARE ROOM, 문 옆 위에 짙은 우드 돌출 상자(아래 LED)
+    S('문 번호 스카시','doorNum',f,x,y+o*0.04,0.34,0.24,1.58,[[N,0.62],['CARE ROOM',0.13,0,0.35]],{d:`관리실 ${r} 월넛 문짝 위쪽(1.58~1.82m)에 판 없이 붙이는 무광 골드 스카시. 세리프 숫자 ${N}(높이 약 10cm) 아래에 자간 넓은 CARE ROOM(약 2cm).`});
+    S('돌출 사인','blade','E',x+0.62,y+o*0.19,0.3,0.34,2.23,[[N,0.55]],{T:0.06,back:[[N,0.55]],d:`관리실 ${r} 문 옆 위쪽 돌출 상자(양면, 30 × 34 × 6cm, 짙은 우드에 세리프 번호 ${N}, 아래에 LED 간접조명). 복도 양 끝에서 방 번호가 보인다.`});
   });
   // 유리 레터링(2026-12-07): 관리실마다 문 옆 유리 한 장, 그라데이션 시트지 위 눈높이(1.5m)에 무광 블랙 컷팅 글자 한 줄
-  GLASS_WALLS.forEach(W=>{ const [x1,x2]=W.segs[1]; S('유리 레터링','film',W.inn>0?'S':'N',(x1+x2)/2,W.y-W.inn*0.045,1.0,0.045,1.18,[['TOMATOK VIP - PRIVATE CARE ROOM',0.72]],{d:`관리실 ${W.r} 유리벽 레터링. 그라데이션 시트지 겉(복도 쪽)에 무광 블랙 컷팅 시트 한 줄, 글자 높이 약 3cm, 바닥에서 1.5m. 뒤가 흰 시트지와 흰 쉬폰 커튼이라 골드보다 블랙이 읽힌다.`}); });
+  // 2026-12-08 사용자 렌더: 문 양옆 유리에 나눠서 왼쪽 TOMATOK VIP LOUNGE · 오른쪽 PRIVATE CARE ROOM(세리프 대문자, 자간 넓게, 짙은 브라운), 시트지 한가운데 1.2m
+  GLASS_WALLS.forEach(W=>{ const segs=W.inn>0?W.segs:[W.segs[1],W.segs[0]];   // 복도에서 볼 때 왼쪽이 먼저
+    [['TOMATOK VIP LOUNGE',segs[0]],['PRIVATE CARE ROOM',segs[1]]].forEach(([s,[x1,x2]])=>S('유리 레터링','filmSerif',W.inn>0?'S':'N',(x1+x2)/2,W.y-W.inn*0.045,1.15,0.052,1.174,[[s,0.62,0,0.45]],
+      {d:`관리실 ${W.r} 유리벽 레터링 '${s}'. 그라데이션 시트지 겉(복도 쪽)에 짙은 브라운 컷팅 시트, 세리프 대문자에 자간 넓게, 글자 높이 약 3cm, 시트지 한가운데(1.2m).`})); });
+  // 유리 프레임(렌더): 유리 한 장마다 가는 브론즈 틀(위·아래·양 끝 3cm)
+  GLASS_WALLS.forEach(W=>W.segs.forEach(([x1,x2])=>{ const y0=W.y-0.04, fz=(n,x,w,h,z0)=>Zs.push({n,g:'furn',st:'draft',s:'',nolabel:true,x,y:y0,w,d:0.08,h,z0,c:0xA8875A,t:`관리실 ${W.r} 유리벽 브론즈 프레임(3cm).`});
+    fz('유리 프레임',x1,x2-x1,0.03,0); fz('유리 프레임',x1,x2-x1,0.03,2.57); fz('유리 프레임',x1,0.03,2.6,0); fz('유리 프레임',x2-0.03,0.03,2.6,0); }));
   // 2) 길 안내(천장 걸이)
   S('입구 안내 사인','way','S',8.3,7.7,2.2,0.3,2.2,[['←  POWDER ROOM        ↑  CARE ROOM 1 · 2 · 3        CAFETERIA · ROOM 4  →',0.34]],
     {back:[['EXIT  ·  엘리베이터  ·  화장실',0.36]],label:1,d:'자동문으로 들어와 바로 위에 보이는 천장 걸이 안내(2.2 × 0.3m, 양면). 파우더룸 벽(x 7.05)에 걸리지 않게 벽 동쪽에서 시작한다. 가장 먼저 필요한 안내판.'});
@@ -679,7 +691,7 @@ const signGroup=new THREE.Group();
     // 기둥 벽등은 뺐다(2026-12-08 렌더 시안)
   });
   L.forEach(q=>{
-    const ax=q.face==='S'||q.face==='N', T=0.03;
+    const ax=q.face==='S'||q.face==='N', T=q.T||0.03;
     Zs.push({n:q.n, s:q.kind==='pop'||q.kind==='frame'?'POP·액자 자리':'사인', g:'furn', st:'draft', nolabel:!q.label, t:'사인 계획(가안). '+q.d,
       x:ax?q.x-q.W/2:q.x-T/2, y:ax?q.y-T/2:q.y-q.W/2, w:ax?q.W:T, d:ax?T:q.W, h:q.H, z0:q.z0, sign:{kind:q.kind,face:q.face,lines:q.lines,back:q.back}});
   });
