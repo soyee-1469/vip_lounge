@@ -174,6 +174,13 @@ export function Viewer({ planMarkup, views }: Props) {
               >
                 3D 도면 보기
               </a>
+              <a
+                href="/download/sign-list.xlsx"
+                download="토마톡_사인_제작목록.xlsx"
+                className="rounded-md border border-ink bg-panel px-3 py-1.5 font-medium"
+              >
+                사인 제작 목록 받기 (엑셀)
+              </a>
               <span className="ml-2 text-muted">동선 표시</span>
               {flows.map((item) => (
                 <button

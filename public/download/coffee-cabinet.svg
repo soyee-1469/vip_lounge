@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1140" viewBox="0 0 1640 1140">
+<rect width="1640" height="1140" fill="#ffffff"/>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8a8178" stroke-width="1.2"/></pattern></defs>
+<text x="40.0" y="46.0" font-size="26" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">서울 라운지 커피장 제작도</text>
+<text x="40.0" y="74.0" font-size="14" text-anchor="start" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">단위 mm · 천장 2,400 기준 · 2026-12-09 · 현장 실측 후 확정</text>
+<text x="295.0" y="116.0" font-size="17" text-anchor="middle" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">① 정면도 (통로 쪽에서 봄)</text>
+<line x1="90" y1="870.0" x2="500.0" y2="870.0" stroke="#2b2622" stroke-width="2.4"/>
+<line x1="90" y1="150.0" x2="500.0" y2="150.0" stroke="#8a8178" stroke-width="1" stroke-dasharray="10 5"/>
+<text x="504.0" y="154.0" font-size="12" text-anchor="start" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">천장</text>
+<rect x="130.0" y="150.0" width="180.0" height="450.0" fill="#c9c2b6" stroke="#2b2622" stroke-width="1.6" />
+<text x="220.0" y="225.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a433c" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">기둥 마감판 (두께 20)</text>
+<rect x="151.0" y="385.5" width="138.0" height="39.0" fill="#3a2a20" stroke="#2b2622" stroke-width="0.9" />
+<text x="220.0" y="409.0" font-size="12" text-anchor="middle" font-weight="700" fill="#d9b46a" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">COFFEE &amp; TEA</text>
+<rect x="310.0" y="150.0" width="150.0" height="180.0" fill="#efe9df" stroke="#2b2622" stroke-width="1.6" />
+<text x="385.0" y="240.0" font-size="14" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">상부장</text>
+<text x="385.0" y="258.0" font-size="12" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">문 1짝</text>
+<circle cx="322.0" cy="312.0" r="2.5" fill="#2b2622"/>
+<rect x="310.0" y="330.0" width="150.0" height="270.0" fill="#d8b48a" stroke="#2b2622" stroke-width="1.6" />
+<text x="385.0" y="345.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">머신 니치 (뒤판 우드)</text>
+<rect x="334.0" y="420.0" width="102.0" height="180.0" fill="none" stroke="#6b6259" stroke-width="1" stroke-dasharray="6 4" />
+<text x="385.0" y="510.0" font-size="12" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">커피머신</text>
+<text x="385.0" y="526.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">폭 약 340</text>
+<rect x="442.0" y="531.0" width="10" height="14" fill="#fff" stroke="#2b2622"/>
+<text x="447.0" y="525.0" font-size="10" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">콘센트</text>
+<rect x="130.0" y="600.0" width="330.0" height="9.0" fill="#fbf8f2" stroke="#2b2622" stroke-width="1.6" />
+<rect x="130.0" y="609.0" width="180.0" height="231.0" fill="#efe9df" stroke="#2b2622" stroke-width="1.6" />
+<rect x="310.0" y="609.0" width="150.0" height="231.0" fill="#efe9df" stroke="#2b2622" stroke-width="1.6" />
+<line x1="298.0" y1="624.0" x2="298.0" y2="660.0" stroke="#2b2622" stroke-width="2.4"/>
+<line x1="322.0" y1="624.0" x2="322.0" y2="660.0" stroke="#2b2622" stroke-width="2.4"/>
+<text x="220.0" y="729.0" font-size="14" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">하부장</text>
+<text x="220.0" y="747.0" font-size="12" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">문 1짝 · 깊이 300</text>
+<text x="385.0" y="729.0" font-size="14" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">하부장</text>
+<text x="385.0" y="747.0" font-size="12" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">문 1짝 · 깊이 900</text>
+<rect x="133.0" y="840.0" width="324.0" height="30.0" fill="#b9ad9c" stroke="#2b2622" stroke-width="0.9" />
+<line x1="130.0" y1="138.0" x2="310.0" y2="138.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="130.0" y1="132.0" x2="130.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="126.0" y1="142.0" x2="134.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="310.0" y1="132.0" x2="310.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="306.0" y1="142.0" x2="314.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="220.0" y="133.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600 (기둥 앞)</text>
+<line x1="310.0" y1="138.0" x2="460.0" y2="138.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="310.0" y1="132.0" x2="310.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="306.0" y1="142.0" x2="314.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="460.0" y1="132.0" x2="460.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="456.0" y1="142.0" x2="464.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="385.0" y="133.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">500</text>
+<line x1="130.0" y1="904.0" x2="460.0" y2="904.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="130.0" y1="898.0" x2="130.0" y2="910.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="126.0" y1="908.0" x2="134.0" y2="900.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="460.0" y1="898.0" x2="460.0" y2="910.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="456.0" y1="908.0" x2="464.0" y2="900.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="295.0" y="929.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">1,100</text>
+<line x1="486.0" y1="840.0" x2="486.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="480.0" y1="840.0" x2="492.0" y2="840.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="844.0" x2="490.0" y2="836.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="480.0" y1="870.0" x2="492.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="874.0" x2="490.0" y2="866.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="492.0" y="859.0" font-size="12" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">100 걸레받이</text>
+<line x1="486.0" y1="609.0" x2="486.0" y2="840.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="480.0" y1="609.0" x2="492.0" y2="609.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="613.0" x2="490.0" y2="605.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="480.0" y1="840.0" x2="492.0" y2="840.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="844.0" x2="490.0" y2="836.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="492.0" y="728.5" font-size="12" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">770</text>
+<line x1="542.0" y1="600.0" x2="542.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="536.0" y1="600.0" x2="548.0" y2="600.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="538.0" y1="604.0" x2="546.0" y2="596.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="536.0" y1="870.0" x2="548.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="538.0" y1="874.0" x2="546.0" y2="866.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="548.0" y="739.0" font-size="12" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">900 상판 높이</text>
+<line x1="486.0" y1="330.0" x2="486.0" y2="600.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="480.0" y1="330.0" x2="492.0" y2="330.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="334.0" x2="490.0" y2="326.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="480.0" y1="600.0" x2="492.0" y2="600.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="604.0" x2="490.0" y2="596.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="492.0" y="469.0" font-size="12" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">900 니치</text>
+<line x1="486.0" y1="150.0" x2="486.0" y2="330.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="480.0" y1="150.0" x2="492.0" y2="150.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="154.0" x2="490.0" y2="146.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="480.0" y1="330.0" x2="492.0" y2="330.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="482.0" y1="334.0" x2="490.0" y2="326.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="492.0" y="244.0" font-size="12" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600 상부장</text>
+<line x1="104.0" y1="405.0" x2="104.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="98.0" y1="405.0" x2="110.0" y2="405.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="100.0" y1="409.0" x2="108.0" y2="401.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="98.0" y1="870.0" x2="110.0" y2="870.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="100.0" y1="874.0" x2="108.0" y2="866.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="98.0" y="641.5" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">1,550 사인 가운데</text>
+<text x="855.0" y="116.0" font-size="17" text-anchor="middle" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">② 단면도 A-A (깊이)</text>
+<line x1="702.0" y1="870.0" x2="1020.0" y2="870.0" stroke="#2b2622" stroke-width="2.4"/>
+<line x1="702.0" y1="150.0" x2="1020.0" y2="150.0" stroke="#8a8178" stroke-width="1" stroke-dasharray="10 5"/>
+<rect x="720.0" y="570.0" width="90.0" height="39.0" fill="url(#hatch)" stroke="#2b2622" stroke-width="0.9" />
+<rect x="720.0" y="150.0" width="90.0" height="420.0" fill="#f3e6d2" stroke="#2b2622" stroke-width="0.9" />
+<line x1="720.0" y1="429.0" x2="810.0" y2="429.0" stroke="#8a6a3f" stroke-width="1"/>
+<line x1="720.0" y1="288.0" x2="810.0" y2="288.0" stroke="#8a6a3f" stroke-width="1"/>
+<text x="765.0" y="354.0" font-size="12" text-anchor="middle" font-weight="600" fill="#8a6a3f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">수납장</text>
+<text x="765.0" y="370.0" font-size="11" text-anchor="middle" font-weight="400" fill="#8a6a3f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">부직포 양말</text>
+<text x="765.0" y="386.0" font-size="11" text-anchor="middle" font-weight="400" fill="#8a6a3f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">← 쪽에서 엶</text>
+<line x1="687.0" y1="150.0" x2="687.0" y2="570.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="681.0" y1="150.0" x2="693.0" y2="150.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="683.0" y1="154.0" x2="691.0" y2="146.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="681.0" y1="570.0" x2="693.0" y2="570.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="683.0" y1="574.0" x2="691.0" y2="566.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="681.0" y="364.0" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">1,400</text>
+<rect x="810.0" y="150.0" width="96.0" height="180.0" fill="#efe9df" stroke="#2b2622" stroke-width="1.6" />
+<text x="858.0" y="244.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">상부장</text>
+<rect x="810.0" y="330.0" width="6.0" height="270.0" fill="#d8b48a" stroke="#2b2622" stroke-width="0.9" />
+<rect x="819.0" y="420.0" width="120.0" height="180.0" fill="none" stroke="#6b6259" stroke-width="1" stroke-dasharray="6 4" />
+<text x="879.0" y="510.0" font-size="12" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">머신</text>
+<rect x="810.0" y="600.0" width="180.0" height="9.0" fill="#fbf8f2" stroke="#2b2622" stroke-width="1.6" />
+<rect x="720.0" y="609.0" width="270.0" height="231.0" fill="#efe9df" stroke="#2b2622" stroke-width="1.6" />
+<line x1="720.0" y1="726.0" x2="990.0" y2="726.0" stroke="#2b2622" stroke-width="1"/>
+<rect x="720.0" y="840.0" width="252.0" height="30.0" fill="#b9ad9c" stroke="#2b2622" stroke-width="0.9" />
+<text x="855.0" y="666.0" font-size="13" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">하부장 (깊이 900)</text>
+<text x="855.0" y="682.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">문 1짝 · 선반 1단 · 종이컵 줄</text>
+<line x1="900.0" y1="144.0" x2="900.0" y2="876.0" stroke="#c8553d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="904.0" y="892.0" font-size="11" text-anchor="start" font-weight="400" fill="#c8553d" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">기둥 동쪽 면</text>
+<text x="1005.0" y="510.0" font-size="13" text-anchor="start" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">통로 →</text>
+<line x1="720.0" y1="138.0" x2="810.0" y2="138.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="720.0" y1="132.0" x2="720.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="716.0" y1="142.0" x2="724.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="810.0" y1="132.0" x2="810.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="806.0" y1="142.0" x2="814.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="765.0" y="133.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">300</text>
+<line x1="810.0" y1="138.0" x2="906.0" y2="138.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="810.0" y1="132.0" x2="810.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="806.0" y1="142.0" x2="814.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="906.0" y1="132.0" x2="906.0" y2="144.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="902.0" y1="142.0" x2="910.0" y2="134.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="858.0" y="133.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">320</text>
+<line x1="810.0" y1="920.0" x2="990.0" y2="920.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="810.0" y1="914.0" x2="810.0" y2="926.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="806.0" y1="924.0" x2="814.0" y2="916.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="990.0" y1="914.0" x2="990.0" y2="926.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="986.0" y1="924.0" x2="994.0" y2="916.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="900.0" y="915.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600 니치 깊이</text>
+<line x1="720.0" y1="950.0" x2="990.0" y2="950.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="720.0" y1="944.0" x2="720.0" y2="956.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="716.0" y1="954.0" x2="724.0" y2="946.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="990.0" y1="944.0" x2="990.0" y2="956.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="986.0" y1="954.0" x2="994.0" y2="946.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="855.0" y="975.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">900 오른쪽 하부장 깊이</text>
+<line x1="972.0" y1="859.0" x2="990.0" y2="859.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="972.0" y1="853.0" x2="972.0" y2="865.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="968.0" y1="863.0" x2="976.0" y2="855.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="990.0" y1="853.0" x2="990.0" y2="865.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="986.0" y1="863.0" x2="994.0" y2="855.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="981.0" y="854.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">60</text>
+<text x="1265.0" y="116.0" font-size="17" text-anchor="middle" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">③ 평면도 (위에서 봄)</text>
+<rect x="1070.0" y="158.0" width="390.0" height="12.0" fill="#dff1f7" stroke="#7fb2c4"/>
+<text x="1265.0" y="152.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4c7f91" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">관리 1 유리벽</text>
+<rect x="1130.0" y="335.0" width="180.0" height="180.0" fill="url(#hatch)" stroke="#2b2622" stroke-width="1.6" />
+<text x="1220.0" y="431.0" font-size="14" text-anchor="middle" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">기둥</text>
+<text x="1220.0" y="447.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a433c" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600 × 600</text>
+<rect x="1130.0" y="185.0" width="90.0" height="150.0" fill="url(#hatch)" stroke="#2b2622" stroke-width="0.9" />
+<rect x="1220.0" y="185.0" width="180.0" height="150.0" fill="#fbf8f2" stroke="#2b2622" stroke-width="1.6" />
+<path d="M1310.0 335.0 H1400.0 V485.0 A30.0 30.0 0 0 1 1370.0 515.0 H1310.0 Z" fill="#fbf8f2" stroke="#2b2622" stroke-width="1.6"/>
+<rect x="1220.0" y="185.0" width="96.0" height="150.0" fill="none" stroke="#6b6259" stroke-width="1" stroke-dasharray="6 4" />
+<text x="1268.0" y="260.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">상부장(위)</text>
+<text x="1175.0" y="221.0" font-size="11" text-anchor="middle" font-weight="600" fill="#8a6a3f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">양말 수납(위)</text>
+<text x="1175.0" y="236.0" font-size="10" text-anchor="middle" font-weight="400" fill="#8a6a3f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">← 서쪽에서 엶</text>
+<text x="1358.0" y="269.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">니치</text>
+<text x="1355.0" y="431.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">상판</text>
+<text x="1411.5" y="494.0" font-size="11" text-anchor="start" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">R100</text>
+<line x1="1430.0" y1="350.0" x2="1409.0" y2="350.0" stroke="#2b2622" stroke-width="1.4" marker-end="url(#ar)"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#2b2622"/></marker></defs>
+<text x="1434.0" y="354.0" font-size="11" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">정면도</text>
+<line x1="1100.0" y1="260.0" x2="1430.0" y2="260.0" stroke="#c8553d" stroke-width="1" stroke-dasharray="8 4 2 4"/>
+<text x="1436.0" y="265.0" font-size="14" text-anchor="start" font-weight="700" fill="#c8553d" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">A</text>
+<line x1="1130.0" y1="549.0" x2="1220.0" y2="549.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1130.0" y1="543.0" x2="1130.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1126.0" y1="553.0" x2="1134.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1220.0" y1="543.0" x2="1220.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1216.0" y1="553.0" x2="1224.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1175.0" y="544.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">300</text>
+<line x1="1220.0" y1="549.0" x2="1310.0" y2="549.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1220.0" y1="543.0" x2="1220.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1216.0" y1="553.0" x2="1224.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1310.0" y1="543.0" x2="1310.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1306.0" y1="553.0" x2="1314.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1265.0" y="544.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">300</text>
+<line x1="1310.0" y1="549.0" x2="1400.0" y2="549.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1310.0" y1="543.0" x2="1310.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1306.0" y1="553.0" x2="1314.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1400.0" y1="543.0" x2="1400.0" y2="555.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1396.0" y1="553.0" x2="1404.0" y2="545.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1355.0" y="544.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">300</text>
+<line x1="1130.0" y1="579.0" x2="1400.0" y2="579.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1130.0" y1="573.0" x2="1130.0" y2="585.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1126.0" y1="583.0" x2="1134.0" y2="575.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1400.0" y1="573.0" x2="1400.0" y2="585.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1396.0" y1="583.0" x2="1404.0" y2="575.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1265.0" y="574.0" font-size="12" text-anchor="middle" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">900 (기둥 서쪽 면 ~ 상판 앞선)</text>
+<line x1="1118.0" y1="170.0" x2="1118.0" y2="185.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1112.0" y1="170.0" x2="1124.0" y2="170.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="174.0" x2="1122.0" y2="166.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1112.0" y1="185.0" x2="1124.0" y2="185.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="189.0" x2="1122.0" y2="181.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1112.0" y="181.5" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">50</text>
+<line x1="1118.0" y1="185.0" x2="1118.0" y2="335.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1112.0" y1="185.0" x2="1124.0" y2="185.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="189.0" x2="1122.0" y2="181.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1112.0" y1="335.0" x2="1124.0" y2="335.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="339.0" x2="1122.0" y2="331.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1112.0" y="264.0" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">500</text>
+<line x1="1118.0" y1="335.0" x2="1118.0" y2="515.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1112.0" y1="335.0" x2="1124.0" y2="335.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="339.0" x2="1122.0" y2="331.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<line x1="1112.0" y1="515.0" x2="1124.0" y2="515.0" stroke="#2f6b4f" stroke-width="0.9"/>
+<line x1="1114.0" y1="519.0" x2="1122.0" y2="511.0" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="1112.0" y="429.0" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600</text>
+<rect x="1100.0" y="620.0" width="500.0" height="490.0" fill="#faf7f1" stroke="#c9c2b6" stroke-width="1" />
+<text x="1120.0" y="652.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">마감·재질</text>
+<text x="1120.0" y="678.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 문·몸통: 베이지 무광 도장 (참고 사진)</text>
+<text x="1120.0" y="704.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 상판: 인조대리석 또는 세라믹 30T, 남쪽 앞 모서리 R100</text>
+<text x="1120.0" y="730.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 니치 뒤판: 우드</text>
+<text x="1120.0" y="756.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 기둥 동쪽 면: 상판 위~천장 마감판 20T</text>
+<text x="1120.0" y="782.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 기둥 남쪽(홀)·서쪽(발마사지) 면: 바닥~천장 마감판만, 비워 둠</text>
+<text x="1120.0" y="816.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">설비</text>
+<text x="1120.0" y="842.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 니치 안 콘센트 2구 (높이 약 1,100)</text>
+<text x="1120.0" y="868.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 머신 자리 아래 칸막이판으로 받침 (머신 약 20kg)</text>
+<text x="1120.0" y="902.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">현장 실측 후 확정</text>
+<text x="1120.0" y="928.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 기둥 ~ 유리벽 실제 폭 (도면 550, 장 500)</text>
+<text x="1120.0" y="954.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 천장 높이 (도면 2,400)</text>
+<text x="1120.0" y="980.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 커피머신 기종 크기 → 니치 높이·깊이 조정</text>
+<text x="1120.0" y="1014.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">니치 뒤 수납장 (발마사지 쪽에서 엶)</text>
+<text x="1120.0" y="1040.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 폭 500 × 깊이 300 × 높이 1,400 (바닥에서 1,000~2,400)</text>
+<text x="1120.0" y="1066.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 양문 2짝(각 250), 선반 2단, 부직포 양말 보관</text>
+<text x="1120.0" y="1092.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 아래는 통로 쪽 하부장이 깊이 900으로 뒤까지 들어옴 (문 1짝, 선반 1단)</text>
+</svg>

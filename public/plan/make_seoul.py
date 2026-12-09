@@ -241,7 +241,7 @@ def bed_set(bx, by, aisle, head, gap, busy=True, side_seat=False, ext=None, curt
     bx, by: 베드 왼쪽 위. aisle: 세로 커튼을 치는 쪽(+1 동, -1 서). 보통 옆 베드 쪽이지만, 문이 옆에 있으면 문 쪽에 친다. head: 머리 쪽(-1 북, +1 남). gap: 두 베드 사이 간격.
     busy: 관리 중이면 커튼을 펼치고 손님·관리사를 둔다. 아니면 커튼을 레일 끝으로 젖히고 사람이 없다(대전과 같은 규칙).
     side_seat: 머리맡이 좁은 방(관리 2)은 관리사가 베드 바깥쪽 옆, 머리 가까이에 앉는다.
-    2026-12-07: 커튼은 가운데만 막는다 — 발치 커튼을 없애고 세로 한 장만. 2인실은 두 베드 사이 한가운데 한 장(mid=True인 베드가 그리고, 옆 베드는 curtain=False), 1인실은 베드 옆(문 쪽) 한 장.
+    2026-12-07: 커튼은 가운데만 막는다 — 발치 커튼을 없애고 세로 한 장만. 2인실은 두 베드 사이 한가운데 한 장(mid=True인 베드가 그리고, 옆 베드는 curtain=False), 1인실은 커튼 없음(2026-12-09).
     drawn: 커튼을 친 상태를 따로 정한다(2인실은 한 베드만 관리 중이어도 친다)."""
     out = -aisle                                                     # 바깥쪽 방향
     off = gap / 2 if mid else min(0.12, gap / 2 - 0.03)
@@ -561,15 +561,15 @@ def r1_beds():   # 세로 베드용 함수에 (y, x)로 넘겨 그린다. transp
         bed_set(Y1 + 0.45 + 1.65 * k, 0.55, aisle, -1, 0.9, curtain=k == 0, mid=True)   # 두 베드 관리 중. 커튼은 베드 사이 가운데 한 장
     sink(Y1 + 0.45 + 0.75 + 0.45, 0.08, 1)                    # 세면대는 두 베드 사이 머리맡(서쪽) 벽
 transposed(r1_beds)
-# 관리 1 탈의 칸(2026-12-07): 대전처럼 손님마다 모서리 탈의 칸 1개(0.95 × 0.87m, ㄱ자 레일 커튼)를 따로 쓴다. 옷걸이도 칸마다 1개
+# 관리 1 탈의 칸(2026-12-07, 12-09 1개로 줄임): 모서리 탈의 칸(0.95 × 0.87m, ㄱ자 레일 커튼)를 따로 쓴다. 옷걸이도 칸마다 1개
 # 북동쪽 구석은 린넨창고 문 앞이라 못 쓴다. 칸 A는 남서쪽 모서리, 칸 B는 남쪽 벽과 문 쪽 옷걸이 뒷판이 만드는 모서리. 두 칸 사이 0.5m를 띄워 커튼도 따로다
 # 수건은 바로 붙은 린넨창고에서 꺼낸다(수건장 없음)
-hanger(0.1, Y2 - 0.8, 'E')                                            # 칸 A: 서쪽 벽에 옷걸이
-booth_round(0.1, Y2 - 0.05, 0.95, -90, 0)
-hanger(2.2, Y2 - 0.8, 'W')                                            # 칸 B: 문 쪽에 등을 지고 선 옷걸이(뒷판이 문 쪽 시선을 막는다)
-booth_round(2.5, Y2 - 0.05, 0.95, -90, -180, False)
-for hx in (0.72, 1.88):
-    text(hx, Y2 - 0.4, '탈의', 0.15)
+# 2026-12-09 사용자: 베드 2대 방은 탈의 칸 하나에 옷걸이 + 가방 칸 세트 2개. 남서 모서리를 끼고 서쪽 벽과 남쪽 벽에 하나씩, 커튼 반지름 1.0m
+hanger(0.1, Y2 - 0.95, 'E')                                           # 세트 1: 서쪽 벽
+hanger(0.4, Y2 - 0.35, 'N')                                           # 세트 2: 남쪽 벽
+booth_round(0.1, Y2 - 0.05, 1.0, -90, 0)
+# 2026-12-09 사용자: 관리실마다 탈의 칸은 1개. 문(동쪽)에서 먼 칸 A만 남기고 칸 B와 그 옷걸이를 뺐다
+text(0.8, Y2 - 0.6, '탈의', 0.15)
 # 관리 2: 베드 2대(머리 북쪽), 사이 1.0m. 3대는 너무 좁아 2대로 줄였다(2026-12-03)
 for k in range(2):
     bed(CORE_X + 1.75 + 1.75 * k, WC_Y + 0.25)
@@ -577,22 +577,23 @@ sink(CORE_X + 3.0, WC_Y + 0.08, 1)
 # 관리 2(2026-12-04): 문이 동쪽 끝에 있어서, 두 베드 모두 세로 커튼을 문 쪽(동)에 친다. 열린 쪽이 문을 보지 않는다. 베드 사이는 서쪽 베드의 커튼이 가른다
 bed_set(CORE_X + 3.5, WC_Y + 0.25, 1, -1, 1.0, True, True, 0.88, curtain=False)      # 한 베드만 관리 중. 머리맡이 0.25m라 관리사는 옆에 앉는다
 bed_set(CORE_X + 1.75, WC_Y + 0.25, 1, -1, 1.0, False, True, mid=True, drawn=True)   # 베드 사이 가운데 커튼 한 장
-# 관리 2 탈의 칸(2026-12-07): 대전처럼 손님마다 모서리 탈의 칸 1개(0.95 × 0.95m, ㄱ자 레일 커튼). 옷걸이도 칸마다 1개
+# 관리 2 탈의 칸(2026-12-07, 12-09 다시 2칸): 모서리 탈의 칸(0.95 × 0.95m, ㄱ자 레일 커튼). 옷걸이도 칸마다 1개
 # 동쪽 베드는 북동쪽 모서리(문으로 들어와 바로 앞), 서쪽 베드는 북서쪽 모서리(그 베드의 열린 쪽). 방의 양 끝이라 서로 안 보인다
 T2 = WC_Y + 0.08
+# 2026-12-09 사용자(3D 캡처에 표시): 북서쪽 칸 맞은편 북동쪽 모서리(문으로 들어와 바로 앞)에도 탈의 칸을 하나 더 둔다. 베드마다 1칸, 칸마다 옷걸이 + 가방 칸 1세트
 hanger(EAST - 0.42, T2 + 0.1, 'W')                                    # 북동: 동쪽 벽에 옷걸이
 booth_round(EAST - 0.12, T2, 0.95, 180, 90)
 text(EAST - 0.72, T2 + 0.6, '탈의', 0.15)
-hanger(CORE_X + 0.2, T2, 'S')                                         # 북서: 북쪽 벽에 옷걸이(서쪽은 유리벽이라 비운다)
+hanger(CORE_X + 0.2, T2, 'S')                                         # 북서: 북쪽 벽에 옷걸이 1세트(서쪽은 유리벽이라 비운다)
 booth_round(CORE_X + 0.05, T2, 0.95, 0, 90, False)
 text(CORE_X + 0.52, T2 + 0.72, '탈의', 0.15)
 towel(CORE_X + 0.05, WC_Y + 1.25, 0.3, 0.9)                           # 수건장: 서쪽 유리벽 앞, 탈의 칸 남쪽
-# 관리 3, 4(2026-12-04): 베드 1대씩(머리 남쪽). 문이 북서쪽이라 베드는 동쪽으로 붙이고, 세로 커튼은 문 쪽(서)에 친다
+# 관리 3, 4(2026-12-04): 베드 1대씩(머리 남쪽). 문이 북서쪽이라 베드는 동쪽으로 붙인다. 2026-12-09 사용자: 베드 1대인 방은 베드 옆 커튼(가림막)을 없앤다
 for name, x0, w in BX[1:]:
     bx = x0 + w - 0.75 - 0.6                                           # 동쪽 벽에서 0.6m(기기 자리)
     bed(bx, Y4 - 2.45, True, 1)                                        # 머리맡 0.55m에 관리사가 앉는다
     sink(x0 + (bx - x0) / 2, Y4 - 0.02, -1)                            # 세면대는 베드 서쪽 머리맡 벽
-    bed_set(bx, Y4 - 2.45, -1, 1, 1.0, name == '관리 4', False, 0.6)   # 관리 3은 비어 있고 관리 4는 관리 중
+    bed_set(bx, Y4 - 2.45, -1, 1, 1.0, name == '관리 4', False, 0.6, curtain=False)   # 관리 3은 비어 있고 관리 4는 관리 중. 커튼 없음
     # 탈의 칸(2026-12-07 사용자 스케치): 남서쪽 모서리(세면대 옆)에 반지름 1.05m 둥근 레일 커튼. 서쪽 벽에 벽 일체형 옷걸이. 세면대가 칸 안에 들어온다
     # 문에서 가장 먼 안쪽 구석이라 문을 열어도 안 보인다. 갈아입을 때만 치고 평소에는 벽 쪽으로 젖혀 둔다. 수건장은 서쪽 벽 가운데
     hanger(x0, Y4 - 0.95, 'E')
@@ -630,36 +631,47 @@ for k in range(3):
     BOX3.append(dict(foot=1, x=fx + 0.2, y=fy + 0.2, w=0, d=0, h=0.22, z=0, c='#ededea'))       # 발마사지기(2026-12-08 사용자 사진): 흰 둥근 몸체 + 짙은 회색 발 패드 2개
 text(0.95, Y2 + 1.25, '의자 3 · 발 마사지', 0.16)
 # 화분은 뺐다(2026-12-04). 그 자리(의자와 기둥 사이 0.26m)에 넣었던 인출식 수납장도 뺐다(2026-12-04: 자리가 거기가 아니다). 비워 둔다
-# 커피 진열장(2026-12-03): 기둥 뒤(기둥과 관리 1 유리벽 사이 0.55m)를 막고, 기둥 오른쪽에 통로를 보는 붙박이 진열장을 넣는다
-# 진열장 폭 1.1m(기둥 앞면과 한 줄) × 깊이 0.6m, 아래는 수납장 + 머신 올리는 상판, 위는 오픈형(뒤판만, 2026-12-07)
-CF_X, CF_Y, CF_W, CF_D = COL[0] + COL[1], Y2 + 0.05, 0.6, COL_Y + COL[1] - Y2 - 0.05
-a(f'<rect x="{COL[0]}" y="{CF_Y:.2f}" width="{COL[1]}" height="{COL_Y - CF_Y:.2f}" fill="#d9d0c2" stroke="#8a8178" stroke-width="0.03"/>')
-BOX3.append(dict(x=COL[0], y=CF_Y, w=COL[1], d=COL_Y - CF_Y, h=WALL_H, z=0, c='#d9d0c2'))           # 기둥 뒤(겉은 막고 안은 수납)
-H3 = 0.9
-rect(CF_X, CF_Y, CF_W, CF_D, FUR, 'rx="0.03"')
-H3 = None
-a(f'<rect x="{CF_X + 0.14:.2f}" y="{CF_Y + 0.15:.2f}" width="0.34" height="0.36" rx="0.04" fill="#3a3632"/>')
-BOX3.append(dict(x=CF_X + 0.14, y=CF_Y + 0.15, w=0.34, d=0.36, h=0.42, z=0.9, c='#2b2622'))        # 커피머신
-BOX3.append(dict(x=CF_X + 0.16, y=CF_Y + 0.58, w=0.3, d=0.22, h=0.4, z=0.9, c='#f4f4f2'))         # 냉온정수기
-BOX3.append(dict(x=CF_X + 0.42, y=CF_Y + 0.66, w=0.05, d=0.06, h=0.05, z=1.0, c='#8e979c'))      # 출수구
-BOX3.append(dict(x=CF_X + 0.25, y=CF_Y + 0.88, w=0.2, d=0.14, h=0.12, z=0.9, c='#ffffff'))          # 컵
-BOX3.append(dict(x=CF_X, y=CF_Y, w=0.03, d=CF_D, h=2.1, z=0, c='#c8a47e'))                         # 뒤판(우드). 2026-12-07: 머신 위는 선반·옆판·윗판 없이 오픈형, 뒤만 판으로 막는다
-# 기둥 뒤 수납(2026-12-07 사용자 제안): 기둥과 관리 1 유리벽 사이 0.6 × 0.5m를 커피존 수납함으로 쓴다. 커피존 쪽에서 위·아래 문을 열어 넣는다
-# 위: 뒤판에 낸 문(바닥에서 1.35~2.05m, 머신·정수기보다 높아서 걸리지 않는다). 아래: 반대편(서쪽 면)에서 여는 잠금 수납(아래 참조)
-ST_D = COL_Y - CF_Y                                                                                 # 수납 폭 0.5m
-a(f'<rect x="{COL[0] + 0.04:.2f}" y="{CF_Y + 0.04:.2f}" width="{COL[1] - 0.06:.2f}" height="{ST_D - 0.08:.2f}" fill="#f3e6d2" stroke="#8a6a3f" stroke-width="0.025" stroke-dasharray="0.07 0.05"/>')
-text(COL[0] + COL[1] / 2, CF_Y + ST_D / 2 + 0.05, '수납', 0.13, '#8a6a3f')
-# 2026-12-07 확정: 기둥 뒤를 위·아래 두 칸으로 나눈 창고로 쓴다. 두 칸 모두 발 마사지 의자 쪽(서쪽 면)에서 양문으로 열고 자물쇠로 잠근다
-# 커피존 쪽 우드 뒤판에는 문을 내지 않는다(판으로 막은 그대로). 문짝 2장(각 0.24m)이라 의자와의 틈 0.27m 안에서 열린다. 칸 깊이 0.6m
-for z0_, h_, hz in ((0.06, 0.92, 0.6), (1.02, 1.08, 1.12)):          # 아래 칸(0.06~0.98m), 위 칸(1.02~2.1m)
-    for k in range(2):
-        BOX3.append(dict(x=COL[0] - 0.012, y=CF_Y + 0.01 + 0.245 * k, w=0.012, d=0.24, h=h_, z=z0_, c='#e9e1d6'))   # 양문
-        BOX3.append(dict(x=COL[0] - 0.03, y=CF_Y + 0.2 + 0.07 * k, w=0.02, d=0.02, h=0.14, z=hz, c='#3a3632'))      # 손잡이
-    BOX3.append(dict(x=COL[0] - 0.035, y=CF_Y + 0.225, w=0.025, d=0.05, h=0.06, z=hz + 0.18, c='#b8962e'))          # 자물쇠
-a(f'<path d="M{COL[0]:.2f} {CF_Y + 0.01:.2f} A0.24 0.24 0 0 0 {COL[0] - 0.24:.2f} {CF_Y + 0.25:.2f} M{COL[0]:.2f} {CF_Y + 0.49:.2f} A0.24 0.24 0 0 1 {COL[0] - 0.24:.2f} {CF_Y + 0.25:.2f}" fill="none" stroke="#8a6a3f" stroke-width="0.02"/>')
-text(CF_X + CF_W + 0.42, CF_Y + 0.5, '커피 진열장', 0.17)
+# 커피장(2026-12-09 사용자 참고 사진, 같은 날 -90° 돌림): 통로(동쪽)를 본다. 동쪽에서 보면 왼쪽(남)이 기둥 600, 오른쪽(북)이 기둥과 관리 1 유리벽 사이 공간 500 → 폭 1,100
+# 상판 높이 900(걸레받이 100 + 몸통 770 + 상판 30), 상판 앞선은 기둥 동쪽 면보다 300 앞. 기둥 앞은 깊이 300 하부장(남쪽 끝 모서리 둥글게)
+# 오른쪽 칸: 니치 뒤판은 기둥 면에서 300 안쪽(니치·하부장 깊이 600), 니치 높이 900(900~1,800, 2026-12-09 사용자: 750에서 높임), 상부장 1,800~2,400(높이 600, 깊이 320: 앞면을 기둥 마감면과 맞춤)
+# 니치 뒤판 뒤(서쪽 300): 위쪽은 발마사지 쪽에서 여는 양말 수납장, 아래쪽은 막음(아래 참조). 기둥 동쪽 면은 마감판 20 + COFFEE & TEA 사인
+CF_FX = COL[0] + COL[1]                                  # 기둥 동쪽 면 2.6
+CF_B, CF_F = CF_FX - 0.3, CF_FX + 0.3                    # 니치 뒤판 선 2.3, 상판 앞선 2.9
+CF_Y = Y2 + 0.05                                         # 유리벽에서 0.05 띄운 선 = 오른쪽 칸 북쪽 끝
+CF_S = COL_Y + COL[1]                                    # 기둥 남쪽 면 = 장 남쪽 끝 7.55
+# 니치 뒤 막힌 칸
+a(f'<rect x="{COL[0]}" y="{CF_Y:.2f}" width="{CF_B - COL[0]:.2f}" height="{COL_Y - CF_Y:.2f}" fill="#d9d0c2" stroke="#8a8178" stroke-width="0.03"/>')
+BOX3.append(dict(x=COL[0], y=CF_Y, w=CF_B - COL[0], d=COL_Y - CF_Y, h=WALL_H - 0.87, z=0.87, c='#d9d0c2'))   # 아래(0~0.87)는 오른쪽 하부장 서랍이 뒤까지 들어온다
+# 니치 뒤 칸의 위쪽(1,000~2,400)은 발마사지 쪽(서쪽)에서 여는 수납장(2026-12-09 사용자: 부직포 양말을 넣어 둔다). 양문 2짝(각 0.24m), 선반 2단
+# 문 아래 끝이 1,000이라 의자 등받이(0.85m) 위로 열린다. 아래쪽(0~1,000)은 의자·발마사지기를 치워야 해서 문을 내지 않고 막는다
+for k in range(2):
+    BOX3.append(dict(x=COL[0] - 0.012, y=CF_Y + 0.01 + 0.245 * k, w=0.012, d=0.24, h=1.38, z=1.0, c='#e3dccf'))   # 양문(커피장과 같은 베이지)
+    BOX3.append(dict(x=COL[0] - 0.03, y=CF_Y + 0.2 + 0.07 * k, w=0.02, d=0.02, h=0.14, z=1.15, c='#3a3632'))      # 손잡이
+a(f'<path d="M{COL[0]:.2f} {CF_Y + 0.01:.2f} A0.24 0.24 0 0 0 {COL[0] - 0.24:.2f} {CF_Y + 0.25:.2f} M{COL[0]:.2f} {COL_Y - 0.01:.2f} A0.24 0.24 0 0 1 {COL[0] - 0.24:.2f} {CF_Y + 0.25:.2f}" fill="none" stroke="#8a6a3f" stroke-width="0.02"/>')
+text(COL[0] + 0.15, CF_Y + 0.3, '양말', 0.11, '#8a6a3f')
+BOX3.append(dict(x=CF_B, y=CF_Y, w=0.02, d=COL_Y - CF_Y, h=0.9, z=0.9, c='#c8a47e'))                # 니치 뒤판(우드)
+# 하부장 + 상판: 기둥 앞(깊이 300)과 오른쪽 칸(깊이 600)이 한 줄
+a(f'<path d="M{CF_B:.2f} {CF_Y:.2f} H{CF_F:.2f} V{CF_S - 0.1:.2f} A0.1 0.1 0 0 1 {CF_F - 0.1:.2f} {CF_S:.2f} H{CF_FX:.2f} V{COL_Y:.2f} H{CF_B:.2f} Z" {FUR}/>')
+a(f'<rect x="{CF_B + 0.03:.2f}" y="{CF_Y + 0.03:.2f}" width="0.32" height="{COL_Y - CF_Y - 0.06:.2f}" fill="none" stroke="#2f6b4f" stroke-width="0.02" stroke-dasharray="0.06 0.04"/>')   # 상부장(점선)
+# 2026-12-09 사용자: 오른쪽 하부장은 니치 뒤 아래까지 깊이 900으로 늘리고 통로 쪽에서 쓴다. 서랍 대신 문 1짝 + 선반 1단(비용). 긴 종이컵 줄을 깊이로 눕혀 넣는다
+for x_, y_, w_, d_ in ((CF_FX, COL_Y, 0.3, COL[1]), (COL[0], CF_Y, 0.9, COL_Y - CF_Y)):
+    BOX3.append(dict(x=x_, y=y_ + 0.01, w=w_ - 0.06, d=d_ - 0.02, h=0.1, z=0, c='#b9ad9c'))       # 걸레받이(안으로 60 들임)
+    BOX3.append(dict(x=x_, y=y_, w=w_, d=d_, h=0.77, z=0.1, c='#e3dccf'))                        # 하부장 몸통
+BOX3.append(dict(x=CF_B, y=CF_Y, w=0.6, d=COL_Y - CF_Y, h=0.03, z=0.87, c='#f4efe6'))
+BOX3.append(dict(x=CF_F, y=COL_Y - 0.06, w=0.02, d=0.02, h=0.14, z=0.66, c='#3a3632'))          # 오른쪽 하부장 문 손잡이(문 1짝)             # 상판(오른쪽 칸)
+BOX3.append(dict(x=CF_FX, y=COL_Y, w=0.3, d=COL[1], h=0.03, z=0.87, c='#f4efe6'))                 # 상판(기둥 앞)
+BOX3.append(dict(x=CF_F, y=COL_Y - 0.004, w=0.005, d=0.008, h=0.72, z=0.13, c='#b9ad9c'))         # 하부장 문 나눔선(기둥 앞 1짝, 오른쪽 1짝)
+BOX3.append(dict(x=CF_FX, y=COL_Y, w=0.02, d=COL[1], h=WALL_H - 0.9, z=0.9, c='#e3dccf'))          # 기둥 마감판(상판 위)
+BOX3.append(dict(x=CF_B, y=CF_Y, w=0.32, d=COL_Y - CF_Y, h=WALL_H - 1.8, z=1.8, c='#e3dccf'))     # 상부장(1짝)
+# 니치 안: 커피머신(폭 340 × 깊이 400 × 높이 600). 폭 500이라 정수기는 들어가지 않는다
+a(f'<rect x="{CF_B + 0.06:.2f}" y="{CF_Y + 0.08:.2f}" width="0.4" height="0.34" rx="0.04" fill="#3a3632"/>')
+BOX3.append(dict(x=CF_B + 0.06, y=CF_Y + 0.08, w=0.4, d=0.34, h=0.6, z=0.9, c='#2b2622'))          # 커피머신
+BOX3.append(dict(x=CF_FX + 0.08, y=COL_Y + 0.2, w=0.14, d=0.2, h=0.12, z=0.9, c='#ffffff'))        # 기둥 앞 상판: 컵 트레이
+text(CF_F + 0.08, COL_Y + 0.1, '커피장 1,100 (상판 900)', 0.14, anchor='start')
 # 기둥 홀 쪽 면의 얕은 선반 2단(제품·잔 진열)은 뺐다(2026-12-07 사용자 표시). 기둥 면은 마감판만 두고 비운다
-BOX3.append(dict(x=COL[0], y=COL_Y + COL[1], w=COL[1], d=0.015, h=WALL_H, z=0, c='#d9d0c2'))          # 기둥 홀 쪽 마감판
+# 2026-12-09 사용자: 기둥 홀 쪽(남) 면과 발마사지 쪽(서) 면은 커피장과 같은 베이지 마감판만 대고 비운다(선반·액자·안내판 없음)
+BOX3.append(dict(x=COL[0], y=COL_Y + COL[1], w=COL[1] + 0.3, d=0.015, h=WALL_H, z=0, c='#e3dccf'))   # 기둥 홀 쪽 마감판(기둥 앞 하부장 옆면까지)
+BOX3.append(dict(x=COL[0] - 0.015, y=COL_Y, w=0.015, d=COL[1], h=WALL_H, z=0, c='#e3dccf'))         # 기둥 발마사지 쪽 마감판
 # 신발장(2026-12-03): 전실 문으로 들어와 오른쪽(북쪽) 복도 끝, 붉은 벽에 붙인다(사용자가 3D에 표시한 자리)
 SH_Y = Y1 + 0.08
 a(f'<rect x="{R1_W + 0.07:.2f}" y="{SH_Y}" width="{COR_W - 0.04:.2f}" height="0.4" rx="0.03" fill="#e2c9a4" stroke="#8a6a3f" stroke-width="0.04"/>')
@@ -870,8 +882,8 @@ for _x, _y, _deg, _n, _d in CCTV:
     BOX3.append(dict(x=_x - 0.12, y=_y - 0.12, w=0.24, d=0.24, h=0.05, z=WALL_H - 0.05, c='#d64545'))          # 천장 받침
     BOX3.append(dict(x=_x - 0.08 + 0.04 * _m.cos(_r), y=_y - 0.08 + 0.04 * _m.sin(_r), w=0.16, d=0.16, h=0.1, z=WALL_H - 0.15, c='#e03030'))   # 2026-12-08 사용자: CCTV는 빨간색으로 표시   # 돔(렌즈 쪽으로 조금 기울임)
 # CCTV 안내판: 전실 쪽 두 철문 옆(눈높이). 촬영 목적·범위·관리 책임자를 적는다
-sign3(CORE_X + 0.016, 3.05, 'E', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 라운지 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
-sign3(EAST - 0.016, 3.05, 'W', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 사무 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
+sign3(CORE_X + 0.3, 3.416, 'S', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 라운지 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
+sign3(EAST - 0.136, 3.05, 'W', 0.3, 0.2, 1.55, 'plate', [('CCTV 촬영 중', 0.3), ('목적: 시설 안전 · 범위: 사무 공용 공간', 0.11), ('관리 책임자: 토마톡 서울지사', 0.11)], note='CCTV 안내판 30 × 20cm')
 
 svg = '\n'.join(out)
 html = f'''<!doctype html>
@@ -893,7 +905,7 @@ main.open .st-closed,main:not(.open) .st-open{{display:none}}
 <nav class="menu" aria-label="지사 선택"><a href="/" data-file="tomatok-3d.html">대전지사</a><b aria-current="page">서울지사</b></nav>
 <script>location.protocol==="file:"&&document.querySelectorAll("a[data-file]").forEach(a=>a.href=a.dataset.file)</script>
 <h1>서울사무소 배치 도면 (1차)</h1>
-<p><a id="to3d" href="seoul-3d.html">3D로 보기</a></p>
+<p><a id="to3d" href="seoul-3d.html">3D로 보기</a> · <a href="download/sign-list.xlsx" download="토마톡_사인_제작목록.xlsx">사인 제작 목록 받기 (엑셀)</a></p>
 <p>2026-12-03 받은 손 스케치의 치수로 그렸습니다. 초록 숫자는 스케치에 적힌 치수(mm)입니다.</p>
 <p class="legend"><span><i style="background:#3a3632"></i>기존 벽</span><span><i style="background:#c8553d"></i>스케치의 붉은 벽</span><span><i style="background:#dff1f7;outline:1px solid #7fb2c4"></i>관리실 유리벽(가운데 그라데이션 화이트 시트지) + 안쪽 쉬폰 커튼(물결선)</span><span><i style="background:#c9a77c"></i>목재 슬라이딩 문(점선: 문짝이 밀려 가는 자리)</span><span><i style="background:#9ccf6a"></i>창</span></p>
 <div class="pick">관리실 문 상태 <nav class="menu" id="stsel" aria-label="문 상태 선택"><a href="?st=closed" data-st="closed">닫힘</a><a href="?st=open" data-st="open">열림</a></nav></div>
@@ -906,7 +918,7 @@ main.open .st-closed,main:not(.open) .st-open{{display:none}}
 <li>상담실 문도 같은 목재 슬라이딩으로 통일(2026-12-07). 홀 쪽이 아트월이라 레일은 방 안쪽 벽면에 달고, 문짝은 아트월 뒤로 밀립니다</li>
 <li>관리실 문: 목재 슬라이딩(월넛 우드, 문짝 폭 1.0m). 방 바깥 벽면에 달아 유리벽 앞으로 밀고, 열면 문 자리 0.9m가 전부 열립니다. 대전지사와 같습니다</li>
 <li>유리 레터링: 관리실마다 홀 쪽 유리에 TOMATOK VIP - PRIVATE CARE ROOM 한 줄. 그라데이션 시트지 겉에 무광 블랙 컷팅 시트, 글자 높이 약 3cm, 그라데이션 시트지(0.3~2.1m) 한가운데인 바닥에서 1.2m(2026-12-08)</li>
-<li>관리실 옷걸이: 벽과 일체형입니다. 벽면 우드 패널(폭 0.6 × 높이 2.0m)에 옷 앞면이 보이게 걸고, 아래 가방 칸(깊이 0.3 × 높이 0.45m)만 튀어나옵니다. 베드마다 1개씩 6개</li>
+<li>관리실 옷걸이: 벽과 일체형입니다. 벽면 우드 패널(폭 0.6 × 높이 2.0m)에 옷 앞면이 보이게 걸고, 아래 가방 칸(깊이 0.3 × 높이 0.45m)만 튀어나옵니다. 베드마다 1세트씩 6개. 탈의 칸은 관리 1만 1칸에 2세트, 관리 2는 베드마다 1칸(2칸), 관리 3·4는 1칸입니다</li>
 <li>탈의 칸: 대전처럼 손님마다 모서리 탈의 칸 1개(반지름 약 0.95m, 둥근 레일 커튼, 점선 물결선)와 옷걸이 1개를 따로 씁니다. 관리 1은 남쪽 벽 앞에 2칸(사이 0.5m), 관리 2는 북동·북서 모서리, 관리 3·4는 남서쪽 모서리(세면대 옆). 수건장은 관리 2~4에 1개씩, 관리 1은 붙어 있는 린넨창고를 씁니다</li>
 <li>사무공간(니즈퍼샌드 토마톡 사무실): 2026-12-07 건축 도면 사진대로 관리실 동쪽에 북쪽에 정숙영 이사·정형신 이사, 남쪽에 상담실·하상욱 이사 방, 가운데 강의실, 동쪽 곡면 유리를 세웠습니다(방 이름 2026-12-07 지정). 방 앞벽은 유리 칸막이, 가구는 도면에 없어 비워 뒀습니다</li>
 <li>현장 확인 필요: 유리벽 프레임 위에 슬라이딩 레일을 달 수 있는지, 쉬폰 커튼 레일을 천장에 달 자리</li>
@@ -964,8 +976,8 @@ for x, y, w, h, c in WALLS3:
 # 라운지: 복도 동쪽 막힌 벽(화장실 벽, 4.6 ~ 7.3m) 눈높이 액자 2점. 들어오는 길에 프로그램·가격을 먼저 본다
 sign3(CORE_X - W - 0.016, 5.35, 'W', 0.5, 0.7, 1.45, 'frame', [('PROGRAM & PRICE', 0.075), ('프로그램 · 가격 안내', 0.06)], note='복도 액자 50 × 70cm')
 sign3(CORE_X - W - 0.016, 6.45, 'W', 0.5, 0.7, 1.45, 'frame', [('THIS MONTH', 0.085), ('이달의 프로그램', 0.06)], note='복도 액자 50 × 70cm')
-# 커피 진열장 우드 뒤판 위쪽 POP(머신 위 1.75m)
-sign3(CF_X + 0.035, CF_Y + CF_D / 2, 'E', 0.46, 0.13, 1.75, 'plate', [('COFFEE & TEA', 0.42)], note='커피 진열장 뒤판 POP 46 × 13cm')
+# 커피장 POP: 기둥 동쪽 마감판 가운데(높이 1.55m, 2026-12-09)
+sign3(CF_FX + 0.025, COL_Y + COL[1] / 2, 'E', 0.46, 0.13, 1.55, 'plate', [('COFFEE & TEA', 0.42)], note='커피장 기둥 마감판 POP 46 × 13cm')
 # 기계실 쇠문 표시(홀 쪽, 눈높이)
 sign3(0.55, Y3 - W / 2 - 0.045, 'N', 0.36, 0.14, 1.5, 'plate', [('STAFF ONLY', 0.36), ('기계실 · 관계자 외 출입금지', 0.2)], note='기계실 문 표시 36 × 14cm')
 # 사무공간: 강의실 서쪽 막힌 벽(전실 철문 남쪽, 4.6 ~ 9.85m). 사무실에 들어서면 왼쪽으로 바로 보인다
@@ -1085,6 +1097,10 @@ const box=(b,h)=>{ if(b.ball){ const m=new THREE.Mesh(new THREE.SphereGeometry(b
 // 방 바닥 색(D.zones)은 3D에 칠하지 않는다(2026-12-08): 바닥은 모두 같은 타일
 const walls=[], doors=[]; D.boxes.forEach(b=>{ const m=box(b,b.h); if(b.door) doors.push({m,k:b.door,st:b.st}); if(b.h>=2.39||b.z>=2) walls.push({m,b}); });
 // 관리실 문 상태(닫힘 / 열림): 주소의 ?st= 값으로 기억하고 도면 화면에도 넘긴다
+{ const sh=new URLSearchParams(location.search).get('shot'); if(sh){ const v=sh.split(',').map(Number);   // 사인 제작 목록 사진용(2026-12-08): ?shot=카메라x,y,z,보는점x,y,z (도면 좌표)
+  const hide=()=>document.querySelectorAll('aside,button,#labels,.lbl,nav,a,.hint').forEach(e=>e.style.display='none');
+  const go=()=>{ hide(); camera.position.copy(P(v[0],v[1],v[2])); controls.target.copy(P(v[3],v[4],v[5])); camera.fov=v[6]||50; camera.updateProjectionMatrix(); controls.update(); };
+  [300,1200,2500].forEach(t=>setTimeout(go,t)); } }
 const q=new URLSearchParams(location.search), S={st:q.get('st')==='open'?'open':'closed'};
 const apply=()=>{ doors.forEach(d=>{ const on=!d.st||d.st===S.st; d.m.visible=on; if(d.m.userData.edge) d.m.userData.edge.visible=on; });
   document.querySelectorAll('#stsel a').forEach(a=>{ const on=a.dataset.st===S.st; a.classList.toggle('cur',on); on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'); });
