@@ -981,6 +981,10 @@ function setWallc(mode,move){
   if(move) fly={p:P(8.4,7.6,13), t:P(8.4,14.2,0.9), n:0};   // 복도 쪽에서 유리벽을 본다
 }
 setWallc('chiffon',false);
+{ const sh=new URLSearchParams(location.search).get('shot'); if(sh){ const v=sh.split(',').map(Number);   // 사인 제작 목록 사진용(2026-12-08): ?shot=카메라x,y,z,보는점x,y,z (도면 좌표)
+  const hide=()=>document.querySelectorAll('aside,button,#labels,.lbl,nav,a,.hint').forEach(e=>e.style.display='none');
+  const go=()=>{ hide(); camera.position.copy(P(v[0],v[1],v[2])); controls.target.copy(P(v[3],v[4],v[5])); camera.fov=v[6]||50; camera.updateProjectionMatrix(); controls.update(); };
+  [300,1200,2500].forEach(t=>setTimeout(go,t)); } }
 { const q=new URLSearchParams(location.search).get('wall'); if(WALLC_NOTE[q]) setTimeout(()=>{ setWallc(q,true); camera.position.copy(fly.p); controls.target.copy(fly.t); fly=null; },120); }
 { const q=new URLSearchParams(location.search).get('booth'); if(BOOTH_NOTE[q]) setTimeout(()=>{ setBooth(q,true); camera.position.copy(fly.p); controls.target.copy(fly.t); fly=null; },100); }
 { const u=new URLSearchParams(location.search), q=CURT_NOTE[u.get('curtain')]?u.get('curtain'):'mix'; if(CURT_SHAPE[u.get('shape')]) curtainShape=u.get('shape'); if(u.get('curtain')||u.get('shape')) setTimeout(()=>{ setCurtain(q,true); camera.position.copy(fly.p); controls.target.copy(fly.t); fly=null; },80); }
