@@ -222,9 +222,15 @@ def sink(cx, wall_y, d, w=0.44):
     a(f'<path d="M{cx - r:.3f} {wall_y:.3f} L{cx - r:.3f} {wall_y + d * (dep - r):.3f} A{r:.3f} {r:.3f} 0 0 {0 if d > 0 else 1} {cx + r:.3f} {wall_y + d * (dep - r):.3f} L{cx + r:.3f} {wall_y:.3f} Z" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
     a(f'<ellipse cx="{cx:.3f}" cy="{wall_y + d * dep * 0.5:.3f}" rx="{r * 0.6:.3f}" ry="{dep * 0.3:.3f}" fill="#d5e3ea" stroke="#5f7f8c" stroke-width="0.02"/>')
     y0 = wall_y if d > 0 else wall_y - dep
-    BOX3.append(dict(x=cx - r, y=y0, w=w, d=dep, h=0.85, z=0, c='#f4f1ea'))
-    BOX3.append(dict(x=cx - r * 0.6, y=y0 + dep * 0.2, w=w * 0.6, d=dep * 0.6, h=0.02, z=0.85, c='#b9cdd6'))
-    BOX3.append(dict(x=cx - 0.015, y=wall_y + (0.02 if d > 0 else -0.05), w=0.03, d=0.03, h=0.18, z=0.85, c='#8e979c'))
+    # 3D(2026-12-09 사용자: 네모 상자라 서랍장과 헷갈린다): 벽걸이 상판 + 위에 올린 둥근 볼 + 꺾인 수전 + 아래 배수관 + 위 거울. 바닥까지 막힌 상자가 아니다
+    BOX3.append(dict(x=cx - r, y=y0, w=w, d=dep, h=0.06, z=0.76, c='#e9e1d6'))                       # 상판(벽에 붙은 선반)
+    BOX3.append(dict(cyl=1, x=cx - 0.15, y=y0 + dep / 2 - 0.15 + d * 0.02, w=0.3, d=0.3, h=0.13, z=0.82, c='#ffffff'))   # 둥근 볼
+    BOX3.append(dict(cyl=1, x=cx - 0.09, y=y0 + dep / 2 - 0.09 + d * 0.02, w=0.18, d=0.18, h=0.01, z=0.945, c='#b9cdd6'))  # 볼 안쪽 물
+    fy = wall_y + (0.02 if d > 0 else -0.05)
+    BOX3.append(dict(x=cx - 0.02, y=fy, w=0.04, d=0.04, h=0.3, z=0.82, c='#6f777c'))                 # 수전 기둥
+    BOX3.append(dict(x=cx - 0.015, y=min(fy, fy + d * 0.12), w=0.03, d=0.15, h=0.03, z=1.09, c='#8e979c'))   # 수전 꺾인 토출구
+    BOX3.append(dict(cyl=1, x=cx - 0.02, y=fy, w=0.04, d=0.04, h=0.46, z=0.3, c='#b8bcbf'))            # 배수관
+    BOX3.append(dict(x=cx - 0.22, y=wall_y + (0.005 if d > 0 else -0.015), w=0.44, d=0.02, h=0.6, z=1.2, c='#8fb0c0'))   # 거울
 
 
 def bed(x, y, vertical=True, head=-1):   # head: 머리(베개) 쪽. -1 북(위), +1 남(아래)
@@ -283,9 +289,14 @@ def bed_set(bx, by, aisle, head, gap, busy=True, side_seat=False, ext=None, curt
     mx = edge + out * 0.05 - (0.3 if out < 0 else 0)
     my = (by + (0.85 if side_seat else 0.2)) if head < 0 else (by + 1.9 - (0.85 if side_seat else 0.2) - 0.35)
     a(f'<rect x="{mx:.3f}" y="{my:.3f}" width="0.3" height="0.35" rx="0.04" fill="#dfe3e6" stroke="#5f6b73" stroke-width="0.025"/>')
-    BOX3.append(dict(x=mx, y=my, w=0.3, d=0.35, h=0.06, z=0, c='#8e979c'))
-    BOX3.append(dict(x=mx + 0.03, y=my + 0.04, w=0.24, d=0.27, h=0.72, z=0.06, c='#e9edf0'))
-    BOX3.append(dict(x=mx + 0.05, y=my + 0.12, w=0.2, d=0.03, h=0.2, z=0.85, c='#3a3632'))
+    # 3D(2026-12-09 사용자: 네모 상자라 헷갈린다): 바퀴 달린 카트 — 바퀴 4개 + 받침 + 기둥 + 회청색 본체 + 위에 큰 검은 화면
+    for wx_, wy_ in ((0.04, 0.04), (0.26, 0.04), (0.04, 0.31), (0.26, 0.31)):
+        BOX3.append(dict(ball=1, x=mx + wx_, y=my + wy_, z=0.03, r=0.03, c='#2b2622', h=0))       # 바퀴
+    BOX3.append(dict(x=mx, y=my, w=0.3, d=0.35, h=0.04, z=0.05, c='#8e979c'))                  # 받침
+    BOX3.append(dict(x=mx + 0.13, y=my + 0.155, w=0.04, d=0.04, h=0.4, z=0.09, c='#b8bcbf'))   # 기둥
+    BOX3.append(dict(x=mx + 0.03, y=my + 0.04, w=0.24, d=0.27, h=0.36, z=0.49, c='#c9d3da'))   # 본체(회청색)
+    BOX3.append(dict(x=mx + 0.135, y=my + 0.045, w=0.03, d=0.26, h=0.22, z=0.87, c='#2b2622'))   # 화면(얇은 판)
+    BOX3.append(dict(cyl=1, x=mx + 0.27, y=my + 0.02, w=0.05, d=0.05, h=0.18, z=0.85, c='#e9edf0'))   # 핸드피스 꽂이
     if busy:   # 손님(이불 + 머리)과 관리사(몸 + 머리). 3D에만 그린다
         py = by + 0.24 if head < 0 else by + 1.9 - 0.24              # 베개 위 머리
         BOX3.append(dict(x=bx + 0.09, y=(by + 0.42 if head < 0 else by + 0.1), w=0.57, d=1.38, h=0.13, z=0.6, c='#a9c4b8'))
@@ -633,7 +644,7 @@ for name, x0, w in BX[1:]:
     bx = x0 + w - 0.75 - 0.6                                           # 동쪽 벽에서 0.6m(기기 자리)
     bed(bx, Y4 - 2.45, True, 1)                                        # 머리맡 0.55m에 관리사가 앉는다
     # 세면대(2026-12-09 사용자 3D 표시): 수도가 관리 3·4 사이 벽의 남쪽 끝에 생겼다. 관리 3은 남동 모서리, 관리 4는 남서 모서리에 붙여 남쪽 벽에 단다
-    sink(x0 + w - 0.27 if name == '관리 3' else x0 + 0.27, Y4 - 0.02, -1)
+    sink(x0 + w - 0.27 if name == '관리 3' else x0 + 0.27, Y4 - 0.12, -1)     # 바깥벽은 두께 0.24m 가운데 선이 Y4라 안쪽 면은 Y4 - 0.12
     bed_set(bx, Y4 - 2.45, -1, 1, 1.0, name == '관리 4', False, 0.6, curtain=False)   # 관리 3은 비어 있고 관리 4는 관리 중. 커튼 없음
     # 탈의 칸(2026-12-07 사용자 스케치): 남서쪽 모서리에 반지름 1.05m 둥근 레일 커튼. 서쪽 벽에 벽 일체형 옷걸이
     # 문에서 가장 먼 안쪽 구석이라 문을 열어도 안 보인다. 갈아입을 때만 치고 평소에는 벽 쪽으로 젖혀 둔다. 수건장은 서쪽 벽 가운데
