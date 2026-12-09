@@ -388,19 +388,21 @@ rect(CORE_X - W, WC_Y - W / 2, R2_W + W, W, NEW)                            # �
 rect(CORE_X - W, LOBBY_Y, W, WC_Y - LOBBY_Y, NEW)
 # 관리 1 / 린넨창고 벽(2026-12-09 사용자 3D 표시): 관리 1에서 보면 왼쪽(서) 진열장, 가운데 뚫린 입구에 커튼, 오른쪽(동)은 막힌 벽. 여닫이 문은 없다
 # 2026-12-09 사용자: 진열장은 현장처럼 서쪽 벽 모서리에 딱 붙인다. 이 구간 뒤는 린넨창고가 아니라서 벽을 뚫지 않고 관리 1 쪽으로 0.3m 나온다
-DSP_X, DSP_W, DSP_D = 0.12, 0.9, 0.3                                         # 진열장: 서쪽 벽 안쪽 면(0.12)부터 폭 0.9, 깊이 0.3
+# 2026-12-09 사용자(현장): 장은 서쪽 벽부터 입구 앞 벽 끝까지 이어지는 매립장이다(앞면이 벽과 일자, 위 2.1~2.4는 벽)
 LN_DX, LN_W = 1.85, 0.8                                                     # 커튼 입구 0.8m
+DSP_X, DSP_D = 0.12, 0.3
+DSP_W = LN_DX - DSP_X                                                       # 진열장: 서쪽 벽 안쪽 면(0.12)부터 입구까지 폭 1.73, 깊이 0.3
 rect(TOP_X, Y1 - W / 2, LN_DX - TOP_X, W, NEW)                              # 위 칸 / 관리 1 (붉은 벽)
 rect(LN_DX + LN_W, Y1 - W / 2, CORE_X - LN_DX - LN_W, W, NEW)
 rect(LN_DX, Y1 - W / 2, LN_W, W, 'fill="#f6f1e8"')                          # 입구 자리
 # 2026-12-09 사용자(현장): 진열장 앞면과 벽이 일자다. 진열장 옆 벽과 입구 동쪽 벽(세면대 벽)은 관리 1 쪽으로 0.3m 두꺼워 진열장 앞면과 한 면이 된다
-rect(DSP_X + DSP_W, Y1 + W / 2, LN_DX - DSP_X - DSP_W, DSP_D, NEW)        # 진열장 옆 벽(두께 +0.3)
 rect(LN_DX + LN_W, Y1 + W / 2, R1_W - 0.05 - LN_DX - LN_W, DSP_D, NEW)    # 입구 동쪽 벽(두께 +0.3, 세면대가 붙는다)
 DSP_B = Y1 + W / 2                                                          # 진열장 뒤판 = 관리 1 쪽 벽면
 a(f'<rect x="{DSP_X:.2f}" y="{DSP_B:.2f}" width="{DSP_W}" height="{DSP_D}" fill="#fff" stroke="#8a6a3f" stroke-width="0.03"/>')
 BOX3.append(dict(x=DSP_X, y=DSP_B, w=DSP_W, d=0.02, h=2.1, z=0, c='#e3dccf'))                    # 뒤판(벽 쪽)
-for sx_ in (DSP_X, DSP_X + DSP_W - 0.02):
-    BOX3.append(dict(x=sx_, y=DSP_B, w=0.02, d=DSP_D, h=2.1, z=0, c='#e3dccf'))                  # 옆판
+for sx_ in (DSP_X, DSP_X + DSP_W / 2 - 0.01, DSP_X + DSP_W - 0.02):
+    BOX3.append(dict(x=sx_, y=DSP_B, w=0.02, d=DSP_D, h=2.1, z=0, c='#e3dccf'))                  # 옆판 + 가운데 칸막이(2칸)
+BOX3.append(dict(x=DSP_X, y=DSP_B, w=DSP_W, d=DSP_D, h=WALL_H - 2.1, z=2.1, c='#f4f1ea'))          # 장 위는 벽(매립)
 for zz in (0, 0.4, 0.8, 1.2, 1.6, 2.08):
     BOX3.append(dict(x=DSP_X, y=DSP_B, w=DSP_W, d=DSP_D, h=0.02, z=zz, c='#e3dccf'))             # 선반 5칸
 text(DSP_X + DSP_W / 2, DSP_B + 0.2, '진열장', 0.12, '#8a6a3f')
