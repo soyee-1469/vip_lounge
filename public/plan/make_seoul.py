@@ -194,7 +194,11 @@ def glass(x, y, w, h, inside, skip=None, curtain=True, letter=False, name=None):
                 plate3(u if horizontal else outer, outer if horizontal else u, face, name[0].split()[-1].zfill(2), 'CARE ROOM', z=1.7, style='door', st=st)
             # 돌출 룸 번호(렌더): 문짝이 밀려 가는 반대쪽 문설주 위, 천장 틀 바로 아래에서 직각으로 나온 짙은 우드 상자(양면 '03', 아래에 LED 간접조명)
             u = p2 + 0.08 if sd < 0 else p1 - 0.08
-            BLADE3.append(dict(x=round(u if horizontal else outer, 3), y=round(outer if horizontal else u, 3), out=face, num=name[0].split()[-1].zfill(2)))
+            gap = 0
+            if (full[1] - p2 if sd < 0 else p1 - full[0]) < 0.25:
+                # 2026-12-09 관리 2: 문설주 옆이 바로 벽 모서리라 사인이 벽에 묻혔다. 문 자리 끝 위 천장에 달고 벽면에서 0.1m 띄워 문짝이 그 아래로 지나가게 한다
+                u, gap = (p2 - 0.12 if sd < 0 else p1 + 0.12), 0.1
+            BLADE3.append(dict(x=round(u if horizontal else outer, 3), y=round(outer if horizontal else u, 3), out=face, num=name[0].split()[-1].zfill(2), gap=gap))
         for st, sh in (('closed', 0), ('open', sd)):
             BOX3.append(bx3(l1 + sh, l2 + sh, 0.04, WALL_H - 0.06, 0, '#6e4a30', st=st))   # 문짝: 월넛, 유리 틀 높이까지(2026-12-08 렌더)
             BOX3.append(knob(hk + sh, st=st))
@@ -369,12 +373,25 @@ for sx_ in (WCD_X - 0.8, WCD_X + 0.74):
     rect(sx_, LOBBY_Y + W / 2, 0.06, 0.95, 'fill="#c9c4bb"')                                      # 입구 안쪽 양옆 벽: 옆으로 돌아 들어가는 길을 만든다
 rect(CORE_X - W, WC_Y - W / 2, R2_W + W, W, NEW)                            # 화장실 / 관리 2 (붉은 벽)
 rect(CORE_X - W, LOBBY_Y, W, WC_Y - LOBBY_Y, NEW)
-LN_DX = 2.6                                                                 # 린넨창고 문(2026-12-07 사용자 설명: 린넨창고는 관리 1에 붙어 있고 관리 1에서 들어간다). 문 위치는 관리 1 북동쪽 통로 끝으로 잡았다(EST)
-rect(TOP_X, Y1 - W / 2, LN_DX - TOP_X, W, NEW)                              # 위 칸 / 관리 1 (붉은 벽)
-rect(LN_DX + 0.7, Y1 - W / 2, CORE_X - LN_DX - 0.7, W, NEW)
-rect(LN_DX, Y1 - W / 2, 0.7, W, 'fill="#f6f1e8"')                           # 문 자리 0.7m
-door(LN_DX, Y1, 0.7, 'EN')                                                  # 창고 안으로 열린다
-plate3(LN_DX + 0.35, Y1 + W / 2 + 0.02, 'S', 'STAFF ONLY', '린넨창고')         # 이름표: 관리 1 쪽 문 위
+# 관리 1 / 린넨창고 벽(2026-12-09 사용자 3D 표시): 관리 1에서 보면 왼쪽(서) 진열장, 가운데 뚫린 입구에 커튼, 오른쪽(동)은 막힌 벽. 여닫이 문은 없다
+DSP_X, DSP_W = TOP_X + 0.15, 0.9                                            # 진열장: 린넨 선반 자리(서쪽)에 벽을 뚫고 짜 넣는다. 관리 1 쪽으로 열린 선반
+LN_DX, LN_W = DSP_X + DSP_W + 0.1, 0.8                                      # 커튼 입구 0.8m
+rect(TOP_X, Y1 - W / 2, DSP_X - TOP_X, W, NEW)                              # 위 칸 / 관리 1 (붉은 벽)
+rect(DSP_X + DSP_W, Y1 - W / 2, LN_DX - DSP_X - DSP_W, W, NEW)
+rect(LN_DX + LN_W, Y1 - W / 2, CORE_X - LN_DX - LN_W, W, NEW)
+rect(DSP_X, Y1 - W / 2, DSP_W, W, 'fill="#f6f1e8"')                         # 진열장 자리(위 2.1~2.4는 벽)
+rect(LN_DX, Y1 - W / 2, LN_W, W, 'fill="#f6f1e8"')                          # 입구 자리
+DSP_B = Y1 + W / 2 - 0.4                                                    # 진열장 깊이 0.4(관리 1 쪽 벽면에 맞춘다)
+a(f'<rect x="{DSP_X:.2f}" y="{DSP_B:.2f}" width="{DSP_W}" height="0.4" fill="#fff" stroke="#8a6a3f" stroke-width="0.03"/>')
+BOX3.append(dict(x=DSP_X, y=DSP_B, w=DSP_W, d=0.02, h=2.1, z=0, c='#e3dccf'))                    # 뒤판(린넨창고 쪽)
+for sx_ in (DSP_X, DSP_X + DSP_W - 0.02):
+    BOX3.append(dict(x=sx_, y=DSP_B, w=0.02, d=0.4, h=2.1, z=0, c='#e3dccf'))                    # 옆판
+for zz in (0, 0.4, 0.8, 1.2, 1.6, 2.08):
+    BOX3.append(dict(x=DSP_X, y=DSP_B, w=DSP_W, d=0.4, h=0.02, z=zz, c='#e3dccf'))               # 선반 5칸
+text(DSP_X + DSP_W / 2, Y1 + 0.32, '진열장', 0.13, '#8a6a3f')
+sheer(LN_DX, LN_DX + LN_W, Y1, True)                                        # 입구 커튼(천장 레일에서 바닥까지)
+text(LN_DX + LN_W / 2, Y1 + 0.32, '커튼 입구', 0.13, '#8a6a3f')
+plate3(LN_DX + LN_W / 2, Y1 + W / 2 + 0.02, 'S', 'STAFF ONLY', '린넨창고')     # 이름표: 관리 1 쪽 입구 위
 glass(R1_W - 0.05, Y1, 0.1, R1_D, 'W', (Y2 - 0.95, Y2 - 0.05), name=('CARE ROOM 1', '관리실 1'))              # 관리 1 유리벽(동)
 glass(0, Y2 - 0.05, R1_W, 0.1, 'N', letter=True)                                          # 관리 1 유리벽(남)
 rect(R1_W - 0.05, Y2 - 0.95, 0.1, 0.9, 'fill="#f6f1e8"')                    # 관리 1 문 자리
@@ -480,7 +497,7 @@ for _st, _sh in (('closed', 0), ('open', -1.0)):
 BOX3.append(dict(x=_l1 - 1.0, y=_lc - 0.03, w=_l2 - _l1 + 1.0, d=0.06, h=0.06, z=2.1, c='#3a3632', door='slide'))                 # 위 레일(방 안쪽 벽면)
 
 # ── 1차 배치(제안) ────────────────────────────────────────────
-def hanger(x0, y0, face, L=0.6, D=0.3, label=True):
+def hanger(x0, y0, face, L=0.6, D=0.3, label=True, bag=False):
     """정면 옷걸이(2026-12-07): 방이 좁아서 옷장 대신, 벽면 패널(폭 0.6 × 높이 2.0m)에 옷 앞면이 보이게 건다. 아래 가방 칸(깊이 0.3 × 높이 0.45m)만 튀어나온다.
     x0, y0: 차지하는 자리의 왼쪽 위. face: 열린 쪽(N/S/E/W). 옷은 뒷판과 나란히 걸려 깊이를 적게 쓴다."""
     horiz = face in 'NS'                                             # 벽을 따라 가로로 놓인다
@@ -494,6 +511,10 @@ def hanger(x0, y0, face, L=0.6, D=0.3, label=True):
     BOX3.append(bx(0, L, 0, 0.02, 2.0, 0, WOOD))                     # 벽면 패널
     BOX3.append(bx(L / 2 - 0.2, L / 2 + 0.2, 0.02, 0.05, 0.03, 1.74, '#8a7d70'))             # 걸이(패널에서 3cm)
     BOX3.append(bx(L / 2 - 0.22, L / 2 + 0.22, 0.03, 0.06, 0.72, 1.0, '#f4f1ea'))            # 걸린 옷 1벌(앞면이 보인다)
+    if not bag:   # 2026-12-09 사용자: 탈의 칸 안에 가방 칸이 튀어나오면 서서 갈아입기 불편하다. 칸 안에는 납작한 옷걸이만, 가방은 베드 옆 바구니(bagbin)
+        r_ = bx(0, L, 0, 0.07, 0, 0, '')
+        a(f'<rect x="{r_["x"]:.2f}" y="{r_["y"]:.2f}" width="{r_["w"]:.2f}" height="{r_["d"]:.2f}" fill="#f3e6d2" stroke="#8a6a3f" stroke-width="0.03"/>')
+        return
     BOX3.append(bx(0, L, 0, D, 0.03, 0.42, EDGE))                    # 가방 칸 윗판(앉아서 신발 신는 턱도 된다)
     for u in (0, L - 0.02):
         BOX3.append(bx(u, u + 0.02, 0, D, 0.42, 0, EDGE))            # 가방 칸 옆판
@@ -539,17 +560,32 @@ def booth_round(cx, cy, r, a1, a2, closed=True):
     BOX3.append(dict(arc=1, x=cx, y=cy, r=r, a1=A1, a2=A2, f=f, wl=wl, w=0.01, d=0.01, h=WALL_H, z=0, c='#efe6d6'))
 
 
-def towel(x, y, w, d):
-    """수건장(2026-12-07, 대전과 같은 구성): 아래는 문 달린 보관함(높이 0.6m), 위는 뚫린 선반 2단(1.2m까지)에 수건을 쌓아 둔다."""
+def bagbin(x, y, w=0.3, d=0.4):
+    """가방 바구니(2026-12-09 사용자): 뚜껑 달린 라탄 바구니. 베드 발치 쪽 옆에 베드마다 1개, 손님이 누워서도 자기 가방이 보인다."""
+    a(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{d:.2f}" rx="0.04" fill="#ead9bf" stroke="#8a6a3f" stroke-width="0.03"/>')
+    text(x + w / 2, y + d / 2 + 0.04, '가방', 0.1, '#8a6a3f')
+    BOX3.append(dict(x=x, y=y, w=w, d=d, h=0.4, z=0, c='#c9a87c'))
+    BOX3.append(dict(x=x - 0.01, y=y - 0.01, w=w + 0.02, d=d + 0.02, h=0.03, z=0.4, c='#a8875e'))   # 뚜껑
+
+
+def towel(x, y, w, d, cosme=False):
+    """수건장(2026-12-07, 대전과 같은 구성): 아래는 문 달린 보관함(높이 0.6m), 위는 뚫린 선반 2단(1.2m까지)에 수건을 쌓아 둔다.
+    cosme: 맨 위 칸(0.9~1.2)에 화장품을 둔다(2026-12-09 관리 3·4, 폭 0.6m로 넓힘)."""
     a(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{d:.2f}" rx="0.02" fill="#fff" stroke="#2f6b4f" stroke-width="0.035"/>')
-    text(x + w / 2, y + d / 2 + 0.05, '수건', 0.13)
+    text(x + w / 2, y + d / 2 + 0.05, '수건·화장품' if cosme else '수건', 0.1 if cosme else 0.13)
     BOX3.append(dict(x=x, y=y, w=w, d=d, h=0.6, z=0, c='#f4efe6'))
     for zz in (0.6, 0.9, 1.2):
         BOX3.append(dict(x=x, y=y, w=w, d=d, h=0.025, z=zz, c='#c8a47e'))
     lw = w >= d
     for e in (0, (w if lw else d) - 0.02):
         BOX3.append(dict(x=x + e, y=y, w=0.02, d=d, h=0.6, z=0.6, c='#c8a47e') if lw else dict(x=x, y=y + e, w=w, d=0.02, h=0.6, z=0.6, c='#c8a47e'))
-    for zz in (0.625, 0.925):
+    if cosme:   # 화장품 병: 맨 위 칸에 한 줄
+        L_ = (w if lw else d) - 0.1
+        for k in range(int(L_ / 0.08)):
+            hh = 0.12 + 0.05 * (k % 3)
+            u_ = 0.07 + 0.08 * k
+            BOX3.append(dict(x=x + u_, y=y + d / 2 - 0.03, w=0.05, d=0.05, h=hh, z=0.925, c=('#f2e8dc', '#d9c2a3', '#ffffff')[k % 3]) if lw else dict(x=x + w / 2 - 0.03, y=y + u_, w=0.05, d=0.05, h=hh, z=0.925, c=('#f2e8dc', '#d9c2a3', '#ffffff')[k % 3]))
+    for zz in ((0.625,) if cosme else (0.625, 0.925)):
         for k in range(int(((w if lw else d) - 0.1) / 0.26)):
             BOX3.append(dict(x=x + 0.07 + 0.26 * k, y=y + 0.04, w=0.2, d=d - 0.08, h=0.16, z=zz, c='#ffffff') if lw else dict(x=x + 0.04, y=y + 0.07 + 0.26 * k, w=w - 0.08, d=0.2, h=0.16, z=zz, c='#ffffff'))
 
@@ -561,10 +597,12 @@ def r1_beds():   # 세로 베드용 함수에 (y, x)로 넘겨 그린다. transp
         bed_set(Y1 + 0.45 + 1.65 * k, 0.55, aisle, -1, 0.9, curtain=k == 0, mid=True)   # 두 베드 관리 중. 커튼은 베드 사이 가운데 한 장
     sink(Y1 + 0.45 + 0.75 + 0.45, 0.08, 1)                    # 세면대는 두 베드 사이 머리맡(서쪽) 벽
 transposed(r1_beds)
+for yc in (Y1 + 0.45 + 0.375, Y1 + 0.45 + 1.65 + 0.375):
+    bagbin(2.52, yc - 0.2)                                            # 가방 바구니: 베드 발치(동쪽) 끝, 베드마다 1개
 # 관리 1 탈의 칸(2026-12-07, 12-09 1개로 줄임): 모서리 탈의 칸(0.95 × 0.87m, ㄱ자 레일 커튼)를 따로 쓴다. 옷걸이도 칸마다 1개
-# 북동쪽 구석은 린넨창고 문 앞이라 못 쓴다. 칸 A는 남서쪽 모서리, 칸 B는 남쪽 벽과 문 쪽 옷걸이 뒷판이 만드는 모서리. 두 칸 사이 0.5m를 띄워 커튼도 따로다
+# 북쪽 벽 가운데는 린넨창고 커튼 입구다. 칸 A는 남서쪽 모서리, 칸 B는 남쪽 벽과 문 쪽 옷걸이 뒷판이 만드는 모서리. 두 칸 사이 0.5m를 띄워 커튼도 따로다
 # 수건은 바로 붙은 린넨창고에서 꺼낸다(수건장 없음)
-# 2026-12-09 사용자: 베드 2대 방은 탈의 칸 하나에 옷걸이 + 가방 칸 세트 2개. 남서 모서리를 끼고 서쪽 벽과 남쪽 벽에 하나씩, 커튼 반지름 1.0m
+# 2026-12-09 사용자: 베드 2대 방은 옷걸이 2개(가방은 베드 옆 바구니). 남서 모서리를 끼고 서쪽 벽과 남쪽 벽에 하나씩, 커튼 반지름 1.0m
 hanger(0.1, Y2 - 0.95, 'E')                                           # 세트 1: 서쪽 벽
 hanger(0.4, Y2 - 0.35, 'N')                                           # 세트 2: 남쪽 벽
 booth_round(0.1, Y2 - 0.05, 1.0, -90, 0)
@@ -580,7 +618,7 @@ bed_set(CORE_X + 1.75, WC_Y + 0.25, 1, -1, 1.0, False, True, mid=True, drawn=Tru
 # 관리 2 탈의 칸(2026-12-07, 12-09 다시 2칸): 모서리 탈의 칸(0.95 × 0.95m, ㄱ자 레일 커튼). 옷걸이도 칸마다 1개
 # 동쪽 베드는 북동쪽 모서리(문으로 들어와 바로 앞), 서쪽 베드는 북서쪽 모서리(그 베드의 열린 쪽). 방의 양 끝이라 서로 안 보인다
 T2 = WC_Y + 0.08
-# 2026-12-09 사용자(3D 캡처에 표시): 북서쪽 칸 맞은편 북동쪽 모서리(문으로 들어와 바로 앞)에도 탈의 칸을 하나 더 둔다. 베드마다 1칸, 칸마다 옷걸이 + 가방 칸 1세트
+# 2026-12-09 사용자(3D 캡처에 표시): 북서쪽 칸 맞은편 북동쪽 모서리(문으로 들어와 바로 앞)에도 탈의 칸을 하나 더 둔다. 베드마다 1칸, 칸마다 옷걸이 1개
 hanger(EAST - 0.42, T2 + 0.1, 'W')                                    # 북동: 동쪽 벽에 옷걸이
 booth_round(EAST - 0.12, T2, 0.95, 180, 90)
 text(EAST - 0.72, T2 + 0.6, '탈의', 0.15)
@@ -588,6 +626,8 @@ hanger(CORE_X + 0.2, T2, 'S')                                         # 북서: 
 booth_round(CORE_X + 0.05, T2, 0.95, 0, 90, False)
 text(CORE_X + 0.52, T2 + 0.72, '탈의', 0.15)
 towel(CORE_X + 0.05, WC_Y + 1.25, 0.3, 0.9)                           # 수건장: 서쪽 유리벽 앞, 탈의 칸 남쪽
+bagbin(CORE_X + 1.75 - 0.35, WC_Y + 0.25 + 1.45)                     # 가방 바구니: 서쪽 베드 서쪽 옆 발치(기기·의자는 머리 쪽)
+bagbin(CORE_X + 3.5 + 0.75 + 0.05, WC_Y + 0.25 + 1.45)               # 동쪽 베드 동쪽 옆 발치
 # 관리 3, 4(2026-12-04): 베드 1대씩(머리 남쪽). 문이 북서쪽이라 베드는 동쪽으로 붙인다. 2026-12-09 사용자: 베드 1대인 방은 베드 옆 커튼(가림막)을 없앤다
 for name, x0, w in BX[1:]:
     bx = x0 + w - 0.75 - 0.6                                           # 동쪽 벽에서 0.6m(기기 자리)
@@ -599,7 +639,8 @@ for name, x0, w in BX[1:]:
     hanger(x0, Y4 - 0.95, 'E')
     booth_round(x0, Y4 - 0.02, 1.05, -90, 0, name == '관리 4')
     text(x0 + 0.62, Y4 - 0.6, '탈의', 0.15)
-    towel(x0, Y3 + 1.4, 0.3, 0.45)
+    towel(x0, Y3 + 1.3, 0.3, 0.6, cosme=True)                          # 수건·화장품장: 폭 0.6m(2026-12-09 넓힘), 위 칸 화장품
+    bagbin(bx - 0.36, Y4 - 2.45 + 0.1)                                 # 가방 바구니: 베드 서쪽 옆 발치(기기는 동쪽)
 # 상담실(2026-12-03): 책상은 서쪽·동쪽 벽에서 1.2m 내밀고 가운데 통로 0.96m. 책상마다 의자 2(상담자·손님)
 # 2026-12-07: 문이 동쪽 끝이라 문 바로 앞(북동) 책상은 문이 열리는 자리와 겹친다. 그 책상을 빼서 3개(북서 책상은 아트월 뒤라 되살렸다)
 sx, sw = BX[0][1], BX[0][2]
@@ -671,7 +712,8 @@ BOX3.append(dict(x=CF_FX + 0.08, y=COL_Y + 0.2, w=0.14, d=0.2, h=0.12, z=0.9, c=
 text(CF_F + 0.08, COL_Y + 0.1, '커피장 1,100 (상판 900)', 0.14, anchor='start')
 # 기둥 홀 쪽 면의 얕은 선반 2단(제품·잔 진열)은 뺐다(2026-12-07 사용자 표시). 기둥 면은 마감판만 두고 비운다
 # 2026-12-09 사용자: 기둥 홀 쪽(남) 면과 발마사지 쪽(서) 면은 커피장과 같은 베이지 마감판만 대고 비운다(선반·액자·안내판 없음)
-BOX3.append(dict(x=COL[0], y=COL_Y + COL[1], w=COL[1] + 0.3, d=0.015, h=WALL_H, z=0, c='#e3dccf'))   # 기둥 홀 쪽 마감판(기둥 앞 하부장 옆면까지)
+BOX3.append(dict(x=COL[0], y=COL_Y + COL[1], w=COL[1], d=0.015, h=WALL_H, z=0, c='#e3dccf'))       # 기둥 홀 쪽 마감판(기둥 폭만, 바닥~천장)
+BOX3.append(dict(x=CF_FX, y=COL_Y + COL[1], w=0.3, d=0.015, h=0.87, z=0, c='#e3dccf'))             # 기둥 앞 하부장 옆면(상판 아래까지만, 2026-12-09 위로 튀어나온 판 정리)
 BOX3.append(dict(x=COL[0] - 0.015, y=COL_Y, w=0.015, d=COL[1], h=WALL_H, z=0, c='#e3dccf'))         # 기둥 발마사지 쪽 마감판
 # 신발장(2026-12-03): 전실 문으로 들어와 오른쪽(북쪽) 복도 끝, 붉은 벽에 붙인다(사용자가 3D에 표시한 자리)
 SH_Y = Y1 + 0.08
@@ -751,10 +793,10 @@ text(1.6, Y2 + 3.75, '홀 (대기)', 0.3, weight='700')
 text(R1_W + COR_W / 2 + 0.05, Y1 + 2.9, '복도', 0.2)
 text(2.1, 1.25, '린넨창고', 0.26, weight='600')
 text(2.1, 1.52, '선반 D450 · 관리 1에서 출입', 0.16, '#6b6259')
-# 린넨창고(2026-12-07): 관리 1에서 들어간다. 북·서·남쪽 벽에 ㄷ자 선반(깊이 0.45m, 5단)에 린넨·수건, 가운데 통로 1.2m
+# 린넨창고(2026-12-07): 관리 1에서 커튼 입구로 들어간다. 북·서쪽 벽에 ㄱ자 선반(남쪽은 관리 1 진열장)(깊이 0.45m, 5단)에 린넨·수건, 가운데 통로 1.2m
 # 문으로 들어가 오른쪽(동쪽)은 기존 샤워 시설 자리: 급수·배수가 있어서 세탁기·건조기를 여기에 둔다(사용자 제안)
 LINEN_C = ('#f7f4ee', '#f7f4ee', '#e3ecdf', '#f7f4ee', '#efe2d3')
-for lx, ly, lw, ld in ((TOP_X + 0.15, 0.15, 2.5, 0.45), (TOP_X + 0.15, 0.6, 0.45, 1.15), (TOP_X + 0.15, 1.75, 1.6, 0.45)):
+for lx, ly, lw, ld in ((TOP_X + 0.15, 0.15, 2.5, 0.45), (TOP_X + 0.15, 0.6, 0.45, 1.15)):   # 남쪽 선반은 2026-12-09 진열장·커튼 입구로 바꿔 뺐다
     a(f'<rect x="{lx:.2f}" y="{ly:.2f}" width="{lw}" height="{ld}" fill="#fff" stroke="#2f6b4f" stroke-width="0.03"/>')
     for i_, zz in enumerate((0.1, 0.5, 0.9, 1.3, 1.7)):
         BOX3.append(dict(x=lx, y=ly, w=lw, d=ld, h=0.03, z=zz, c='#d9d0c2'))
@@ -919,8 +961,8 @@ main.open .st-closed,main:not(.open) .st-open{{display:none}}
 <li>상담실 문도 같은 목재 슬라이딩으로 통일(2026-12-07). 홀 쪽이 아트월이라 레일은 방 안쪽 벽면에 달고, 문짝은 아트월 뒤로 밀립니다</li>
 <li>관리실 문: 목재 슬라이딩(월넛 우드, 문짝 폭 1.0m). 방 바깥 벽면에 달아 유리벽 앞으로 밀고, 열면 문 자리 0.9m가 전부 열립니다. 대전지사와 같습니다</li>
 <li>유리 레터링: 관리실마다 홀 쪽 유리에 TOMATOK VIP - PRIVATE CARE ROOM 한 줄. 그라데이션 시트지 겉에 무광 블랙 컷팅 시트, 글자 높이 약 3cm, 그라데이션 시트지(0.3~2.1m) 한가운데인 바닥에서 1.2m(2026-12-08)</li>
-<li>관리실 옷걸이: 벽과 일체형입니다. 벽면 우드 패널(폭 0.6 × 높이 2.0m)에 옷 앞면이 보이게 걸고, 아래 가방 칸(깊이 0.3 × 높이 0.45m)만 튀어나옵니다. 베드마다 1세트씩 6개. 탈의 칸은 관리 1만 1칸에 2세트, 관리 2는 베드마다 1칸(2칸), 관리 3·4는 1칸입니다</li>
-<li>탈의 칸: 대전처럼 손님마다 모서리 탈의 칸 1개(반지름 약 0.95m, 둥근 레일 커튼, 점선 물결선)와 옷걸이 1개를 따로 씁니다. 관리 1은 남쪽 벽 앞에 2칸(사이 0.5m), 관리 2는 북동·북서 모서리, 관리 3·4는 남서쪽 모서리(세면대 옆). 수건장은 관리 2~4에 1개씩, 관리 1은 붙어 있는 린넨창고를 씁니다</li>
+<li>관리실 옷걸이: 벽과 일체형 납작한 우드 패널(폭 0.6 × 높이 2.0m)이라 탈의 칸 안에서 튀어나오지 않습니다. 가방은 칸 안이 아니라 베드 발치 쪽 옆의 뚜껑 달린 바구니에 둡니다(2026-12-09). 베드 1대 방은 옷걸이 1·바구니 1, 2대 방은 옷걸이 2·바구니 2</li>
+<li>탈의 칸: 대전처럼 손님마다 모서리 탈의 칸 1개(반지름 약 0.95m, 둥근 레일 커튼, 점선 물결선)와 옷걸이 1개를 따로 씁니다. 관리 1은 남쪽 벽 앞에 2칸(사이 0.5m), 관리 2는 북동·북서 모서리, 관리 3·4는 남서쪽 모서리(세면대 옆). 수건장은 관리 2~4에 1개씩(관리 3·4는 폭 0.6m, 위 칸 화장품), 관리 1은 북쪽 벽 진열장과 린넨창고를 씁니다. 세면대는 방마다 1개입니다</li>
 <li>사무공간(니즈퍼샌드 토마톡 사무실): 2026-12-07 건축 도면 사진대로 관리실 동쪽에 북쪽에 정숙영 이사·정형신 이사, 남쪽에 상담실·하상욱 이사 방, 가운데 강의실, 동쪽 곡면 유리를 세웠습니다(방 이름 2026-12-07 지정). 방 앞벽은 유리 칸막이, 가구는 도면에 없어 비워 뒀습니다</li>
 <li>현장 확인 필요: 유리벽 프레임 위에 슬라이딩 레일을 달 수 있는지, 쉬폰 커튼 레일을 천장에 달 자리</li>
 </ul>
@@ -1136,7 +1178,7 @@ D.blades.forEach(q=>{ const cv=document.createElement('canvas'); cv.width=300; c
   c.fillStyle='#4a3424'; c.fillRect(0,0,300,340); c.fillStyle='#f3e6cc'; c.textAlign='center'; c.textBaseline='middle';
   c.font='400 150px Didot,"Bodoni 72",Georgia,serif'; c.fillText(q.num,150,170);
   const tex=new THREE.CanvasTexture(cv), W=0.3, H=0.34, T=0.06, o={S:[0,1],N:[0,-1],E:[1,0],W:[-1,0]}[q.out];
-  const g=new THREE.Group(); g.position.copy(P(q.x+o[0]*W/2,q.y+o[1]*W/2,2.37-H/2)); g.rotation.y=FR[q.out]+Math.PI/2; scene.add(g);   // 천장 틀 바로 아래, 판 면이 벽과 나란한 방향(옆)을 본다
+  const g=new THREE.Group(); g.position.copy(P(q.x+o[0]*(W/2+(q.gap||0)),q.y+o[1]*(W/2+(q.gap||0)),2.37-H/2)); g.rotation.y=FR[q.out]+Math.PI/2; scene.add(g);   // 천장 틀 바로 아래, 판 면이 벽과 나란한 방향(옆)을 본다
   g.add(new THREE.Mesh(new THREE.BoxGeometry(W,H,T),new THREE.MeshLambertMaterial({color:0x4a3424})));
   [1,-1].forEach(sd=>{ const f=new THREE.Mesh(new THREE.PlaneGeometry(W*0.98,H*0.98),new THREE.MeshBasicMaterial({map:tex})); f.position.z=sd*(T/2+0.001); if(sd<0) f.rotation.y=Math.PI; g.add(f); });
   const led=new THREE.Mesh(new THREE.BoxGeometry(W*0.9,0.006,T*0.8),new THREE.MeshBasicMaterial({color:0xffe2a8})); led.position.y=-H/2-0.003; g.add(led);   // 아래 LED 간접조명

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1260" viewBox="0 0 1640 1260">
-<rect width="1640" height="1260" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1290" viewBox="0 0 1640 1290">
+<rect width="1640" height="1290" fill="#ffffff"/>
 <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8a8178" stroke-width="1.2"/></pattern></defs>
 <text x="40.0" y="46.0" font-size="26" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">서울 라운지 커피장 제작도</text>
 <text x="40.0" y="74.0" font-size="14" text-anchor="start" font-weight="400" fill="#6b6259" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">단위 mm · 천장 2,400 기준 · 2026-12-09 · 현장 실측 후 확정</text>
@@ -212,7 +212,7 @@
 <line x1="1112.0" y1="515.0" x2="1124.0" y2="515.0" stroke="#2f6b4f" stroke-width="0.9"/>
 <line x1="1114.0" y1="519.0" x2="1122.0" y2="511.0" stroke="#2f6b4f" stroke-width="1.4"/>
 <text x="1112.0" y="429.0" font-size="12" text-anchor="end" font-weight="600" fill="#2f6b4f" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">600</text>
-<rect x="1100.0" y="620.0" width="500.0" height="610.0" fill="#faf7f1" stroke="#c9c2b6" stroke-width="1" />
+<rect x="1100.0" y="620.0" width="500.0" height="640.0" fill="#faf7f1" stroke="#c9c2b6" stroke-width="1" />
 <text x="1120.0" y="652.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">마감·재질</text>
 <text x="1120.0" y="678.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 문·몸통: 베이지 무광 도장 (참고 사진)</text>
 <text x="1120.0" y="704.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 상판: 인조대리석 또는 세라믹 30T, 남쪽 앞 모서리 R100</text>
@@ -223,15 +223,16 @@
 <text x="1120.0" y="842.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">설비</text>
 <text x="1120.0" y="868.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 머신: 전자동, 물통·원두 직접 채움 (급수·배수 공사 없음)</text>
 <text x="1120.0" y="894.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 콘센트 2구: 오른쪽 하부장 안 뒤쪽</text>
-<text x="1120.0" y="920.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 오른쪽 하부장 뒤판은 나사 고정 (나중에 정수기 배관용으로 떼기)</text>
-<text x="1120.0" y="946.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 상판 뒤 구석 전선 구멍 Ø60 + 마감 캡 → 코드를 장 안으로</text>
-<text x="1120.0" y="972.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 머신 자리 아래 칸막이판으로 받침 (머신 약 20kg)</text>
-<text x="1120.0" y="1006.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">현장 실측 후 확정</text>
-<text x="1120.0" y="1032.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 기둥 ~ 유리벽 실제 폭 (도면 550, 장 500)</text>
-<text x="1120.0" y="1058.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 천장 높이 (도면 2,400)</text>
-<text x="1120.0" y="1084.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 커피머신 기종 크기 → 니치 높이·깊이 조정</text>
-<text x="1120.0" y="1118.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">니치 뒤 수납장 (발마사지 쪽에서 엶)</text>
-<text x="1120.0" y="1144.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 폭 500 × 깊이 300 × 높이 1,400 (바닥에서 1,000~2,400)</text>
-<text x="1120.0" y="1170.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 문 1짝(500), 경첩은 유리벽 쪽 · 선반 2단 · 부직포 양말 보관</text>
-<text x="1120.0" y="1196.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 아래는 통로 쪽 하부장이 깊이 900으로 뒤까지 들어옴 (문 1짝, 선반 1단)</text>
+<text x="1120.0" y="920.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 전기선 인입 구멍 Ø50: 뒤판 또는 바닥판 뒤 구석 (전기 기사와 맞춤)</text>
+<text x="1120.0" y="946.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 오른쪽 하부장 뒤판은 나사 고정 (나중에 정수기 배관용으로 떼기)</text>
+<text x="1120.0" y="972.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 상판 뒤 구석 전선 구멍 Ø60 + 마감 캡 → 코드를 장 안으로</text>
+<text x="1120.0" y="998.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 머신 자리 아래 칸막이판으로 받침 (머신 약 20kg)</text>
+<text x="1120.0" y="1032.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">현장 실측 후 확정</text>
+<text x="1120.0" y="1058.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 기둥 ~ 유리벽 실제 폭 (도면 550, 장 500)</text>
+<text x="1120.0" y="1084.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 천장 높이 (도면 2,400)</text>
+<text x="1120.0" y="1110.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 커피머신 기종 크기 → 니치 높이·깊이 조정</text>
+<text x="1120.0" y="1144.0" font-size="15" text-anchor="start" font-weight="700" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">니치 뒤 수납장 (발마사지 쪽에서 엶)</text>
+<text x="1120.0" y="1170.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 폭 500 × 깊이 300 × 높이 1,400 (바닥에서 1,000~2,400)</text>
+<text x="1120.0" y="1196.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 문 1짝(500), 경첩은 유리벽 쪽 · 선반 2단 · 부직포 양말 보관</text>
+<text x="1120.0" y="1222.0" font-size="13" text-anchor="start" font-weight="400" fill="#2b2622" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">· 아래는 통로 쪽 하부장이 깊이 900으로 뒤까지 들어옴 (문 1짝, 선반 1단)</text>
 </svg>
